@@ -30,9 +30,7 @@
         align-self: flex-end;
       }
 
-      &:has(
-          .video-js.vjs-fluid:not(.vjs-audio-only-mode):not(.vjs-fullscreen)
-        ) {
+      &:has(.video-js.vjs-fluid:not(.vjs-audio-only-mode, .vjs-fullscreen)) {
         height: 100%;
         .ramp--media_player {
           height: 100%;
@@ -43,7 +41,7 @@
         }
       }
 
-      .video-js.vjs-fluid:not(.vjs-audio-only-mode):not(.vjs-fullscreen) {
+      .video-js.vjs-fluid:not(.vjs-audio-only-mode, .vjs-fullscreen) {
         height: 100%;
         max-height: 100%;
         padding-top: 0 !important;
