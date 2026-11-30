@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
   IIIFPlayer,
@@ -42,6 +42,27 @@ export function RAMPBridge({
       }),
     [rampConfig, manifestUrl, startCanvasId, startCanvasTime]
   );
+  //Update the RAMP control bar when the center panel resizes
+  useEffect(() => {
+    if (!centerPanelEl) return;
+
+    const observer = new ResizeObserver(() => {
+      const playerEl = centerPanelEl.querySelector(".video-js") as
+        | (HTMLElement & {
+            player?: {
+              trigger: (event: string) => void;
+            };
+          })
+        | null;
+      if (playerEl?.player) {
+        playerEl?.player.trigger("resize");
+      }
+    });
+    observer.observe(centerPanelEl);
+    return () => {
+      observer.disconnect();
+    };
+  }, [centerPanelEl, manifestUrl]);
 
   return (
     <IIIFPlayer
