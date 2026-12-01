@@ -296,6 +296,7 @@ export default class IIIFContentHandler
   }
 
   private async _reload(data: IUVData<any>): Promise<void> {
+    this.extension?.dispose();
     this._pubsub.dispose(); // remove any existing event listeners
 
     data.target = ""; // clear target
