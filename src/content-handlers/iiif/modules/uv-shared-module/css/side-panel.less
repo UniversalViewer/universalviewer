@@ -17,9 +17,6 @@
   width: 100%;
   height: auto;
 
-  z-index: 10;
-  position: relative; // position buttons against the panel
-
   .md-mediaquery({
             display: block;
             position: relative;
@@ -147,7 +144,7 @@
   }
 
   // this makes sure the button remains visible during the close animation (but still hides the title immediately)
-  .open-finished:not(.open) {
+  &.open-finished:not(.open) {
     .top {
       display: block;
 
