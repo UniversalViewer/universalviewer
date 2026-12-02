@@ -20,6 +20,7 @@
 @import "md";
 @import "lg";
 @import "xl";
+@import "themes";
 
 :root {
   --uv-grid-left-width-open: 271px;
@@ -98,7 +99,7 @@
 
   .headerPanel {
     position: relative;
-    color: #fff;
+    color: @text-color;
     height: 40px;
   }
 
@@ -173,7 +174,8 @@
 
   .leftPanel,
   .rightPanel {
-    background: @panel-dark-bg;
+    background: @panel-bg;
+    color: @text-color;
     border: @panel-border;
 
     overflow: hidden;
@@ -299,6 +301,7 @@
   }
 
   .footerPanel {
+    background: @panel-bg;
     position: relative;
     margin: 0 @panel-margin;
   }

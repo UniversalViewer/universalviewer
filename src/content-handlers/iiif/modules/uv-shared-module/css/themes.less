@@ -1,0 +1,42 @@
+// UV house themes css variables for Light/Dark/Accessible themes
+
+:root {
+  --uv-theme-canvas-bg-color: #000;
+  --uv-theme-panel-bg-color: #212121;
+  --uv-theme-panel-text-color: #fff;
+}
+
+// Auto light / dark - User/system preference
+@media (prefers-color-scheme: light) {
+  :root {
+    --uv-theme-canvas-bg-color: #fff;
+    --uv-theme-panel-bg-color: #efefed;
+    --uv-theme-panel-text-color: #000;
+  }
+
+  .headerPanel,
+  .footerPanel {
+    --uv-theme-panel-bg-color: #fff;
+    --uv-theme-panel-text-color: #000;
+  }
+
+  //  temp functional overrides
+  .uv .headerPanel button.btn.imageBtn.disabled,
+  .uv .headerPanel button.btn.imageBtn.disabled:hover,
+  .uv .headerPanel button.btn.imageBtn.disabled i,
+  .uv .headerPanel button.btn.imageBtn.disabled i:hover {
+    background-color: #56565658;
+  }
+
+  .uv .footerPanel .options .btn,
+  .uv .uv-btn {
+    background-color: #565656;
+  }
+
+  .uv-iiif-extension-host.uv-openseadragon-extension
+    .footerPanel
+    .search
+    .searchTextContainer {
+    outline: 1px solid var(--uv-theme-panel-text-color);
+  }
+}
