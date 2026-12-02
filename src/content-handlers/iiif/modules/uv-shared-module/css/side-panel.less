@@ -18,17 +18,17 @@
   height: auto;
 
   .md-mediaquery({
-            display: block;
-            position: relative;
+    display: block;
+    position: relative;
 
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
 
-            width: auto;
-            height: auto;
-        });
+    width: auto;
+    height: auto;
+  });
 
   // by default top and main are shown, as on mobile the panel is transformed to off-screen
   // but on md they're hidden, just in case
@@ -37,8 +37,8 @@
     display: block;
 
     .md-mediaquery({
-                display: none;
-            });
+        display: none;
+    });
   }
 
   // by default closed is hidden unless on md and up
@@ -47,8 +47,8 @@
     display: none;
 
     .md-mediaquery({
-                display: block;
-            });
+        display: block;
+    });
   }
 
   // open-finished hides the .closed tab on md+
@@ -57,8 +57,8 @@
       display: none;
 
       .md-mediaquery({
-                    display: none;
-                });
+          display: none;
+      });
     }
   }
 
@@ -66,14 +66,14 @@
   // this prevents the content getting squished when the panels contract when the grid changes
   &.open.open-finished {
     .md-mediaquery({
-                .top,
-                .main {
-                    display: block;
-                }
-                .closed {
-                    display: none;
-                }
-            });
+      .top,
+      .main {
+          display: block;
+      }
+      .closed {
+          display: none;
+      }
+    });
   }
 
   .top {
