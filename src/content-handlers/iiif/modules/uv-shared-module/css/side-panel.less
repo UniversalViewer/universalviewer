@@ -122,7 +122,6 @@
   .expandButton {
     position: absolute;
     top: 0;
-    right: 0;
   }
 
   .uv-btn {
@@ -137,4 +136,27 @@
   .uv-tooltip--dismissed {
     transition: none;
   }
+
+  // this makes sure the button remains visible during the close animation (but still hides the title immediately)
+  .open-finished:not(.open) {
+    .top {
+      display: block;
+
+      .title,
+      .expandFullButton {
+        visibility: hidden;
+      }
+    }
+
+    .closed {
+      display: none;
+    }
+  }
+}
+
+// overflow: visible is necessary for the tooltip to appear over the top of .rightPanel, unclipped,
+// but we need to leave the open/close animating state at overflow: hidden
+.sidePanel.open.open-finished,
+.sidePanel:not(.open, .open-finished) {
+  overflow: visible;
 }
