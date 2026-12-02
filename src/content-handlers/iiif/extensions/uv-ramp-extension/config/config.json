@@ -448,7 +448,7 @@
           "enableTitleLink": false,
           "withCredentials": false,
           "language": "en",
-          "showWaveform": false,
+          "showWaveform": true,
           "resumeCache": {
             "enable": false,
             "ttlDays": 30,
