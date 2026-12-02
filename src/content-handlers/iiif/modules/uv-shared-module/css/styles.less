@@ -20,6 +20,7 @@
 @import "md";
 @import "lg";
 @import "xl";
+@import "themes";
 
 :root {
   --uv-grid-left-width-open: 271px;
@@ -27,15 +28,6 @@
   --uv-grid-left-width: 30px;
   --uv-grid-main-width: minmax(0, 1fr);
   --uv-grid-right-width: 30px;
-  --uv-theme-canvas-bg-color: #000;
-  --uv-theme-panel-bg-color: #212121;
-  --uv-theme-panel-text-color: #fff;
-}
-
-.rightPanel {
-  --uv-theme-canvas-bg-color: #fff;
-  --uv-theme-panel-bg-color: rgb(255, 255, 255);
-  --uv-theme-panel-text-color: #000;
 }
 
 .hidden {
@@ -107,7 +99,7 @@
 
   .headerPanel {
     position: relative;
-    color: #fff;
+    color: @text-color;
     height: 40px;
   }
 
