@@ -57,10 +57,10 @@ export class Shell extends BaseView<BaseConfig> {
     );
     this.$mainPanel.append(this.$centerPanel);
 
-    this.$leftPanel = $('<div class="leftPanel"></div>');
+    this.$leftPanel = $('<div class="sidePanel leftPanel"></div>');
     this.$mainPanel.append(this.$leftPanel);
 
-    this.$rightPanel = $('<div class="rightPanel"></div>');
+    this.$rightPanel = $('<div class="sidePanel rightPanel"></div>');
     this.$mainPanel.append(this.$rightPanel);
 
     this.$footerPanel = $('<div class="footerPanel"></div>');
