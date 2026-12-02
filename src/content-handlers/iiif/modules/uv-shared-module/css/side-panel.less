@@ -100,4 +100,21 @@
       display: block;
     }
   }
+
+  .closed {
+    width: 30px;
+    text-align: center;
+
+    .title {
+      .link-color-decoration(@text-color, none);
+      display: inline-block;
+      writing-mode: vertical-lr;
+      line-height: 1;
+      white-space: nowrap;
+      margin-top: 38px; // button + margin; solves initial layout shift on load and is needed when the buttons are absolute positioned.
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08rem;
+    }
+  }
 }
