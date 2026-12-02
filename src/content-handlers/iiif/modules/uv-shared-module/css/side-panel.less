@@ -1,3 +1,5 @@
+@expandFullEnabled: false;
+
 .sidePanel {
   background: @panel-dark-bg;
   border: @panel-border;
@@ -75,5 +77,27 @@
                     display: none;
                 }
             });
+  }
+
+  .top {
+    height: 35px;
+    position: relative;
+
+    .expandFullButton {
+      float: left;
+      display: block;
+    }
+
+    .expandFull();
+  }
+
+  .expandFull() when (@expandFullEnabled =true) {
+    .title {
+      left: 55px;
+    }
+
+    .expandFullButton {
+      display: block;
+    }
   }
 }
