@@ -3,13 +3,7 @@
     .top {
       .title {
         position: absolute;
-        height: 20px;
-        margin-top: 9px;
-        font-size: inherit;
-        font-weight: normal;
-        cursor: pointer;
         left: 35px;
-        letter-spacing: 0.08rem;
       }
     }
 
@@ -60,28 +54,5 @@
         }
       }
     }
-  }
-
-  // this makes sure the button remains visible during the close animation (but still hides the title immediately)
-  .rightPanel.open-finished:not(.open) {
-    .top {
-      display: block;
-
-      .title,
-      .expandFullButton {
-        visibility: hidden;
-      }
-    }
-
-    .closed {
-      display: none;
-    }
-  }
-
-  // overflow: visible is necessary for the tooltip to appear over the top of .rightPanel, unclipped,
-  // but we need to leave the open/close animating state at overflow: hidden
-  .rightPanel.open.open-finished,
-  .rightPanel:not(.open, .open-finished) {
-    overflow: visible;
   }
 }

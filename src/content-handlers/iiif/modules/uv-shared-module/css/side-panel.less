@@ -83,6 +83,15 @@
     height: 35px;
     position: relative;
 
+    .title {
+      height: 20px;
+      margin-top: 9px;
+      font-size: inherit;
+      font-weight: normal;
+      cursor: pointer;
+      letter-spacing: 0.08rem;
+    }
+
     .expandFullButton {
       float: left;
       display: block;
@@ -154,7 +163,7 @@
   }
 }
 
-// overflow: visible is necessary for the tooltip to appear over the top of .rightPanel, unclipped,
+// overflow: visible is necessary for the tooltip to appear over the top of the side panel, unclipped,
 // but we need to leave the open/close animating state at overflow: hidden
 .sidePanel.open.open-finished,
 .sidePanel:not(.open, .open-finished) {
