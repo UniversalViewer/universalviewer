@@ -19,7 +19,16 @@
 
       .attribution {
         z-index: 1000;
-        bottom: 45px !important;
+        bottom: 80px !important;
+        left: auto !important;
+        right: 0 !important;
+        max-height: calc(100% - 100px);
+        overflow-y: auto;
+
+        &:focus-visible {
+          outline: 2px solid white;
+          outline-offset: 2px;
+        }
       }
     }
 
