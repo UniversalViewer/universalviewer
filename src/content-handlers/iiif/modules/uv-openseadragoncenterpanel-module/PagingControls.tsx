@@ -1,6 +1,11 @@
 import React from "react";
 import Button from "../uv-shared-module/Button";
-// import { First, Last, Next, Previous } from "../uv-shared-module/Icons";
+import {
+  FirstPage,
+  LastPage,
+  NextPage,
+  PreviousPage,
+} from "../uv-shared-module/Icons";
 
 export type PagingDirection = "first" | "prev" | "next" | "last";
 
@@ -55,7 +60,7 @@ const PagingControls: React.FC<Props> = ({
         aria-disabled={backDisabled}
         onClick={() => onNavigate(start)}
       >
-        {/* <First /> */}F
+        <FirstPage />
       </Button>
 
       <Button
@@ -65,7 +70,7 @@ const PagingControls: React.FC<Props> = ({
         aria-disabled={backDisabled}
         onClick={() => onNavigate(back)}
       >
-        {/* <Previous /> */}P
+        <PreviousPage />
       </Button>
 
       <span className="pagingIndex">
@@ -79,7 +84,7 @@ const PagingControls: React.FC<Props> = ({
         aria-disabled={forwardDisabled}
         onClick={() => onNavigate(forward)}
       >
-        {/* <Next /> */}N
+        <NextPage />
       </Button>
 
       <Button
@@ -89,7 +94,7 @@ const PagingControls: React.FC<Props> = ({
         aria-disabled={forwardDisabled}
         onClick={() => onNavigate(end)}
       >
-        {/* <Last /> */}L
+        <LastPage />
       </Button>
     </>
   );

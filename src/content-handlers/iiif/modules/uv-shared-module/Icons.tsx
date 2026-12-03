@@ -116,6 +116,28 @@ export const ExpandLeftPanel: React.FC<IconProps> = ({
   </svg>
 );
 
+export const FirstPage: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g>
+      <path d="M19.5,8V22l-7-7L19.5,8z M10.5,22h2V8h-2V22z" />
+    </g>
+  </svg>
+);
+
 export const FitImage: React.FC<IconProps> = ({
   className = "",
   width = 30,
@@ -157,6 +179,26 @@ export const Gallery: React.FC<IconProps> = ({
   </svg>
 );
 
+export const LastPage: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M17.5,15l-7,7V8L17.5,15z M19.5,8h-2v14h2V8z" />
+  </svg>
+);
+
 export const Layers: React.FC<IconProps> = ({
   className = "",
   width = 30,
@@ -177,6 +219,26 @@ export const Layers: React.FC<IconProps> = ({
       d="M15 23L7 17.1207L8.46667 16.0709L15 20.8583L21.5333 16.0709L23 17.1207L15 23ZM15 18.7585L7 12.8793L15 7L23 12.8793L15 18.7585ZM15 16.6168L20.1111 12.8793L15 9.14173L9.88889 12.8793L15 16.6168Z"
       fill="white"
     />
+  </svg>
+);
+
+export const NextPage: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <polygon points="19,15 12,22 12,8 " />
   </svg>
 );
 
@@ -202,6 +264,26 @@ export const OneUp: React.FC<IconProps> = ({
   </svg>
 );
 
+export const PreviousPage: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <polygon points="11.5,15 18.5,22 18.5,8 " />
+  </svg>
+);
+
 export const Rotate: React.FC<IconProps> = ({
   className = "",
   width = 30,
@@ -215,6 +297,8 @@ export const Rotate: React.FC<IconProps> = ({
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     style={style}
+    aria-hidden="true"
+    focusable="false"
   >
     <path d="M15 22C13.04 22 11.36 21.3467 10.0533 19.9467C8.74667 18.5467 8 16.96 8 15C8 13.04 8.65333 11.36 10.0533 10.0533C11.4533 8.74667 13.04 8 15 8C16.0267 8 16.96 8.18667 17.8933 8.65333C18.8267 9.12 19.5733 9.68 20.2267 10.4267V8H22V14.16H15.84V12.3867H19.48C19.0133 11.5467 18.36 10.8933 17.52 10.4267C16.8667 9.96 15.9333 9.77333 15 9.77333C13.5067 9.77333 12.2933 10.24 11.2667 11.2667C10.24 12.2933 9.77333 13.5067 9.77333 15C9.77333 16.4933 10.24 17.7067 11.2667 18.7333C12.2933 19.76 13.5067 20.2267 15 20.2267C16.12 20.2267 17.1467 19.9467 18.08 19.2933C19.0133 18.64 19.5733 17.8 19.9467 16.7733H21.8133C21.44 18.36 20.6 19.5733 19.2933 20.6C17.9867 21.6267 16.5867 22 15 22Z" />
   </svg>
@@ -286,6 +370,8 @@ export const ZoomIn: React.FC<IconProps> = ({
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     style={style}
+    aria-hidden="true"
+    focusable="false"
   >
     <path d="M16 14H20V16H16V20H14V16H10V14H14V10H16V14Z" />
   </svg>
@@ -304,6 +390,8 @@ export const ZoomOut: React.FC<IconProps> = ({
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     style={style}
+    aria-hidden="true"
+    focusable="false"
   >
     <rect x="10" y="14" width="10" height="2" />
   </svg>
