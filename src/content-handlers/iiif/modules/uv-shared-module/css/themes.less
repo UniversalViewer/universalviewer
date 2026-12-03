@@ -20,23 +20,52 @@
     --uv-theme-panel-text-color: #000;
   }
 
-  //  temp functional overrides
-  .uv .headerPanel button.btn.imageBtn.disabled,
-  .uv .headerPanel button.btn.imageBtn.disabled:hover,
-  .uv .headerPanel button.btn.imageBtn.disabled i,
-  .uv .headerPanel button.btn.imageBtn.disabled i:hover {
-    background-color: #56565658;
+  // TEMP Icons invert for light mode - 
+  // to be changed when svg icons introduced
+  // footer png icons
+  .footerPanel .uv-icon {
+    filter: invert(1);
+  }
+  // footer button labels
+  .uv .footerPanel .options .btn {
+    // button labels
+    color: var(--uv-theme-panel-text-color);
   }
 
-  .uv .footerPanel .options .btn,
-  .uv .uv-btn {
-    background-color: #565656;
+  // Search markers
+  .footerPanel .positionPlacemarker{
+    filter: invert(1);
+  }
+  // search marker, changing result flash
+  .footerPanel .searchResultPlacemarker.current,
+  .footerPanel .searchResultPlacemarker.hover{
+    filter: invert(1);
   }
 
-  .uv-iiif-extension-host.uv-openseadragon-extension
-    .footerPanel
-    .search
-    .searchTextContainer {
-    outline: 1px solid var(--uv-theme-panel-text-color);
+  // Search prev/next buttons inherit
+  .footerPanel .controls {
+    color :#fff;
+  }
+
+  // header pagination buttons
+  .uv .headerPanel button.btn.imageBtn.disabled i {
+    // disabled pagination buttons have transparent backgrounds
+    // normal interactive buttons have dark grey background currently
+    filter: invert(1);
+  }
+
+  // header right hand side option buttons
+  .uv .headerPanel .uv-btn {
+    // svgs fill value uses currentColour to match labels.
+    color: var(--uv-theme-panel-text-color);
+  }
+
+  .uv .leftPanel button,
+  .uv .rightPanel button {
+    filter: invert(1);
+  }
+
+  .uv > div {
+    background-color: initial;
   }
 }
