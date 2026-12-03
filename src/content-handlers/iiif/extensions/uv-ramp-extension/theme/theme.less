@@ -16,10 +16,37 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
+      .attribution {
+        z-index: 1000;
+        bottom: 45px !important;
+      }
     }
 
     .ramp-player-scope {
       width: 100%;
+      max-height: 100%;
+
+      &:has(.vjs-audio-only-mode) {
+        align-self: flex-end;
+      }
+
+      &:has(.video-js.vjs-fluid:not(.vjs-audio-only-mode, .vjs-fullscreen)) {
+        height: 100%;
+        .ramp--media_player {
+          height: 100%;
+
+          > div:has(> .video-js) {
+            height: 100%;
+          }
+        }
+      }
+
+      .video-js.vjs-fluid:not(.vjs-audio-only-mode, .vjs-fullscreen) {
+        height: 100%;
+        max-height: 100%;
+        padding-top: 0 !important;
+      }
     }
   }
 
