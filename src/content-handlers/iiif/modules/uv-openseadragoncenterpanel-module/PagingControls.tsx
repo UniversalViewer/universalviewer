@@ -57,7 +57,7 @@ const PagingControls: React.FC<Props> = ({
   const forwardDisabled = rtl ? isFirst : isLast;
 
   const counter = `${index + 1} ${content.of.replace("{0}", total.toString())}`;
-  const goToLabel = "Go to image"; // JM todo: add to content
+  const goToLabel = "Go to canvas"; // JM todo: add to content
 
   return (
     <>
