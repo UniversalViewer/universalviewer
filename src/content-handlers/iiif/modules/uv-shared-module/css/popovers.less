@@ -1,0 +1,132 @@
+// A lot of this is duplicated from the tooltip styling in buttons.less, so could be consolidated
+
+.uv {
+  @popover-gap: 8px;
+  @popover-arrow-size: 5px;
+  @popover-arrow-inset: 10px;
+  @popover-bg: var(--uv-popover-bg, @gray);
+
+  .uv-popover-anchor {
+    position: relative;
+    display: flex;
+  }
+
+  .uv-popover {
+    position: absolute;
+    z-index: 999;
+    min-width: 160px;
+    max-width: 320px;
+    background-color: @popover-bg;
+    color: #fff;
+    font-size: @font-size-small;
+    font-weight: normal;
+    line-height: 1.4;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 30%));
+
+    &:focus {
+      outline: none;
+    }
+
+    // Arrow
+    &::before {
+      content: "";
+      position: absolute;
+      border: @popover-arrow-size solid transparent;
+    }
+  }
+
+  // Scrolling happens here, not on .uv-popover, or the arrow would be clipped
+  .uv-popover__body {
+    max-height: min(400px, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  // Placement
+
+  .uv-popover--bottom {
+    top: 100%;
+    margin-top: @popover-gap;
+    &::before {
+      bottom: 100%;
+      border-bottom-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--top {
+    bottom: 100%;
+    margin-bottom: @popover-gap;
+    &::before {
+      top: 100%;
+      border-top-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--left {
+    right: 100%;
+    margin-right: @popover-gap;
+    &::before {
+      left: 100%;
+      border-left-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--right {
+    left: 100%;
+    margin-left: @popover-gap;
+    &::before {
+      right: 100%;
+      border-right-color: @popover-bg;
+    }
+  }
+
+  // Alignment
+
+  .uv-popover--top,
+  .uv-popover--bottom {
+    &.uv-popover--align-center {
+      left: 50%;
+      transform: translateX(-50%);
+      &::before {
+        left: 50%;
+        margin-left: -@popover-arrow-size;
+      }
+    }
+    &.uv-popover--align-start {
+      left: 0;
+      &::before {
+        left: @popover-arrow-inset;
+      }
+    }
+    &.uv-popover--align-end {
+      right: 0;
+      &::before {
+        right: @popover-arrow-inset;
+      }
+    }
+  }
+
+  .uv-popover--left,
+  .uv-popover--right {
+    &.uv-popover--align-center {
+      top: 50%;
+      transform: translateY(-50%);
+      &::before {
+        top: 50%;
+        margin-top: -@popover-arrow-size;
+      }
+    }
+    &.uv-popover--align-start {
+      top: 0;
+      &::before {
+        top: @popover-arrow-inset;
+      }
+    }
+    &.uv-popover--align-end {
+      bottom: 0;
+      &::before {
+        bottom: @popover-arrow-inset;
+      }
+    }
+  }
+}

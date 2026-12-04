@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "../uv-shared-module/Button";
+import Popover from "../uv-shared-module/Popover";
 import {
   FirstPage,
   LastPage,
@@ -55,6 +56,9 @@ const PagingControls: React.FC<Props> = ({
   const backDisabled = rtl ? isLast : isFirst;
   const forwardDisabled = rtl ? isFirst : isLast;
 
+  const counter = `${index + 1} ${content.of.replace("{0}", total.toString())}`;
+  const goToLabel = "Go to image"; // JM todo: add to content
+
   return (
     <>
       <Button
@@ -77,9 +81,19 @@ const PagingControls: React.FC<Props> = ({
         <PreviousPage />
       </Button>
 
-      <span className="pagingIndex">
-        {index + 1} {content.of.replace("{0}", total.toString())}
-      </span>
+      <Popover
+        label={goToLabel}
+        trigger={counter}
+        triggerClassName="uv-btn--text pagingIndex"
+        placement="top"
+      >
+        {(close) => (
+          // placeholder
+          <div style={{ padding: "8px" }}>
+            <p style={{ margin: "0 0 8px" }}>Page list goes here</p>
+          </div>
+        )}
+      </Popover>
 
       <Button
         className="next pagingControlButton"

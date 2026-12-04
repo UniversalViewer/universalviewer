@@ -10,9 +10,11 @@
     0 8px 24px rgb(0 0 0 / 20%);
 
   --uv-tooltip-bg: rgb(26 26 26 / 60%);
+  --uv-popover-bg: rgb(26 26 26 / 60%);
 
   .uv-btn,
-  .uv-tooltip {
+  .uv-tooltip,
+  .uv-popover {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px); /* Safari */
   }
@@ -230,20 +232,6 @@
         .md-mediaquery({
           display: flex;
         });
-
-        .pagingIndex {
-          display: flex;
-          align-items: center;
-          height: 30px;
-          padding: 0 10px;
-          background: rgb(26 26 26 / 60%);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-          color: #fff;
-          font-size: @font-size-small;
-          white-space: nowrap;
-          font-variant-numeric: tabular-nums; // stops the width jumping as the numbers change
-        }
       }
     }
   }
