@@ -398,7 +398,7 @@ describe("Universal Viewer", () => {
       // One-up on p2: publishes p2's target.
       await page.click(oneUpButton);
       await waitForPressed(oneUpButton);
-      await page.click(".btn.imageBtn.next");
+      await page.click(".uv-btn.next");
       await waitForCanvasValue(page, 1);
       await doubleClickViewer(page);
       await waitForAnnotationOn(page, "p2");
