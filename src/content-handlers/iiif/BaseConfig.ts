@@ -102,6 +102,9 @@ export type Options = {
 
   /** A default animation duration */
   animationDuration?: number;
+
+  /** Determines if the image stays in view when panels open */
+  keepImageInViewEnabled?: boolean;
 };
 
 type Locale = {
@@ -164,6 +167,15 @@ export type CenterPanelContent = {
 type CenterPanel = ModuleConfig & {
   options: CenterPanelOptions;
   content: CenterPanelContent;
+};
+
+export type BackgroundPanelOptions = {};
+
+export type BackgroundPanelContent = {};
+
+type BackgroundPanel = ModuleConfig & {
+  options: BackgroundPanelOptions;
+  content: BackgroundPanelContent;
 };
 
 export type FooterPanelOptions = {
@@ -486,6 +498,7 @@ export type BaseConfig = {
     shareDialogue: ShareDialogue;
     adjustImageDialogue: AdjustImageDialogue;
     choiceSwitchDialogue: ChoiceSwitchDialogue;
+    backgroundPanel?: BackgroundPanel;
   };
   localisation: Localisation;
   content: Content;

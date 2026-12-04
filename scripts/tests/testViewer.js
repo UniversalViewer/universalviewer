@@ -1,6 +1,6 @@
 const { BASE_URL } = require("./testBaseUrl");
 
-const oneUpButton = ".btn.imageBtn.one-up";
+const oneUpButton = ".uv-btn.one-up";
 
 // The viewer publishes a double-click 100ms later (the debounce in
 // OpenSeadragonCenterPanel). Browsers run timers with an equal delay in

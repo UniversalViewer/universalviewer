@@ -115,6 +115,7 @@ describe("Universal Viewer", () => {
   const openFreshViewer = async (manifestUrl = IMAGE_BOOK_MANIFEST) => {
     if (page) await page.close();
     page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 800 });
     await page.goto(viewerUrl(manifestUrl), {
       waitUntil: "domcontentloaded",
     });
@@ -184,8 +185,8 @@ describe("Universal Viewer", () => {
   });
 
   it("can toggle gallery view", async () => {
-    const galleryButton = ".btn.imageBtn.gallery";
-    const twoUpButton = ".btn.imageBtn.two-up";
+    const galleryButton = ".uv-btn.gallery";
+    const twoUpButton = ".uv-btn.two-up";
     // The gallery view's component is only created once gallery view is
     // first opened; the multi-select dialogue has its own hidden one.
     const gallery = ".galleryView .iiif-gallery-component";
@@ -240,9 +241,7 @@ describe("Universal Viewer", () => {
     // first opened. The multi-select dialogue renders its own (hidden)
     // gallery component with the same controls.
     const gallery = ".galleryView .iiif-gallery-component";
-    await page.evaluate(() => {
-      document.querySelector(".uv-icon-gallery").click();
-    });
+    await page.click(".uv-btn.gallery");
     await page.waitForSelector(`${gallery} .size-down`, { visible: true });
 
     const labels = await page.$$eval(
@@ -261,16 +260,14 @@ describe("Universal Viewer", () => {
       "Increase thumbnail size",
     ]);
 
-    await page.evaluate(() => {
-      document.querySelector(".uv-icon-two-up").click();
-    });
+    await page.click(".uv-btn.two-up");
   });
 
   it("settings button is visible", async () => {
-    await page.waitForSelector(".btn.imageBtn.settings");
+    await page.waitForSelector(".uv-btn.settings");
 
     const isSettingsButtonVisible = await page.evaluate(() => {
-      const settingsButton = document.querySelector(".btn.imageBtn.settings");
+      const settingsButton = document.querySelector(".uv-btn.settings");
       const style = window.getComputedStyle(settingsButton);
       return (
         style.getPropertyValue("visibility") !== "hidden" &&
@@ -374,8 +371,8 @@ describe("Universal Viewer", () => {
 
     // double-click annotation (the viewerinputhook dblClickHandler hook)
     it("publishes a double-click annotation in one-up but not two-up", async () => {
-      const twoUpButton = ".btn.imageBtn.two-up";
-      const oneUpButton = ".btn.imageBtn.one-up";
+      const twoUpButton = ".uv-btn.two-up";
+      const oneUpButton = ".uv-btn.one-up";
       const waitForPressed = (sel) =>
         page.waitForFunction(
           (s) =>
@@ -430,7 +427,7 @@ describe("Universal Viewer", () => {
       await page.waitForSelector(overlay, { visible: true });
 
       const text = await page.$eval(heading, (el) => el.textContent.trim());
-      expect(text).toBe("Adjust image");
+      expect(text).toBe("Adjust Image");
 
       await page.$eval(closeBtn, (el) => el.click());
 

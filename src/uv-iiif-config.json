@@ -36,8 +36,9 @@
     },
     "openSeadragonCenterPanel": {
       "options": {
-        "autoHideControls": false,
-        "showHomeControl": false,
+        "autoHideControls": true,
+        "controlsFadeAfterInactive": 3000,
+        "showHomeControl": true,
         "showAdjustImageControl": true
       }
     },
