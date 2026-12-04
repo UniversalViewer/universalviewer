@@ -62,6 +62,8 @@ export default function Button({
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     setTooltipDismissed(true);
+    const ariaDisabled = rest["aria-disabled"];
+    if (ariaDisabled === true || ariaDisabled === "true") return;
     onClick?.(e);
   };
 

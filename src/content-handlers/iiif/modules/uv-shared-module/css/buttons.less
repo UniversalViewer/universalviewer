@@ -192,7 +192,7 @@
       background-color @uv-btn-fade ease-in-out;
 
     @media (hover: hover) {
-      &:hover {
+      &:not([aria-disabled="true"]):hover {
         color: @icon-highlight;
       }
     }
@@ -203,10 +203,6 @@
       width: @uv-btn-size;
       height: @uv-btn-size;
       fill: currentcolor;
-
-      &:hover {
-        fill: @icon-highlight;
-      }
     }
 
     &:focus {
@@ -216,6 +212,15 @@
     &:focus-visible {
       outline: 1px solid @link-color;
       outline-offset: -1px;
+    }
+
+    &[aria-disabled="true"] {
+      cursor: default;
+
+      > svg,
+      > i {
+        opacity: 0.35;
+      }
     }
   }
 
