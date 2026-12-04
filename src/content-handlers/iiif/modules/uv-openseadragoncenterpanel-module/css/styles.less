@@ -104,6 +104,14 @@
 
       .border-radius(0);
 
+      &.is-hidden {
+        display: none;
+      }
+
+      .md-mediaquery({
+        display: none;
+      });
+
       &.prev {
         background-image: data-uri("../img/left_arrow.png");
         left: 0;

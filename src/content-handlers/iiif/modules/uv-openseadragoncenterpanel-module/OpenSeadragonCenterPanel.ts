@@ -359,12 +359,12 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   hidePrevButton(): void {
     this.disablePrevButton();
-    this.$prevButton.hide();
+    this.$prevButton.addClass("is-hidden");
   }
 
   showPrevButton(): void {
     this.enablePrevButton();
-    this.$prevButton.show();
+    this.$prevButton.removeClass("is-hidden");
   }
 
   disableNextButton(): void {
@@ -381,12 +381,12 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   hideNextButton(): void {
     this.disableNextButton();
-    this.$nextButton.hide();
+    this.$nextButton.addClass("is-hidden");
   }
 
   showNextButton(): void {
     this.enableNextButton();
-    this.$nextButton.show();
+    this.$nextButton.removeClass("is-hidden");
   }
 
   setupControlsFade(): void {
