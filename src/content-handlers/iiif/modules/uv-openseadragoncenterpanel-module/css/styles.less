@@ -229,6 +229,10 @@
         flex-direction: row;
         display: none; // hide on small screens
 
+        &:has(.uv-popover) .uv-tooltip {
+          display: none;
+        }
+
         .md-mediaquery({
           display: flex;
         });
