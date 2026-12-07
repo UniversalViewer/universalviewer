@@ -8,6 +8,9 @@ export class RAMPCenterPanel extends CenterPanel<
     this.setConfig("avCenterPanel");
     super.create();
 
+    // Enable keyboard scrolling within attribution box
+    this.$attribution.attr("tabindex", "0");
+
     // VideoJS uses ResizeObserver internally so we don't need to
     // do anything here, but the subscriptions are useful if we later
     // need to notify RAMP of layout changes
