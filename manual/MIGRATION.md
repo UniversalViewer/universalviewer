@@ -1,6 +1,6 @@
 # Migration guide
 
-What developers who install, configure or build UV need to do, or can stop doing, in each release. For what changed for the people who use UV, see [the release notes](RELEASE-NOTES-DRAFT.md).
+What developers who install, configure or build UV need to do, or can stop doing, in each release.
 
 # Upgrading to 4.5: dependency cleanup
 
