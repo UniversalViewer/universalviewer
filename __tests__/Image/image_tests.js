@@ -133,10 +133,14 @@ describe("Universal Viewer", () => {
   // Each test opens the viewer as a new visitor: in a new browser context,
   // so nothing a test does (including what the viewer remembers in
   // localStorage) carries over to another, whatever order they run in.
-  const openFreshViewer = async (manifestUrl = IMAGE_BOOK_MANIFEST) => {
+  const openFreshViewer = async (
+    manifestUrl = IMAGE_BOOK_MANIFEST,
+    viewport
+  ) => {
     if (context) await context.close();
     context = await browser.createBrowserContext();
     page = await context.newPage();
+    if (viewport) await page.setViewport(viewport);
 
     await page.goto(viewerUrl(manifestUrl), {
       waitUntil: "domcontentloaded",
@@ -637,5 +641,94 @@ describe("Universal Viewer", () => {
       await page.waitForSelector(moreInfoExpandBtn, { visible: true });
       await page.waitForSelector(moreInfoHeader, { hidden: true });
     });
+  });
+
+  // On small screens there's only room for one side panel: opening one
+  // closes the other, even while that one's still opening.
+  describe("side panels on small screens", () => {
+    // Small screens show the mobile footer's buttons, not the footer's.
+    const LEFT = {
+      panel: ".leftPanel",
+      button: ".mobileFooterPanel button.toggleLeftPanelButton",
+      laidOut: "leftPanelOpen",
+    };
+    const RIGHT = {
+      panel: ".rightPanel",
+      button: ".mobileFooterPanel button.moreInfo",
+      laidOut: "rightPanelOpen",
+    };
+
+    const panelState = ({ panel, laidOut }) =>
+      page.$eval(
+        panel,
+        (el, laidOut) => ({
+          open: el.classList.contains("open"),
+          // The viewer lays itself out for an open panel.
+          laidOutOpen: el.parentElement.classList.contains(laidOut),
+        }),
+        laidOut
+      );
+
+    // Opened at this size (below the md metric's 768px), not resized to it.
+    beforeEach(() =>
+      openFreshViewer(IMAGE_BOOK_MANIFEST, { width: 600, height: 800 })
+    );
+
+    it.each([
+      ["the left", "the right", LEFT, RIGHT],
+      ["the right", "the left", RIGHT, LEFT],
+    ])(
+      "closes %s panel when %s opens while it's still opening",
+      async (_first, _second, first, second) => {
+        await page.waitForSelector(first.button, { visible: true });
+        await page.waitForSelector(second.button, { visible: true });
+        expect(await panelState(first)).toEqual({
+          open: false,
+          laidOutOpen: false,
+        });
+        expect(await panelState(second)).toEqual({
+          open: false,
+          laidOutOpen: false,
+        });
+
+        // Presses the first panel's button, then the second's as soon as the
+        // first starts opening (a press runs a tick after the click), so the
+        // first hasn't finished opening.
+        const firstWasOpening = await page.evaluate(
+          (first, second) =>
+            new Promise((resolve) => {
+              const panel = document.querySelector(first.panel);
+              const observer = new MutationObserver(() => {
+                if (panel.classList.contains("open")) {
+                  observer.disconnect();
+                  const opening = !panel.classList.contains("open-finished");
+                  document.querySelector(second.button).click();
+                  resolve(opening);
+                }
+              });
+              observer.observe(panel, {
+                attributes: true,
+                attributeFilter: ["class"],
+              });
+              document.querySelector(first.button).click();
+            }),
+          first,
+          second
+        );
+        expect(firstWasOpening).toBe(true);
+
+        // Gives every toggle time to finish.
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        expect(await panelState(first)).toEqual({
+          open: false,
+          laidOutOpen: false,
+        });
+        expect(await panelState(second)).toEqual({
+          open: true,
+          laidOutOpen: true,
+        });
+      },
+      30000
+    );
   });
 });

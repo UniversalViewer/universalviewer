@@ -37,33 +37,22 @@ export class RightPanel<T extends ExpandPanel> extends BaseExpandPanel<T> {
     });
 
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_LEFT_PANEL, () => {
-      if (this.extension.isMetric("sm") && this.isExpanded) {
+      // Open or opening (see BaseExpandPanel.toggle).
+      if (this.extension.isMetric("sm") && this.$element.hasClass("open")) {
         this.toggle(true);
       }
     });
   }
 
-  getTargetWidth(): number {
-    return this.isExpanded
-      ? this.options.panelCollapsedWidth
-      : this.options.panelExpandedWidth;
-  }
-
-  getTargetLeft(): number {
-    return this.isExpanded
-      ? this.$element.parent().width() - this.options.panelCollapsedWidth
-      : this.$element.parent().width() - this.options.panelExpandedWidth;
-  }
-
   toggleFinish(): void {
     super.toggleFinish();
 
-    if (this.isExpanded) {
+    if (this.isOpenFinished) {
       this.extensionHost.publish(IIIFEvents.OPEN_RIGHT_PANEL);
     } else {
       this.extensionHost.publish(IIIFEvents.CLOSE_RIGHT_PANEL);
     }
-    this.extension.updateSettings({ rightPanelOpen: this.isExpanded });
+    this.extension.updateSettings({ rightPanelOpen: this.isOpenFinished });
 
     // there's a strange rendering issue due to the right panel being transformed by 100% to the right
     // for some reason a 100ms timeout on removing open-finished solves the problem
