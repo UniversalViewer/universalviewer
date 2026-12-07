@@ -1,5 +1,39 @@
 // A lot of this is duplicated from the tooltip styling in buttons.less, so could be consolidated
 
+@popover-duration: 120ms;
+@popover-shift: 6px;
+
+// Start slightly towards the button, then move into place
+@keyframes uv-popover-in-top {
+  from {
+    opacity: 0;
+    translate: 0 @popover-shift;
+  }
+}
+@keyframes uv-popover-in-bottom {
+  from {
+    opacity: 0;
+    translate: 0 -@popover-shift;
+  }
+}
+@keyframes uv-popover-in-left {
+  from {
+    opacity: 0;
+    translate: @popover-shift 0;
+  }
+}
+@keyframes uv-popover-in-right {
+  from {
+    opacity: 0;
+    translate: -@popover-shift 0;
+  }
+}
+@keyframes uv-popover-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .uv {
   @popover-gap: 8px;
   @popover-arrow-size: 5px;
@@ -22,6 +56,9 @@
     font-weight: normal;
     line-height: 1.4;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 30%));
+
+    animation-duration: @popover-duration;
+    animation-timing-function: ease-in-out;
 
     &:focus {
       outline: none;
@@ -47,6 +84,7 @@
   .uv-popover--bottom {
     top: 100%;
     margin-top: @popover-gap;
+    animation-name: uv-popover-in-bottom;
     &::before {
       bottom: 100%;
       border-bottom-color: @popover-bg;
@@ -56,6 +94,7 @@
   .uv-popover--top {
     bottom: 100%;
     margin-bottom: @popover-gap;
+    animation-name: uv-popover-in-top;
     &::before {
       top: 100%;
       border-top-color: @popover-bg;
@@ -65,6 +104,7 @@
   .uv-popover--left {
     right: 100%;
     margin-right: @popover-gap;
+    animation-name: uv-popover-in-left;
     &::before {
       left: 100%;
       border-left-color: @popover-bg;
@@ -74,6 +114,7 @@
   .uv-popover--right {
     left: 100%;
     margin-left: @popover-gap;
+    animation-name: uv-popover-in-right;
     &::before {
       right: 100%;
       border-right-color: @popover-bg;
@@ -127,6 +168,12 @@
       &::before {
         bottom: @popover-arrow-inset;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uv-popover {
+      animation-name: uv-popover-fade-in;
     }
   }
 }
