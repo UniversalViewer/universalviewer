@@ -7,6 +7,7 @@ import {
   NextPage,
   PreviousPage,
 } from "../uv-shared-module/Icons";
+import CanvasList, { CanvasListItem } from "./CanvasList";
 
 export enum PagingDirection {
   First = "first",
@@ -30,6 +31,8 @@ interface Props {
   isFirst: boolean;
   isLast: boolean;
   onNavigate: (direction: PagingDirection) => void;
+  canvases: CanvasListItem[];
+  onGoTo: (index: number) => void;
 }
 
 const PagingControls: React.FC<Props> = ({
@@ -40,6 +43,8 @@ const PagingControls: React.FC<Props> = ({
   isFirst,
   isLast,
   onNavigate,
+  canvases,
+  onGoTo,
 }) => {
   const labels: Record<PagingDirection, string> = {
     [PagingDirection.First]: content.firstImage,
@@ -88,10 +93,13 @@ const PagingControls: React.FC<Props> = ({
         placement="top"
       >
         {(close) => (
-          // placeholder
-          <div style={{ padding: "8px" }}>
-            <p style={{ margin: "0 0 8px" }}>Page list goes here</p>
-          </div>
+          <CanvasList
+            items={canvases}
+            onSelect={(i) => {
+              close();
+              onGoTo(i);
+            }}
+          />
         )}
       </Popover>
 
