@@ -252,6 +252,23 @@ The menu has two groups:
 
 Captions are off until the user chooses a language.
 
+The menu stays open after a choice, so the language and colours can be chosen in turn. Its close button (named by the center panel's `content.close`), the captions button, Escape, Tab or a press outside the menu closes it. Pressing inside the menu but beside its items leaves it open.
+
+| Key | Does |
+| --- | --- |
+| Down or Up arrow, on the captions button | opens the menu, on the language showing |
+| Down or Up arrow | the next or previous item, wrapping at either end |
+| Home / End | the first / last item |
+| Enter or Space | chooses the item; the menu stays open |
+| Escape | closes the menu, returning to the captions button |
+| Tab | closes the menu and moves on |
+
+The close button and the menu's items are at least 44 by 44 pixels (WCAG 2.5.5 Target Size (Enhanced), AAA). While captions are off, the colours are dimmed, but they keep at least 7:1 contrast and can still be chosen.
+
+Captions are shown with their track's `language` (as the overlay's `lang`), so screen readers and browsers read and render them as that language (WCAG 3.1.2 Language of Parts). A track without a language takes the page's.
+
+Tests: `__tests__/AudioVisual/captions_tests.js`.
+
 ### Caption colours
 
 Unless configured otherwise, the menu offers UV's own five colour combinations, each with at least WCAG AAA (7:1) contrast, and named in the user's language (by the center panel's `content`):

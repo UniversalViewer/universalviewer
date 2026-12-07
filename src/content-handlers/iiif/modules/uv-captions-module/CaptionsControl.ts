@@ -21,6 +21,7 @@ export interface CaptionsContent {
   captionDarkBlueOnPeach: string;
   captionDarkRedOnMint: string;
   captionDarkPurpleOnYellow: string;
+  close: string;
 }
 
 export interface CaptionsControlState {
@@ -51,9 +52,13 @@ const itemKey = (item: HTMLElement): string =>
 // one item per caption track) and the colours. The button's name says which
 // captions are showing. The control is hidden while there are no tracks to
 // offer. Choosing a language fires CAPTION_TRACK_CHOSEN with the track's id,
-// or null for "Off"; choosing colours fires CAPTION_STYLE_CHOSEN.
+// or null for "Off"; choosing colours fires CAPTION_STYLE_CHOSEN. The menu
+// stays open after a choice, until its close button, Escape, Tab, the
+// captions button or a press elsewhere closes it.
 export class CaptionsControl extends BaseComponent {
   private _$button: JQuery;
+  private _$popup: JQuery;
+  private _$close: JQuery;
   private _$menu: JQuery;
   private _$languages: JQuery;
   private _$colours: JQuery;
@@ -95,10 +100,18 @@ export class CaptionsControl extends BaseComponent {
         this._$languages.attr("aria-label", content.captionLanguages),
         $('<div class="captions-separator" role="separator"></div>'),
         this._$colours.attr("aria-label", content.captionColours)
-      )
+      );
+
+    // The close button sits beside the menu, not in it: a menu may only
+    // contain menu items, groups and separators.
+    this._$close = $('<button type="button" class="captions-close"></button>')
+      .attr({ "aria-label": content.close, title: content.close })
+      .on("click", () => this._close(true));
+    this._$popup = $('<div class="captions-popup"></div>')
+      .append(this._$close, this._$menu)
       .hide();
 
-    this._$element.append(this._$button, this._$menu).hide();
+    this._$element.append(this._$button, this._$popup).hide();
 
     this._$button.on("click", () => {
       if (this._isOpen()) {
@@ -120,6 +133,16 @@ export class CaptionsControl extends BaseComponent {
     });
 
     this._$menu.on("keydown", (e: KeyboardEvent) => this._onMenuKeydown(e));
+
+    // Pressing the popup outside its items and close button (e.g. its top row
+    // or the separator) would move focus to the page, closing it: keep focus.
+    this._$popup.on("mousedown", (e: JQuery.MouseDownEvent) => {
+      if (
+        !$(e.target).closest("[role=menuitemradio], .captions-close").length
+      ) {
+        e.preventDefault();
+      }
+    });
 
     // Close the menu when focus leaves it some other way than its keys, e.g.
     // a screen reader moving focus elsewhere. Rebuilding the menu removes the
@@ -228,19 +251,19 @@ export class CaptionsControl extends BaseComponent {
   // below the top of whatever clips it (the window, or a container hiding
   // overflow), scrolling the menu when it's taller than that.
   private _fitMenu(): void {
-    const menu = this._$menu[0];
-    menu.style.maxHeight = "";
+    const popup = this._$popup[0];
+    popup.style.maxHeight = "";
 
     let top = 0;
-    for (let el = menu.parentElement; el; el = el.parentElement) {
+    for (let el = popup.parentElement; el; el = el.parentElement) {
       if (getComputedStyle(el).overflowY !== "visible") {
         top = Math.max(top, el.getBoundingClientRect().top);
       }
     }
 
-    const available = menu.getBoundingClientRect().bottom - top - 4;
-    if (menu.scrollHeight > available) {
-      menu.style.maxHeight = `${Math.floor(available)}px`;
+    const available = popup.getBoundingClientRect().bottom - top - 4;
+    if (popup.scrollHeight > available) {
+      popup.style.maxHeight = `${Math.floor(available)}px`;
     }
   }
 
@@ -249,7 +272,7 @@ export class CaptionsControl extends BaseComponent {
   }
 
   private _open(): void {
-    this._$menu.show();
+    this._$popup.show();
     this._fitMenu();
     this._$button.attr("aria-expanded", "true");
     document.addEventListener("mousedown", this._closeOnOutsidePress);
@@ -260,7 +283,7 @@ export class CaptionsControl extends BaseComponent {
   }
 
   private _close(returnFocus: boolean): void {
-    this._$menu.hide();
+    this._$popup.hide();
     this._$button.attr("aria-expanded", "false");
     document.removeEventListener("mousedown", this._closeOnOutsidePress);
 
@@ -270,8 +293,6 @@ export class CaptionsControl extends BaseComponent {
   }
 
   private _choose($item: JQuery): void {
-    this._close(true);
-
     const styleId = $item.attr("data-style");
     if (styleId) {
       this.fire(CaptionsEvents.CAPTION_STYLE_CHOSEN, styleId);

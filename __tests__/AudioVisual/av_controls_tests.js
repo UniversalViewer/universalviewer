@@ -35,7 +35,9 @@ const PLAYERS = [
       manifest: fixture("ranges-captioned-video-manifest.json"),
       // The player in use: the AV component keeps one per canvas.
       root: ".iiif-av-component .player:not([style*='none'])",
-      buttons: ".controls-container button",
+      // The bar's buttons, not the captions menu's close button (see
+      // captions_tests.js).
+      buttons: ".controls-container button:not(.captions-close)",
       names: {
         en: [
           "Previous",
@@ -93,7 +95,7 @@ const PLAYERS = [
     {
       manifest: fixture("captioned-video-manifest.json"),
       root: ".mejs__container",
-      buttons: ".mejs__controls button",
+      buttons: ".mejs__controls button:not(.captions-close)",
       names: {
         en: ["Play", "Mute", "Captions: Off", "Full Screen"],
         cy: ["Chwarae", "Mudo", "Capsiynau: I ffwrdd", "Sgrin lawn"],

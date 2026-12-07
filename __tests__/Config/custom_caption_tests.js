@@ -110,11 +110,18 @@ describe.each(PLAYERS)("Custom caption colours in %s", (_, player) => {
       items.map((item) => item.textContent)
     );
 
-  // Opens the captions menu and chooses an item from one of its groups
-  // (".captions-languages" or ".captions-colours"), by name or position.
+  // Opens the captions menu, unless it's still open from an earlier choice,
+  // and chooses an item from one of its groups (".captions-languages" or
+  // ".captions-colours"), by name or position.
   const choose = async (shown, group, item) => {
-    await (await shown.$(".captions-button")).click();
-    await shown.waitForSelector(".captions-menu", { visible: true });
+    const open = await shown.$eval(
+      ".captions-menu",
+      (menu) => menu.offsetParent !== null
+    );
+    if (!open) {
+      await (await shown.$(".captions-button")).click();
+      await shown.waitForSelector(".captions-menu", { visible: true });
+    }
     const items = await shown.$$(`${group} [role=menuitemradio]`);
     const names = await Promise.all(
       items.map((i) => i.evaluate((i) => i.textContent))

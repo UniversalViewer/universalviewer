@@ -30,7 +30,8 @@ export interface CanvasPosition {
 
 // The captions for a player. As playback moves, it offers the tracks of the
 // canvas being played in the captions menu, and shows the cue of the chosen
-// track for the current time in the overlay. The player places `$control` in
+// track for the current time in the overlay, marked with the track's
+// language so it's read and rendered as that language. The player places `$control` in
 // its controls and `$overlay` over its media, and reports where playback is
 // with update(). A player may play several canvases in turn (e.g. the AV
 // component's timeline), each with its own tracks.
@@ -113,10 +114,10 @@ export class CanvasCaptions {
         styles: this._styles,
         styleId: captionStyleId(style),
       });
-      this.$overlay.css({
-        backgroundColor: style.background,
-        color: style.color,
-      });
+      this.$overlay
+        .css({ backgroundColor: style.background, color: style.color })
+        // Without a language, the overlay takes the page's.
+        .attr("lang", (shown && shown.language) || null);
     }
 
     const text =

@@ -256,14 +256,18 @@ describe("Captions", () => {
       )
     ).asElement();
 
-  const chooseCaptions = async (player, label) => {
-    await (await player.$(".captions-button")).click();
-    await player.waitForSelector(".captions-menu", { visible: true });
-    await (await menuItem(player, label)).click();
-  };
-
   const isMenuOpen = (player) =>
     player.$eval(".captions-menu", (menu) => menu.offsetParent !== null);
+
+  // Opens the menu, unless it's still open from an earlier choice, and
+  // chooses an item.
+  const chooseCaptions = async (player, label) => {
+    if (!(await isMenuOpen(player))) {
+      await (await player.$(".captions-button")).click();
+      await player.waitForSelector(".captions-menu", { visible: true });
+    }
+    await (await menuItem(player, label)).click();
+  };
 
   const isButtonOn = (player) =>
     player.$eval(".captions-button", (b) => b.classList.contains("on"));
@@ -361,7 +365,8 @@ describe("Captions", () => {
 
       await expectCaption(player, WELSH_CUE_1);
       expect(await checkedLabel(player)).toBe("Welsh captions");
-      expect(await isMenuOpen(player)).toBe(false);
+      // The menu stays open, so more choices can follow.
+      expect(await isMenuOpen(player)).toBe(true);
       expect(await isButtonOn(player)).toBe(true);
     }, 60000);
 
@@ -435,7 +440,7 @@ describe("Captions", () => {
       await page.keyboard.press("End");
       expect(await focusedText()).toBe("Dark purple on yellow");
 
-      // Enter chooses the item, closes the menu and returns focus.
+      // Enter chooses the item, keeping the menu open and focus on the item.
       await page.keyboard.press("Home");
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("ArrowDown");
@@ -443,27 +448,29 @@ describe("Captions", () => {
       expect(await focusedText()).toBe("Welsh captions");
       await page.keyboard.press("Enter");
       await expectCaption(player, WELSH_CUE_1);
-      expect(await isMenuOpen(player)).toBe(false);
-      expect(await expanded()).toBe("false");
-      expect(await focusedText()).toBe("(captions button)");
+      expect(await checkedLabel(player)).toBe("Welsh captions");
+      expect(await isMenuOpen(player)).toBe(true);
+      expect(await expanded()).toBe("true");
+      expect(await focusedText()).toBe("Welsh captions");
 
       // Escape closes the menu without changing the captions.
-      await page.keyboard.press("Enter");
-      expect(await focusedText()).toBe("Welsh captions");
       await page.keyboard.press("Escape");
       expect(await isMenuOpen(player)).toBe(false);
+      expect(await expanded()).toBe("false");
       expect(await focusedText()).toBe("(captions button)");
       expect(await checkedLabel(player)).toBe("Welsh captions");
 
       // Space chooses too.
       await page.keyboard.press("Enter");
+      expect(await focusedText()).toBe("Welsh captions");
       await page.keyboard.press("Home");
       await page.keyboard.press(" ");
       await expectCaption(player, null);
       expect(await checkedLabel(player)).toBe("Off");
+      expect(await isMenuOpen(player)).toBe(true);
+      expect(await focusedText()).toBe("Off");
 
       // Tab moves on, closing the menu.
-      await page.keyboard.press("Enter");
       await page.keyboard.press("Tab");
       expect(await isMenuOpen(player)).toBe(false);
       expect(await expanded()).toBe("false");
@@ -488,8 +495,8 @@ describe("Captions", () => {
     it("presents the menu items to screen readers by name, with their checked state", async () => {
       const player = await load(manifest);
 
+      // The menu stays open after the choice.
       await chooseCaptions(player, "Welsh captions");
-      await (await player.$(".captions-button")).click();
 
       // The check mark and colour samples are drawn, not written, so they
       // aren't read out as part of an item's name.
@@ -587,6 +594,84 @@ describe("Captions", () => {
       expect(await checkedLabel(player)).toBe("Off");
     }, 60000);
 
+    it("closes the menu with its close button, keeping the captions chosen", async () => {
+      const player = await load(manifest);
+      const button = await player.$(".captions-button");
+
+      await chooseCaptions(player, "Welsh captions");
+      const close = await player.$(".captions-close");
+      expect(await accessibleName(close)).toBe("Close");
+
+      await close.click();
+      expect(await isMenuOpen(player)).toBe(false);
+      expect(
+        await button.evaluate((b) => b.getAttribute("aria-expanded"))
+      ).toBe("false");
+      expect(await focusedText()).toBe("(captions button)");
+      expect(await checkedLabel(player)).toBe("Welsh captions");
+      await expectCaption(player, WELSH_CUE_1);
+    }, 60000);
+
+    it("keeps the menu open when pressed beside its items", async () => {
+      const player = await load(manifest);
+      await chooseCaptions(player, "Welsh captions");
+
+      // The popup's top row, beside the close button, and the separator.
+      const popup = await (await player.$(".captions-popup")).boundingBox();
+      const separator = await (
+        await player.$(".captions-separator")
+      ).boundingBox();
+      for (const [x, y] of [
+        [popup.x + 10, popup.y + 10],
+        [separator.x + separator.width / 2, separator.y + separator.height / 2],
+      ]) {
+        await page.mouse.click(x, y);
+        expect(await isMenuOpen(player)).toBe(true);
+        expect(await focusedText()).toBe("Welsh captions");
+      }
+    }, 60000);
+
+    // WCAG 3.1.2 Language of Parts.
+    it("shows captions in their own language", async () => {
+      const player = await load(manifest);
+      const overlayLang = () =>
+        player.$eval(".captions-overlay", (overlay) =>
+          overlay.getAttribute("lang")
+        );
+
+      await chooseCaptions(player, "Welsh captions");
+      await expectCaption(player, WELSH_CUE_1);
+      expect(await overlayLang()).toBe("cy");
+
+      await chooseCaptions(player, "English captions");
+      await expectCaption(player, ENGLISH_CUE_1);
+      expect(await overlayLang()).toBe("en");
+    }, 60000);
+
+    // WCAG 2.5.5 Target Size (Enhanced, AAA).
+    it("makes the captions button, close button and menu items at least 44 by 44 pixels", async () => {
+      const player = await load(manifest);
+      await (await player.$(".captions-button")).click();
+
+      const tooSmall = await player.$$eval(
+        ".captions-button, .captions-close, .captions-menu [role=menuitemradio]",
+        (targets) =>
+          targets
+            .map((target) => {
+              const { width, height } = target.getBoundingClientRect();
+              return {
+                name:
+                  target.getAttribute("aria-label") ||
+                  target.textContent.trim(),
+                width,
+                height,
+              };
+            })
+            .filter(({ width, height }) => width < 44 || height < 44)
+      );
+      expect(tooSmall).toEqual([]);
+    }, 60000);
+
     it("labels the captions control in the user's language", async () => {
       const player = await load(manifest, { locales: "cy-GB" });
 
@@ -604,6 +689,11 @@ describe("Captions", () => {
           menu.getAttribute("aria-label")
         )
       ).toBe("Capsiynau");
+      expect(
+        await player.$eval(".captions-close", (close) =>
+          close.getAttribute("aria-label")
+        )
+      ).toBe("Cau");
       // Welsh first, then the rest alphabetically by their Welsh labels.
       expect(await menuLabels(player)).toEqual([
         "I ffwrdd",
