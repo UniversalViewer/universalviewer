@@ -45,6 +45,17 @@ const KNOWN_ISSUES = [
       /> pdfjs-dist > |^(yarn 4 audit:|npm: npm warn deprecated) (pdfjs-dist@3\.11\.174|tar@6\.2\.1|npmlog@5\.0\.1|gauge@3\.0\.2|are-we-there-yet@2\.0\.0|rimraf@3\.0\.2|glob@7\.2\.3|inflight@1\.0\.6)[ :]|^audit: (pdfjs-dist|tar|canvas|@mapbox\/node-pre-gyp) |^audit: universalviewer .* via .*pdfjs-dist$/,
     fix: "remove the unused pdfjs-dist dependency",
   },
+  {
+    // fsevents makes yarn 4 add node-gyp, which brings its own tar.
+    pattern: /^yarn 4 audit: tar@[\d.]+ .* via node-gyp@npm:\S+$/,
+    fix: "drop the fsevents optional dependency from @iiif/manifold",
+  },
+  {
+    // Yarn 4 merges an advisory hitting both tars into one line.
+    pattern:
+      /^yarn 4 audit: tar@6\.2\.1, [\d.]+ .* via @mapbox\/node-pre-gyp@npm:\S+, node-gyp@npm:\S+$/,
+    fix: "remove the unused pdfjs-dist dependency and drop the fsevents optional dependency from @iiif/manifold",
+  },
 ];
 
 const repoRoot = path.resolve(__dirname, "..");

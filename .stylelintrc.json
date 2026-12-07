@@ -28,6 +28,7 @@
       {
         "message": "Less drops the alpha from a four-argument rgb(); use fade(#hex, a%)"
       }
-    ]
+    ],
+    "value-no-invalid": null
   }
 }
