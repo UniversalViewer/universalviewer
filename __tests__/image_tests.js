@@ -299,7 +299,7 @@ describe("Universal Viewer", () => {
       );
       expect(isPrevDisabledInitially).toBe(true);
 
-      await page.$eval(".uv-btn.pagingControlButton.next", (el) => el.click());
+      await page.click(".uv-btn.pagingControlButton.next");
       await waitForCanvasValue(page, 1);
 
       const nextValue = getCanvasValue(page.url());
@@ -309,7 +309,7 @@ describe("Universal Viewer", () => {
       );
       expect(isPrevDisabledAfterNext).toBe(false);
 
-      await page.$eval(".uv-btn.pagingControlButton.prev", (el) => el.click());
+      await page.click(".uv-btn.pagingControlButton.prev");
       await waitForCanvasValue(page, 0);
 
       const previousValue = getCanvasValue(page.url());
