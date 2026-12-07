@@ -115,7 +115,7 @@
     "@universalviewer/uv-ebook-components": "1.0.2",
     "@webcomponents/webcomponentsjs": "^2.4.3",
     "classnames": "^2.3.1",
-    "dashjs": "2.6.7",
+    "dashjs": "5.3.0",
     "jquery": "3.7.1",
     "jquery-ui-dist": "^1.13.3",
     "jsviews": "1.2.0",
