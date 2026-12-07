@@ -231,6 +231,11 @@
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
+
+    // Stay highlighted while this button's popover is open
+    &[aria-haspopup][aria-expanded="true"] {
+      color: @icon-highlight;
+    }
   }
 
   // Tooltips
