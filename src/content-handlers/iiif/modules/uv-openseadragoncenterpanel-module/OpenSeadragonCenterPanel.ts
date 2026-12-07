@@ -181,10 +181,10 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
     }
 
     const events: Record<PagingDirection, string> = {
-      first: IIIFEvents.FIRST,
-      prev: IIIFEvents.PREV,
-      next: IIIFEvents.NEXT,
-      last: IIIFEvents.LAST,
+      [PagingDirection.First]: IIIFEvents.FIRST,
+      [PagingDirection.Prev]: IIIFEvents.PREV,
+      [PagingDirection.Next]: IIIFEvents.NEXT,
+      [PagingDirection.Last]: IIIFEvents.LAST,
     };
 
     this.pagingControlsRoot.render(

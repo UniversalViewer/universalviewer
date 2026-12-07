@@ -7,8 +7,12 @@ import {
   PreviousPage,
 } from "../uv-shared-module/Icons";
 
-export type PagingDirection = "first" | "prev" | "next" | "last";
-
+export enum PagingDirection {
+  First = "first",
+  Prev = "prev",
+  Next = "next",
+  Last = "last",
+}
 interface PagingContent {
   firstImage: string;
   previousImage: string;
@@ -37,16 +41,16 @@ const PagingControls: React.FC<Props> = ({
   onNavigate,
 }) => {
   const labels: Record<PagingDirection, string> = {
-    first: content.firstImage,
-    prev: content.previousImage,
-    next: content.nextImage,
-    last: content.lastImage,
+    [PagingDirection.First]: content.firstImage,
+    [PagingDirection.Prev]: content.previousImage,
+    [PagingDirection.Next]: content.nextImage,
+    [PagingDirection.Last]: content.lastImage,
   };
 
-  const start: PagingDirection = rtl ? "last" : "first";
-  const back: PagingDirection = rtl ? "next" : "prev";
-  const forward: PagingDirection = rtl ? "prev" : "next";
-  const end: PagingDirection = rtl ? "first" : "last";
+  const start = rtl ? PagingDirection.Last : PagingDirection.First;
+  const back = rtl ? PagingDirection.Next : PagingDirection.Prev;
+  const forward = rtl ? PagingDirection.Prev : PagingDirection.Next;
+  const end = rtl ? PagingDirection.First : PagingDirection.Last;
 
   const backDisabled = rtl ? isLast : isFirst;
   const forwardDisabled = rtl ? isFirst : isLast;
