@@ -46,6 +46,7 @@
     height: 100%;
     z-index: 10000;
     background: fade(#000, 70%);
+    background: color-mix(in srgb, #000 70%, transparent);
     color: #fff;
     text-align: center;
     padding-top: 30%;
@@ -86,6 +87,7 @@
 
     .label {
       background: fade(#424242, 85%);
+      background: color-mix(in srgb, #424242 85%, transparent);
       height: 25px;
       padding: 5px;
       color: #fff;
@@ -101,6 +103,7 @@
         top: 0;
         left: 0;
         border-top: 6px solid fade(#424242, 85%);
+        border-top: 6px solid color-mix(in srgb, #424242 85%, transparent);
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
       }
@@ -208,6 +211,7 @@
     float: left;
     padding: 10px 0 0 10px;
     color: fade(#fff, 50%);
+    color: color-mix(in srgb, #fff 50%, transparent);
     min-width: 150px;
     font-size: 14px;
     white-space: nowrap;
@@ -229,6 +233,7 @@
     border: none;
     border-radius: 0;
     background-color: fade(#fff, 25%);
+    background-color: color-mix(in srgb, #fff 25%, transparent);
 
     .ui-slider-handle {
       width: 1px;
@@ -329,6 +334,7 @@
 
 .ui-slider-range-scrub() {
   background: fade(#424242, 50%);
+  background: color-mix(in srgb, #424242 50%, transparent);
   box-sizing: border-box;
   cursor: pointer;
   left: 0;

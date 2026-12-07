@@ -26,7 +26,7 @@
     "declaration-property-value-disallowed-list": [
       { "/.*/": ["/\\brgb\\(([^,()]*,){3}/"] },
       {
-        "message": "Less drops the alpha from a four-argument rgb(); use fade(#hex, a%)"
+        "message": "Less drops the alpha from a four-argument rgb(); use color-mix(in srgb, #hex a%, transparent), after a fade(#hex, a%) fallback for older browsers"
       }
     ],
     "value-no-invalid": null

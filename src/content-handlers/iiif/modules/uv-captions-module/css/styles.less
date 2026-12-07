@@ -46,6 +46,7 @@
   margin: 0 0 4px;
   border-radius: 3px;
   background: fade(#1c1c1c, 90%);
+  background: color-mix(in srgb, #1c1c1c 90%, transparent);
   color: #fff;
 }
 
@@ -73,6 +74,7 @@
   &:focus {
     outline: none;
     background-color: fade(#fff, 15%);
+    background-color: color-mix(in srgb, #fff 15%, transparent);
   }
 
   &:focus-visible {
@@ -103,6 +105,7 @@
     &:focus {
       outline: none;
       background-color: fade(#fff, 15%);
+      background-color: color-mix(in srgb, #fff 15%, transparent);
     }
 
     &:focus-visible {
@@ -145,6 +148,7 @@
   padding: 0.2em 0.6em;
   border-radius: 2px;
   background: fade(#000, 75%);
+  background: color-mix(in srgb, #000 75%, transparent);
   color: #fff;
   font-size: clamp(14px, 2.4vw, 24px);
   line-height: 1.4;
@@ -157,6 +161,7 @@
   height: 1px;
   margin: 4px 0;
   background: fade(#fff, 25%);
+  background: color-mix(in srgb, #fff 25%, transparent);
 }
 
 // A sample of a caption style's colours, beside its name.
@@ -166,6 +171,7 @@
   margin-right: 8px;
   border-radius: 2px;
   outline: 1px solid fade(#fff, 40%);
+  outline: 1px solid color-mix(in srgb, #fff 40%, transparent);
   font-weight: bold;
   line-height: 1.4;
   text-align: center;
