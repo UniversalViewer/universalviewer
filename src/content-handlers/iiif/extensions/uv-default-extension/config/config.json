@@ -369,6 +369,10 @@
         "label": "Cymraeg"
       },
       {
+        "name": "de-DE",
+        "label": "Deutsch (DE)"
+      },
+      {
         "name": "en-GB",
         "label": "English (GB)"
       },
@@ -383,10 +387,6 @@
       {
         "name": "sv-SE",
         "label": "Svenska"
-      },
-      {
-        "name": "de-DE",
-        "label": "Deutsch (DE)"
       }
     ]
   },
