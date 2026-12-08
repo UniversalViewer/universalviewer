@@ -73,7 +73,6 @@ type PagingHeaderPanelContent = HeaderPanelContent & {
   firstImage: string;
   firstPage: string;
   folio: string;
-  goToImage: string;
   gallery: string;
   go: string;
   help: string;
@@ -129,6 +128,10 @@ type OpenSeadragonCenterPanelContent = CenterPanelContent & {
   zoomOut: string;
   adjustImage: string;
   layers: string;
+  firstImage: string;
+  goToImage: string;
+  lastImage: string;
+  of: string;
 };
 
 type OpenSeadragonCenterPanel = ModuleConfig & {

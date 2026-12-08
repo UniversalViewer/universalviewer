@@ -208,8 +208,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
     this.pagingControlsRoot.render(
       createElement(PagingControls, {
-        content: (<Config>this.extension.data.config).modules.pagingHeaderPanel
-          .content,
+        content: this.content,
         rtl: helper.isRightToLeft(),
         index,
         total,

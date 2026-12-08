@@ -376,7 +376,11 @@
         "zoomIn": "$zoomIn",
         "zoomOut": "$zoomOut",
         "adjustImage": "$adjustImage",
-        "layers": "$layers"
+        "layers": "$layers",
+        "goToImage": "$goToImage",
+        "firstImage": "$firstImage",
+        "lastImage": "$lastImage",
+        "of": "$of"
       }
     },
 
