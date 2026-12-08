@@ -1,5 +1,36 @@
 @import "mobile";
 
+// Registered so they can be animated
+@property --uv-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --uv-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes uv-fade-top {
+  from {
+    --uv-fade-top: 0px;
+  }
+  to {
+    --uv-fade-top: 16px;
+  }
+}
+
+@keyframes uv-fade-bottom {
+  from {
+    --uv-fade-bottom: 16px;
+  }
+  to {
+    --uv-fade-bottom: 0px;
+  }
+}
+
 .overlay-controls() {
   z-index: 1;
   display: flex;

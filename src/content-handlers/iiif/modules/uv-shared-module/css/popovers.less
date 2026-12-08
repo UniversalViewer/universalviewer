@@ -34,6 +34,37 @@
   }
 }
 
+// this defines a fade at the top and bottom of the popover which appears only when scrolling is activated
+@property --uv-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --uv-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes uv-fade-top {
+  from {
+    --uv-fade-top: 0px;
+  }
+  to {
+    --uv-fade-top: 16px;
+  }
+}
+
+@keyframes uv-fade-bottom {
+  from {
+    --uv-fade-bottom: 16px;
+  }
+  to {
+    --uv-fade-bottom: 0px;
+  }
+}
+
 .uv {
   @popover-gap: 8px;
   @popover-arrow-size: 5px;
@@ -77,6 +108,33 @@
     max-height: min(400px, 60vh);
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    // Fade the content out at the top and bottom edges
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--uv-fade-top),
+      #000 calc(100% - var(--uv-fade-bottom)),
+      transparent 100%
+    );
+
+    // Without scroll animations: a fixed fade at both ends
+    --uv-fade-top: 12px;
+    --uv-fade-bottom: 12px;
+
+    // With them: the top fade grows over the first 24px of scrolling,
+    // and the bottom fade shrinks over the last 24px
+    @supports (animation-timeline: scroll()) {
+      --uv-fade-top: 0px;
+      --uv-fade-bottom: 0px;
+      animation:
+        uv-fade-top linear both,
+        uv-fade-bottom linear both;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range:
+        0 24px,
+        calc(100% - 24px) 100%;
+    }
   }
 
   // Placement
