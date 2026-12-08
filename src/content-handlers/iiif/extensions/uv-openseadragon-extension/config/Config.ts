@@ -73,6 +73,7 @@ type PagingHeaderPanelContent = HeaderPanelContent & {
   firstImage: string;
   firstPage: string;
   folio: string;
+  goToImage: string;
   gallery: string;
   go: string;
   help: string;

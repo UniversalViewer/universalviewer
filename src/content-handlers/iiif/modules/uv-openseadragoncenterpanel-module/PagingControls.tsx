@@ -21,6 +21,7 @@ interface PagingContent {
   nextImage: string;
   lastImage: string;
   of: string;
+  goToImage: string;
 }
 
 interface Props {
@@ -64,7 +65,6 @@ const PagingControls: React.FC<Props> = ({
   const forwardDisabled = rtl ? isFirst : isLast;
 
   const counter = `${index + 1} ${content.of.replace("{0}", total.toString())}`;
-  const goToLabel = "Go to image"; // JM todo: add to content
 
   return (
     <>
@@ -89,7 +89,7 @@ const PagingControls: React.FC<Props> = ({
       </Button>
 
       <Popover
-        label={goToLabel}
+        label={content.goToImage}
         trigger={counter}
         triggerClassName="uv-btn--text pagingIndex"
         placement="top"

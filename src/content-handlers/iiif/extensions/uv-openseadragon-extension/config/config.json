@@ -333,7 +333,8 @@
         "previousImage": "$previousImage",
         "previousPage": "$previousPage",
         "settings": "$settings",
-        "twoUp": "$twoPageView"
+        "twoUp": "$twoPageView",
+        "goToImage": "$goToImage"
       }
     },
     "centerPanel": {
