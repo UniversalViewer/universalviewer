@@ -1,9 +1,11 @@
 .uv {
   .overlay {
+    color: @overlay-text-color;
+
     .middle {
       .content {
         .heading {
-          color: #000;
+          color: @overlay-headings-text-color;
           font-size: 18px;
           font-weight: bold;
           margin: 15px 0 0;
@@ -11,9 +13,7 @@
         }
       }
     }
-
-    color: @text-secondary-color;
-
+  
     &.share {
       width: 280px;
       padding: 0 0 0 8px;
