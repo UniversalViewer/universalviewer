@@ -1,5 +1,27 @@
 @import "mobile";
 
+.overlay-controls() {
+  z-index: 1;
+  display: flex;
+  gap: 0;
+
+  box-shadow:
+    0 2px 8px rgb(0 0 0 / 15%),
+    0 8px 24px rgb(0 0 0 / 20%);
+
+  --uv-tooltip-bg: rgb(26 26 26 / 60%);
+
+  .uv-btn,
+  .uv-tooltip {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari */
+  }
+
+  .uv-btn {
+    background: rgb(26 26 26 / 60%);
+  }
+}
+
 .uv-iiif-extension-host.uv-openseadragon-extension {
   .centerPanel {
     // this is to let the clicks pass through to the background panel. When all extensions use the same panel structure, this can be moved up to the generic center panel css.
@@ -21,14 +43,16 @@
     .attribution,
     .subtitle .expand-btn,
     .imageControlsContainer,
-    #osd-navigator-container {
+    #osd-navigator-container,
+    .pagingControlsContainer {
       pointer-events: auto;
     }
 
     // fade out behaviour
     .imageControlsContainer,
     #osd-navigator-container,
-    .paging.btn {
+    .paging.btn,
+    .pagingControlsContainer {
       transition-property: opacity;
       transition-timing-function: linear;
       transition-duration: var(--fade-length, 250ms);
@@ -37,7 +61,8 @@
     &.fade-out {
       .imageControlsContainer,
       #osd-navigator-container,
-      .paging.btn {
+      .paging.btn,
+      .pagingControlsContainer {
         opacity: 0;
         pointer-events: none;
       }
@@ -78,6 +103,14 @@
       pointer-events: auto;
 
       .border-radius(0);
+
+      &.is-hidden {
+        display: none;
+      }
+
+      .md-mediaquery({
+        display: none;
+      });
 
       &.prev {
         background-image: data-uri("../img/left_arrow.png");
@@ -171,32 +204,45 @@
       width: 100% !important;
 
       .imageControlsContainer {
+        .overlay-controls();
         position: absolute;
         top: 0;
         left: 0;
-        z-index: 1;
         display: none; // hide on small screens (mobile footer provides these buttons instead)
-        flex-direction: column; // change this to 'row' for horizontal buttons
-        gap: 0;
+        flex-direction: column;
 
-        box-shadow:
-          0 2px 8px rgb(0 0 0 / 15%),
-          0 8px 24px rgb(0 0 0 / 20%);
+        .md-mediaquery({
+          display: flex;
+        });
+      }
+
+      .pagingControlsContainer {
+        .overlay-controls();
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-inline: auto;
+        width: fit-content;
+        flex-direction: row;
+        display: none; // hide on small screens
 
         .md-mediaquery({
           display: flex;
         });
 
-        --uv-tooltip-bg: rgb(26 26 26 / 60%);
-
-        .uv-btn,
-        .uv-tooltip {
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px); /* Safari */
-        }
-
-        .uv-btn {
+        .pagingIndex {
+          display: flex;
+          align-items: center;
+          height: 30px;
+          padding: 0 10px;
           background: rgb(26 26 26 / 60%);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          color: #fff;
+          font-size: @font-size-small;
+          white-space: nowrap;
+          font-variant-numeric: tabular-nums; // stops the width jumping as the numbers change
         }
       }
     }

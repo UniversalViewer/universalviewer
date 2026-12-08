@@ -10,6 +10,7 @@ import { Config } from "../../extensions/uv-openseadragon-extension/config/Confi
 import { createElement } from "react";
 import { createRoot, Root } from "react-dom/client";
 import ImageControls from "./ImageControls";
+import PagingControls, { PagingDirection } from "./PagingControls";
 
 export class OpenSeadragonCenterPanel extends CenterPanel<
   Config["modules"]["openSeadragonCenterPanel"]
@@ -30,6 +31,9 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   imageControlsRoot: Root;
   hasChoices: boolean = false;
+
+  $pagingControlsContainer: JQuery;
+  pagingControlsRoot: Root;
 
   // The AdjustImageDialogue and ChoiceSwitchDialogue return focus to the old jquery buttons,
   // so these getters allow them access - but ultimately the dialogues should be redesigned and become part of the ImageControls react component,
@@ -69,11 +73,19 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       this.setNavigatorVisible();
     });
 
+    this.extensionHost.subscribe(
+      IIIFEvents.CANVAS_INDEX_CHANGE,
+      (canvasIndex: number) => {
+        this.renderPagingControls(canvasIndex);
+      }
+    );
+
     this.createUI();
   }
 
   createUI(): void {
     this.createImageControls();
+    this.createPagingControls();
     this.createNavigationButtons();
     this.hidePrevButton();
     this.hideNextButton();
@@ -144,6 +156,50 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
     const indices = this.extension.getPagedIndices();
     this.hasChoices = this.indicesIncludeChoices(indices);
     this.renderImageControls();
+  }
+
+  createPagingControls(): void {
+    this.$pagingControlsContainer = $(
+      '<div class="pagingControlsContainer"></div>'
+    );
+    this.$content.append(this.$pagingControlsContainer);
+    this.pagingControlsRoot = createRoot(this.$pagingControlsContainer[0]);
+    this.renderPagingControls();
+  }
+
+  renderPagingControls(
+    index: number = this.extension.helper.canvasIndex
+  ): void {
+    if (!this.pagingControlsRoot) return;
+
+    const helper = this.extension.helper;
+    const total = helper.getTotalCanvases();
+
+    if (total <= 1) {
+      this.pagingControlsRoot.render(null);
+      return;
+    }
+
+    const events: Record<PagingDirection, string> = {
+      [PagingDirection.First]: IIIFEvents.FIRST,
+      [PagingDirection.Prev]: IIIFEvents.PREV,
+      [PagingDirection.Next]: IIIFEvents.NEXT,
+      [PagingDirection.Last]: IIIFEvents.LAST,
+    };
+
+    this.pagingControlsRoot.render(
+      createElement(PagingControls, {
+        content: (<Config>this.extension.data.config).modules.pagingHeaderPanel
+          .content,
+        rtl: helper.isRightToLeft(),
+        index,
+        total,
+        isFirst: helper.isFirstCanvas(index),
+        isLast: helper.isLastCanvas(index),
+        onNavigate: (direction: PagingDirection) =>
+          this.extensionHost.publish(events[direction]),
+      })
+    );
   }
 
   createNavigationButtons(): void {
@@ -303,12 +359,12 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   hidePrevButton(): void {
     this.disablePrevButton();
-    this.$prevButton.hide();
+    this.$prevButton.addClass("is-hidden");
   }
 
   showPrevButton(): void {
     this.enablePrevButton();
-    this.$prevButton.show();
+    this.$prevButton.removeClass("is-hidden");
   }
 
   disableNextButton(): void {
@@ -325,12 +381,12 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   hideNextButton(): void {
     this.disableNextButton();
-    this.$nextButton.hide();
+    this.$nextButton.addClass("is-hidden");
   }
 
   showNextButton(): void {
     this.enableNextButton();
-    this.$nextButton.show();
+    this.$nextButton.removeClass("is-hidden");
   }
 
   setupControlsFade(): void {

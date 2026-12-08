@@ -284,34 +284,38 @@ describe("Universal Viewer", () => {
 
     // can navigate back and forth
     it("can navigate back and forth", async () => {
-      await page.waitForSelector(".btn.imageBtn.next", { visible: true });
-      await page.waitForSelector(".btn.imageBtn.prev", { visible: true });
+      await page.waitForSelector(".uv-btn.pagingControlButton.next", {
+        visible: true,
+      });
+      await page.waitForSelector(".uv-btn.pagingControlButton.prev", {
+        visible: true,
+      });
 
       const startValue = getCanvasValue(page.url());
 
       const isPrevDisabledInitially = await page.$eval(
-        ".btn.imageBtn.prev",
-        (btn) => btn.disabled
+        ".uv-btn.pagingControlButton.prev",
+        (btn) => btn.getAttribute("aria-disabled") === "true"
       );
       expect(isPrevDisabledInitially).toBe(true);
 
-      await page.click(".btn.imageBtn.next");
+      await page.click(".uv-btn.pagingControlButton.next");
       await waitForCanvasValue(page, 1);
 
       const nextValue = getCanvasValue(page.url());
       const isPrevDisabledAfterNext = await page.$eval(
-        ".btn.imageBtn.prev",
-        (btn) => btn.disabled
+        ".uv-btn.pagingControlButton.prev",
+        (btn) => btn.getAttribute("aria-disabled") === "true"
       );
       expect(isPrevDisabledAfterNext).toBe(false);
 
-      await page.click(".btn.imageBtn.prev");
+      await page.click(".uv-btn.pagingControlButton.prev");
       await waitForCanvasValue(page, 0);
 
       const previousValue = getCanvasValue(page.url());
       const isPrevDisabledAgain = await page.$eval(
-        ".btn.imageBtn.prev",
-        (btn) => btn.disabled
+        ".uv-btn.pagingControlButton.prev",
+        (btn) => btn.getAttribute("aria-disabled") === "true"
       );
       expect(isPrevDisabledAgain).toBe(true);
 
@@ -394,7 +398,7 @@ describe("Universal Viewer", () => {
       // One-up on p2: publishes p2's target.
       await page.click(oneUpButton);
       await waitForPressed(oneUpButton);
-      await page.click(".btn.imageBtn.next");
+      await page.click(".uv-btn.next");
       await waitForCanvasValue(page, 1);
       await doubleClickViewer(page);
       await waitForAnnotationOn(page, "p2");
