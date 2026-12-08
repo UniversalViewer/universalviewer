@@ -22,30 +22,23 @@
   syntax: "<color>";
 }
 
-
-
 @property --uv-theme-panel-heading-text-color {
   syntax: "<color>";
 }
 
-
-
 @property --uv-theme-dialog-bg-color {
   syntax: "<color>";
 }
+
 @property --uv-theme-dialog-text-color {
   syntax: "<color>";
 }
-
-
-
-
-
 
 // // Links and buttons
 @property --uv-theme-panel-link-primary-color {
   syntax: "<color>";
 }
+
 @property --uv-theme-panel-link-secondary-color {
   syntax: "<color>";
 }
@@ -54,7 +47,6 @@
 @property --uv-theme-search-highlight-color {
   syntax: "<color>";
 }
-
 
 // Responsive sizes
 
@@ -76,7 +68,10 @@
 // -------------------------
 
 @default-brand-primary: #10819a;
-@brand-primary: var(--uv-theme-primary-color, @default-brand-primary); // #14a4c3 tuned for 4.5 contrast with white text
+@brand-primary: var(
+  --uv-theme-primary-color,
+  @default-brand-primary
+); // #14a4c3 tuned for 4.5 contrast with white text
 @brand-primary-light: lighten(@default-brand-primary, 60%);
 @brand-primary-lighter: lighten(@default-brand-primary, 90%);
 
@@ -103,14 +98,17 @@
 // -------------------------
 
 // @default-link-color:#26b5cc;
-@default-link-color:#3db8ca;
+@default-link-color: #3db8ca;
 @link-color: var(--uv-theme-primary-color, @default-link-color);
 @link-hover-color: lighten(@default-link-color, 10%);
 
 // @link-secondary-color: @default-brand-secondary;
-@link-secondary-color: var(--uv-theme-panel-link-secondary-color, @default-brand-secondary);
+@link-secondary-color: var(
+  --uv-theme-panel-link-secondary-color,
+  @default-brand-secondary
+);
 // @link-secondary-hover-color: lighten(@link-secondary-color, 10%);
-@link-secondary-hover-color: color-mix(@default-brand-secondary, #fff );
+@link-secondary-hover-color: color-mix(@default-brand-secondary, #fff);
 
 // Typography
 // -------------------------
@@ -264,11 +262,13 @@
 
 @overlay-modal-bg: rgba(0, 0, 0, 0.5);
 @overlay-bg: var(--uv-theme-dialog-bg-color, #fff);
-@overlay-group-bg: #f5f5f5; // unused 
-
+@overlay-group-bg: #f5f5f5; // unused
 
 @overlay-text-color: var(--uv-theme-dialog-text-color, #000);
-@overlay-headings-text-color:  var(--uv-theme-dialog-text-color, @headings-color);
+@overlay-headings-text-color: var(
+  --uv-theme-dialog-text-color,
+  @headings-color
+);
 // Miscellaneous
 // -------------------------
 
@@ -296,5 +296,7 @@
 @icon-prefix: uv-icon;
 
 // Ext -  Search results
-@search-result-color: var( --uv-theme-search-highlight-color, desaturate(@default-brand-secondary, 40%)) ;
-
+@search-result-color: var(
+  --uv-theme-search-highlight-color,
+  desaturate(@default-brand-secondary, 40%)
+);
