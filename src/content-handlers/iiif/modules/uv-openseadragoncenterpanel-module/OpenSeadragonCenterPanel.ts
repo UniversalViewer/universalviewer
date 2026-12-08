@@ -84,6 +84,13 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       }
     );
 
+    this.extensionHost.subscribe(
+      OpenSeadragonExtensionEvents.PAGING_TOGGLED,
+      () => {
+        this.renderPagingControls();
+      }
+    );
+
     this.createUI();
   }
 
@@ -216,6 +223,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
             OpenSeadragonExtensionEvents.IMAGE_SEARCH,
             index
           ),
+        currentIndices: this.extension.getPagedIndices(index),
       })
     );
   }

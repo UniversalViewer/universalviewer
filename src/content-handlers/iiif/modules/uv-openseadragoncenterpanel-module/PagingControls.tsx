@@ -33,6 +33,7 @@ interface Props {
   onNavigate: (direction: PagingDirection) => void;
   canvases: CanvasListItem[];
   onGoTo: (index: number) => void;
+  currentIndices: number[];
 }
 
 const PagingControls: React.FC<Props> = ({
@@ -45,6 +46,7 @@ const PagingControls: React.FC<Props> = ({
   onNavigate,
   canvases,
   onGoTo,
+  currentIndices,
 }) => {
   const labels: Record<PagingDirection, string> = {
     [PagingDirection.First]: content.firstImage,
@@ -95,6 +97,7 @@ const PagingControls: React.FC<Props> = ({
         {(close) => (
           <CanvasList
             items={canvases}
+            currentIndices={currentIndices}
             onSelect={(i) => {
               close();
               onGoTo(i);
