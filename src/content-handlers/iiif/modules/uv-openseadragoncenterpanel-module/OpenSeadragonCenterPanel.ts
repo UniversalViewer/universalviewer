@@ -342,7 +342,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   createPageViewControls(): void {
     this.$pageViewControlsContainer = $('<div class="pageViewControlsContainer"></div>');
-    this.$content.prepend(this.$pageViewControlsContainer);
+    this.$content.append(this.$pageViewControlsContainer);
     this.pageViewControlsRoot = createRoot(this.$pageViewControlsContainer[0]);
     this.renderPageViewControls();
   }
