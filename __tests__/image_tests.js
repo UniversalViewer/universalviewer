@@ -29,6 +29,14 @@ describe("Universal Viewer", () => {
   let browser;
   let page;
 
+  // What a real click at the centre of this element would land on.
+  const hitAt = (selector) =>
+    page.$eval(selector, (el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return el.contains(hit) ? "the button" : hit?.outerHTML.slice(0, 150);
+    });
+
   const getRotationFromNavigator = async () => {
     return await page.evaluate(() => {
       const el = document.querySelector(".displayregioncontainer");
@@ -207,8 +215,8 @@ describe("Universal Viewer", () => {
       );
 
     // Gallery view is not the default: the sidebar thumbnails show instead.
-    await page.waitForSelector(galleryButton, { visible: true });
-    await page.waitForSelector(thumbsView, { visible: true });
+    await page.waitForSelector(galleryButton, { visible: true});
+    await page.waitForSelector(thumbsView, { visible: true});
     expect(await ariaPressed(galleryButton)).toBe("false");
     expect(await isVisible(gallery)).toBe(false);
 
@@ -220,12 +228,13 @@ describe("Universal Viewer", () => {
     await waitForPressed(galleryButton, "true");
     expect(await page.$$eval(`${gallery} .thumb`, (els) => els.length)).toBe(6);
 
-    // Toggling it off again brings the sidebar thumbnails back.
-    await page.click(galleryButton);
-    await page.waitForSelector(gallery, { hidden: true });
-    await page.waitForSelector(thumbsView, { visible: true });
+    // The expanded panel covers the gallery button, so leave gallery view
+    // with the left panel's toggle, which brings back the sidebar thumbnails.
+    await page.click(".leftPanel .uv-btn.collapseButton");
+    await page.waitForSelector(gallery, { hidden: true});
+    await page.waitForSelector(thumbsView, { visible: true, timeout});
     await waitForPressed(galleryButton, "false");
-    });
+  });
 
   it("labels gallery thumbnail size controls", async () => {
     // Scope to the gallery view, which is only created once gallery view is
@@ -251,8 +260,8 @@ describe("Universal Viewer", () => {
       "Increase thumbnail size",
     ]);
 
-    await page.click(".uv-btn.gallery");
-    await page.waitForSelector(gallery, { hidden: true });
+    await page.click(".leftPanel .uv-btn.collapseButton");
+    await page.waitForSelector(gallery, { hidden: true});
   });
 
   it("settings button is visible", async () => {

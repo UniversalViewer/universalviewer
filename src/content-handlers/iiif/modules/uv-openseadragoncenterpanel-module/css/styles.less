@@ -208,6 +208,10 @@
       position: relative;
       width: 100% !important;
 
+      .attribution {
+        z-index: 2
+      }
+
       .imageControlsContainer {
         .overlay-controls();
         position: absolute;
@@ -249,6 +253,7 @@
         width: fit-content;
         flex-direction: row;
         display: none; // hide on small screens
+        z-index: 3;
 
         &:has(.uv-popover) .uv-tooltip {
           display: none;

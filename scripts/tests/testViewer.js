@@ -63,13 +63,10 @@ const viewerUrl = (manifestUrl, locales) => {
 };
 
 // Wait for One-Up View to fully load.
+// In one-up view, the page view toggle offers two-up.
 const waitForOneUp = (page) =>
-  page.waitForFunction(
-    (sel) =>
-      document.querySelector(sel)?.getAttribute("aria-pressed") === "true",
-    {},
-    oneUpButton
-  );
+  page.waitForSelector(".uv-btn.pagingToggle.two-up", { visible: true }
+);
 
 module.exports = {
   afterDoubleClickDebounce,
