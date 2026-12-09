@@ -10,24 +10,28 @@
     translate: 0 @popover-shift;
   }
 }
+
 @keyframes uv-popover-in-bottom {
   from {
     opacity: 0;
     translate: 0 -@popover-shift;
   }
 }
+
 @keyframes uv-popover-in-left {
   from {
     opacity: 0;
     translate: @popover-shift 0;
   }
 }
+
 @keyframes uv-popover-in-right {
   from {
     opacity: 0;
     translate: -@popover-shift 0;
   }
 }
+
 @keyframes uv-popover-fade-in {
   from {
     opacity: 0;
@@ -38,13 +42,13 @@
 @property --uv-fade-top {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
 @property --uv-fade-bottom {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
 @keyframes uv-fade-top {

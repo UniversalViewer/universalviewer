@@ -53,8 +53,8 @@ const CanvasList: React.FC<Props> = ({ items, currentIndices, onSelect }) => {
               <span className="uv-canvas-list__index">{item.index + 1}</span>
               {item.label && (
                 <>
-                <span className="sr-only">, </span>
-                <span className="uv-canvas-list__label">{item.label}</span>
+                  <span className="sr-only">, </span>
+                  <span className="uv-canvas-list__label">{item.label}</span>
                 </>
               )}
             </button>
