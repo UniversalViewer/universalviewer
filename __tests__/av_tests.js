@@ -1,5 +1,6 @@
 let puppeteer;
-const { BASE_URL } = require("../scripts/testBaseUrl");
+const { BASE_URL } = require("../scripts/tests/testBaseUrl");
+const { expectPanelTitle, viewerUrl } = require("../scripts/tests/testViewer");
 
 // AV (audiovisual) manifest for AV-specific behaviour. A simple single-file
 // AV manifest (no ranges) is rendered by the mediaelement extension.
@@ -83,34 +84,12 @@ const AV_MULTILINGUAL_LABEL_CAPTIONED_MANIFESTS = [
 // The options are the English VTT and the Welsh SRT.
 const AV_MULTIPLE_LANGUAGE_CAPTIONS_MANIFEST = `${BASE_URL}/test-fixtures/multiple-language-captions-video-manifest.json`;
 
-const viewerUrl = (manifestUrl, locales) => {
-  const url = `${BASE_URL}#?manifest=${encodeURIComponent(manifestUrl)}`;
-  return locales ? `${url}&locales=${locales}` : url;
-};
-
-// The center panel titles the player above the media. The mediaelement panel
-// uses the manifest's label (MediaElementCenterPanel.createUI), while the AV
-// panel uses the current range's label, falling back to the canvas'
-// (AVCenterPanel._setTitle).
-const expectPanelTitle = async (page, expected) => {
-  await page.waitForSelector(".centerPanel h1.title", { visible: true });
-  await page.waitForFunction(() => {
-    const title = document.querySelector(".centerPanel h1.title");
-    return title && title.textContent.trim().length > 0;
-  });
-
-  const title = await page.$eval(".centerPanel h1.title", (el) =>
-    el.textContent.trim()
-  );
-  expect(title).toBe(expected);
-};
-
 describe("Universal Viewer", () => {
   let browser;
   let page;
 
   beforeAll(async () => {
-    puppeteer = (await import("puppeteer")).default; 
+    puppeteer = (await import("puppeteer")).default;
     browser = await puppeteer.launch({
       headless: true,
       args: ["--no-sandbox", "--disable-setuid-sandbox"],

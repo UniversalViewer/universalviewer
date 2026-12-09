@@ -1078,27 +1078,27 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
             }
           } else {
             // bottom to top
-            for (let i = resources.length; i > 0; i--) {
+            for (let i = 0; i < resources.length - 1; i++) {
               page = resources[i];
-              nextPage = resources[i - 1];
-              nextPage.y = (page.y || 0) - page.height;
+              nextPage = resources[i + 1];
+              nextPage.y = (page.y || 0) - nextPage.height;
             }
           }
         } else {
           // horizontal alignment
-          if (this.extension.helper.isLeftToRight()) {
+          if (this.extension.helper.isRightToLeft()) {
+            // right to left
+            for (let i = 0; i < resources.length - 1; i++) {
+              page = resources[i];
+              nextPage = resources[i + 1];
+              nextPage.x = (page.x || 0) - nextPage.width;
+            }
+          } else {
             // left to right
             for (let i = 0; i < resources.length - 1; i++) {
               page = resources[i];
               nextPage = resources[i + 1];
               nextPage.x = (page.x || 0) + page.width;
-            }
-          } else {
-            // right to left
-            for (let i = resources.length - 1; i > 0; i--) {
-              page = resources[i];
-              nextPage = resources[i - 1];
-              nextPage.x = (page.x || 0) - page.width;
             }
           }
         }
