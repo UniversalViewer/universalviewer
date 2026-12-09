@@ -46,14 +46,6 @@ Determines if selection of multiple images for download is enabled. Allows for u
 **Default**: `false`  
 Determines if locale toggle is enabled - a header button which switches between English and Welsh. Set in config.json files.
 
-#### pagingHeaderPanel
-
-##### pagingToggleEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if paging toggle is enabled - when false, one up and two up buttons are removed.
-
 #### openSeadragonCenterPanel
 
 ##### autoHideControls
@@ -73,6 +65,12 @@ Determines if home control is shown in image adjustment buttons - resets zoom le
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if adjust image control is shown - contrast/brightness/saturation.
+
+##### pagingToggleEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Determines if paging toggle is enabled - when false, one up and two up buttons are removed.
 
 #### footerPanel
 
@@ -616,8 +614,6 @@ Determines if sharing is enabled.
 
 #### headerPanel
 
-For OSD, these options may need to be modified from within pagingHeaderPanel instead.
-
 ##### centerOptionsEnabled
 
 **Type**: `boolean`  
@@ -796,7 +792,7 @@ Determines if center options are enabled.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Determines if locale toggle is enabled - button within header to switch between English and Welsh. Has to be set to true on pagingHeaderPanel to work.
+Determines if locale toggle is enabled - button within header to switch between English and Welsh.
 
 ##### settingsButtonEnabled
 
