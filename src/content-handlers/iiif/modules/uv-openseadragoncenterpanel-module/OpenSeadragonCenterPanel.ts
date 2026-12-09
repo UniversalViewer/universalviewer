@@ -82,6 +82,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
     this.extensionHost.subscribe(IIIFEvents.SETTINGS_CHANGE, () => {
       this.setNavigatorVisible();
+      this.updatePagingToggle();
     });
 
     this.extensionHost.subscribe(
@@ -95,16 +96,6 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       OpenSeadragonExtensionEvents.PAGING_TOGGLED,
       () => {
         this.renderPagingControls();
-      }
-    );
-
-        this.extensionHost.subscribe(IIIFEvents.SETTINGS_CHANGE, () => {
-      this.updatePagingToggle();
-    });
-
-    this.extensionHost.subscribe(
-      OpenSeadragonExtensionEvents.PAGING_TOGGLED,
-      () => {
         this.updatePagingToggle();
       }
     );
@@ -350,7 +341,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
   }
 
   createPageViewControls(): void {
-    this.$pageViewControlsContainer = $('<div class="pagingRightOptions"></div>');
+    this.$pageViewControlsContainer = $('<div class="pageViewControlsContainer"></div>');
     this.$content.prepend(this.$pageViewControlsContainer);
     this.pageViewControlsRoot = createRoot(this.$pageViewControlsContainer[0]);
     this.renderPageViewControls();
@@ -367,7 +358,9 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
         content: this.content,
         galleryOpen: this.galleryOpen,
         onPagingChange: (enabled: boolean) => {
-          this.updateSettings({ pagingEnabled: enabled });
+          const settings = { pagingEnabled: enabled };
+          this.extension.updateSettings(settings);
+          this.extensionHost.publish(IIIFEvents.UPDATE_SETTINGS, settings);
           this.extensionHost.publish(
             OpenSeadragonExtensionEvents.PAGING_TOGGLED,
             enabled
@@ -375,6 +368,20 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
         },
       })
     );
+  }
+
+  openGallery(): void {
+    this.galleryOpen = true;
+    this.renderPageViewControls();
+  }
+
+  closeGallery(): void {
+    this.galleryOpen = false;
+    this.renderPageViewControls();
+  }
+
+  updatePagingToggle(): void {
+    this.renderPageViewControls();
   }
 
   openPagesHandler(): void {
@@ -532,5 +539,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
     } else {
       this.$title.removeClass("rtl");
     }
+
+    this.renderPageViewControls();
   }
 }

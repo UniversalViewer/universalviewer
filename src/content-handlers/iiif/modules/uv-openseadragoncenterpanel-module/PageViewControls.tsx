@@ -6,7 +6,7 @@ import OpenSeadragonExtension from "../../extensions/uv-openseadragon-extension/
 import { Config } from "../../extensions/uv-openseadragon-extension/config/Config";
 import { OneUp, TwoUp, Gallery } from "../uv-shared-module/Icons";
 
-type PageViewControlsConfig = Config["modules"]["pagingHeaderPanel"]; //JM todo new config
+type PageViewControlsConfig = Config["modules"]["openSeadragonCenterPanel"];
 
 interface Props {
   extensionHost: IIIFExtensionHost;
@@ -52,6 +52,7 @@ const PageViewControls: React.FC<Props> = ({
             label={content.oneUp}
             aria-pressed={oneUpOn}
             onClick={() => onPagingChange(false)}
+            tooltipPlacement = "top"
           >
             <OneUp />
           </Button>
@@ -60,6 +61,7 @@ const PageViewControls: React.FC<Props> = ({
             label={content.twoUp}
             aria-pressed={twoUpOn}
             onClick={() => onPagingChange(true)}
+            tooltipPlacement = "top"
           >
             <TwoUp />
           </Button>
@@ -74,6 +76,7 @@ const PageViewControls: React.FC<Props> = ({
           onClick={() =>
             extensionHost.publish(IIIFEvents.TOGGLE_EXPAND_LEFT_PANEL)
           }
+          tooltipPlacement = "top"
         >
           <Gallery />
         </Button>

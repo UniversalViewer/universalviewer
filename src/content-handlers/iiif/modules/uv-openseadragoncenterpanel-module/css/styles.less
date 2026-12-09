@@ -46,7 +46,8 @@
     .subtitle .expand-btn,
     .imageControlsContainer,
     #osd-navigator-container,
-    .pagingControlsContainer {
+    .pagingControlsContainer,
+    .pageViewControlsContainer {
       pointer-events: auto;
     }
 
@@ -54,7 +55,8 @@
     .imageControlsContainer,
     #osd-navigator-container,
     .paging.btn,
-    .pagingControlsContainer {
+    .pagingControlsContainer,
+    .pageViewControlsContainer {
       transition-property: opacity;
       transition-timing-function: linear;
       transition-duration: var(--fade-length, 250ms);
@@ -64,7 +66,8 @@
       .imageControlsContainer,
       #osd-navigator-container,
       .paging.btn,
-      .pagingControlsContainer {
+      .pagingControlsContainer,
+      .pageViewControlsContainer {
         opacity: 0;
         pointer-events: none;
       }
@@ -212,6 +215,19 @@
         left: 0;
         display: none; // hide on small screens (mobile footer provides these buttons instead)
         flex-direction: column;
+
+        .md-mediaquery({
+          display: flex;
+        });
+      }
+
+      .pageViewControlsContainer {
+        .overlay-controls();
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        display: none; // hide on small screens
+        flex-direction: row;
 
         .md-mediaquery({
           display: flex;
