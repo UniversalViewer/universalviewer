@@ -85,6 +85,10 @@ type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   showHomeControl: boolean;
   /** Determines if adjust image control is shown */
   showAdjustImageControl: boolean;
+  /** Determines if gallery button is shown */
+  galleryButtonEnabled: boolean;
+  /** Determines if page view toggle is shown */
+  pagingToggleEnabled: boolean;
 };
 
 type OpenSeadragonCenterPanelContent = CenterPanelContent & {
@@ -102,6 +106,9 @@ type OpenSeadragonCenterPanelContent = CenterPanelContent & {
   goToImage: string;
   lastImage: string;
   of: string;
+  gallery: string;
+  oneUp: string;
+  twoUp: string;
 };
 
 type OpenSeadragonCenterPanel = ModuleConfig & {

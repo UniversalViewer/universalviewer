@@ -337,7 +337,9 @@
         "showHomeControl": false,
         "showAdjustImageControl": true,
         "subtitleEnabled": true,
-        "titleEnabled": true
+        "titleEnabled": true,
+        "galleryButtonEnabled": true,
+        "pagingToggleEnabled": true
       },
       "content": {
         "attribution": "$attribution",
@@ -355,7 +357,10 @@
         "goToImage": "$goToImage",
         "firstImage": "$firstImage",
         "lastImage": "$lastImage",
-        "of": "$of"
+        "of": "$of",
+        "gallery": "$gallery",
+        "oneUp": "$singlePageView",
+        "twoUp": "$twoPageView"
       }
     },
 
