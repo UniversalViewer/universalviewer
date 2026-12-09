@@ -39,33 +39,22 @@ const PageViewControls: React.FC<Props> = ({
 
   // In gallery view neither paging button is "on"
   const pagingEnabled = extension.isPagingSettingEnabled();
-  const oneUpOn = !galleryOpen && !pagingEnabled;
-  const twoUpOn = !galleryOpen && pagingEnabled;
+  const ToggleIcon = pagingEnabled ? OneUp : TwoUp;
+  const toggleLabel = pagingEnabled ? content.oneUp : content.twoUp;
+  const toggleClass = pagingEnabled ? "pagingToggle one-up" : "pagingToggle two-up";
 
   return (
     <>
       {/* JM todo: turn this into an actual toggle (only one icon shows at a time) when moved to bottom right of canvas */}
       {showPagingToggle && (
-        <>
           <Button
-            className={oneUpOn ? "one-up on" : "one-up"}
-            label={content.oneUp}
-            aria-pressed={oneUpOn}
-            onClick={() => onPagingChange(false)}
+            className={toggleClass}
+            label={toggleLabel}
+            onClick={() => onPagingChange(!pagingEnabled)}
             tooltipPlacement = "top"
           >
-            <OneUp />
+            <ToggleIcon />
           </Button>
-          <Button
-            className={twoUpOn ? "two-up on" : "two-up"}
-            label={content.twoUp}
-            aria-pressed={twoUpOn}
-            onClick={() => onPagingChange(true)}
-            tooltipPlacement = "top"
-          >
-            <TwoUp />
-          </Button>
-        </>
       )}
 
       {showGallery && (
