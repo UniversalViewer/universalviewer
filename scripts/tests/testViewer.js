@@ -65,8 +65,7 @@ const viewerUrl = (manifestUrl, locales) => {
 // Wait for One-Up View to fully load.
 // In one-up view, the page view toggle offers two-up.
 const waitForOneUp = (page) =>
-  page.waitForSelector(".uv-btn.pagingToggle.two-up", { visible: true }
-);
+  page.waitForSelector(".uv-btn.pagingToggle.two-up", { visible: true });
 
 module.exports = {
   afterDoubleClickDebounce,

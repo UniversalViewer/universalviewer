@@ -33,7 +33,10 @@ describe("Universal Viewer", () => {
   const hitAt = (selector) =>
     page.$eval(selector, (el) => {
       const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      const hit = document.elementFromPoint(
+        r.x + r.width / 2,
+        r.y + r.height / 2
+      );
       return el.contains(hit) ? "the button" : hit?.outerHTML.slice(0, 150);
     });
 
@@ -208,15 +211,16 @@ describe("Universal Viewer", () => {
       }, selector);
     const waitForPressed = (selector, value) =>
       page.waitForFunction(
-        (sel, val) => document.querySelector(sel).getAttribute("aria-pressed") === val,
+        (sel, val) =>
+          document.querySelector(sel).getAttribute("aria-pressed") === val,
         {},
         selector,
         value
       );
 
     // Gallery view is not the default: the sidebar thumbnails show instead.
-    await page.waitForSelector(galleryButton, { visible: true});
-    await page.waitForSelector(thumbsView, { visible: true});
+    await page.waitForSelector(galleryButton, { visible: true });
+    await page.waitForSelector(thumbsView, { visible: true });
     expect(await ariaPressed(galleryButton)).toBe("false");
     expect(await isVisible(gallery)).toBe(false);
 
@@ -231,8 +235,8 @@ describe("Universal Viewer", () => {
     // The expanded panel covers the gallery button, so leave gallery view
     // with the left panel's toggle, which brings back the sidebar thumbnails.
     await page.click(".leftPanel .uv-btn.collapseButton");
-    await page.waitForSelector(gallery, { hidden: true});
-    await page.waitForSelector(thumbsView, { visible: true, timeout});
+    await page.waitForSelector(gallery, { hidden: true });
+    await page.waitForSelector(thumbsView, { visible: true, timeout });
     await waitForPressed(galleryButton, "false");
   });
 
@@ -261,7 +265,7 @@ describe("Universal Viewer", () => {
     ]);
 
     await page.click(".leftPanel .uv-btn.collapseButton");
-    await page.waitForSelector(gallery, { hidden: true});
+    await page.waitForSelector(gallery, { hidden: true });
   });
 
   it("settings button is visible", async () => {

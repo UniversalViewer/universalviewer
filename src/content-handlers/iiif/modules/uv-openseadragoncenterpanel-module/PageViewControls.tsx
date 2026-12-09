@@ -40,7 +40,9 @@ const PageViewControls: React.FC<Props> = ({
   const pagingEnabled = extension.isPagingSettingEnabled();
   const ToggleIcon = pagingEnabled ? OneUp : TwoUp;
   const toggleLabel = pagingEnabled ? content.oneUp : content.twoUp;
-  const toggleClass = pagingEnabled ? "pagingToggle one-up" : "pagingToggle two-up";
+  const toggleClass = pagingEnabled
+    ? "pagingToggle one-up"
+    : "pagingToggle two-up";
 
   // The far right button gets its tooltip aligned to the end so it doesn't run under the side panel
   const lastButton = showGallery ? "gallery" : "pagingToggle";
@@ -49,15 +51,15 @@ const PageViewControls: React.FC<Props> = ({
   return (
     <>
       {showPagingToggle && (
-          <Button
-            className={toggleClass}
-            label={toggleLabel}
-            onClick={() => onPagingChange(!pagingEnabled)}
-            tooltipPlacement = "top"
-            tooltipAlign={alignFor("pagingToggle")}
-          >
-            <ToggleIcon />
-          </Button>
+        <Button
+          className={toggleClass}
+          label={toggleLabel}
+          onClick={() => onPagingChange(!pagingEnabled)}
+          tooltipPlacement="top"
+          tooltipAlign={alignFor("pagingToggle")}
+        >
+          <ToggleIcon />
+        </Button>
       )}
 
       {showGallery && (
@@ -68,7 +70,7 @@ const PageViewControls: React.FC<Props> = ({
           onClick={() =>
             extensionHost.publish(IIIFEvents.TOGGLE_EXPAND_LEFT_PANEL)
           }
-          tooltipPlacement = "top"
+          tooltipPlacement="top"
           tooltipAlign={alignFor("gallery")}
         >
           <Gallery />
