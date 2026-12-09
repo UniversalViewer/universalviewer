@@ -293,25 +293,6 @@
         "title": "$selectPagesForDownload"
       }
     },
-    "pagingHeaderPanel": {
-      "options": {
-        "centerOptionsEnabled": true,
-        "galleryButtonEnabled": true,
-        "pagingToggleEnabled": true,
-        "localeToggleEnabled": false,
-        "settingsButtonEnabled": true,
-        "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io/"
-      },
-      "content": {
-        "close": "$close",
-        "gallery": "$gallery",
-        "help": "$help",
-        "oneUp": "$singlePageView",
-        "settings": "$settings",
-        "twoUp": "$twoPageView"
-      }
-    },
     "centerPanel": {
       "options": {
         "titleEnabled": true,

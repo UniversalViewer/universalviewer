@@ -16,7 +16,7 @@ import { Mode } from "./Mode";
 import { MoreInfoRightPanel } from "../../modules/uv-moreinforightpanel-module/MoreInfoRightPanel";
 import { MultiSelectDialogue } from "../../modules/uv-multiselectdialogue-module/MultiSelectDialogue";
 import { MultiSelectionArgs } from "./MultiSelectionArgs";
-import { PagingHeaderPanel } from "../../modules/uv-pagingheaderpanel-module/PagingHeaderPanel";
+import { HeaderPanel } from "../../modules/uv-shared-module/HeaderPanel";
 import { Point } from "../../modules/uv-shared-module/Point";
 import { OpenSeadragonBackgroundPanel } from "../../modules/uv-openseadragonbackgroundpanel-module/OpenSeadragonBackgroundPanel";
 import { OpenSeadragonCenterPanel } from "../../modules/uv-openseadragoncenterpanel-module/OpenSeadragonCenterPanel";
@@ -74,7 +74,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
   downloadDialogueRoot: Root;
   externalContentDialogue: ExternalContentDialogue;
   footerPanel: FooterPanel;
-  headerPanel: PagingHeaderPanel;
+  headerPanel: HeaderPanel<Config["modules"]["headerPanel"]>;
   helpDialogue: HelpDialogue;
   adjustImageDialogue: AdjustImageDialogue;
   choiceSwitchDialogue: ChoiceSwitchDialogue;
@@ -532,7 +532,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
     super.createModules();
 
     if (this.isHeaderPanelEnabled()) {
-      this.headerPanel = new PagingHeaderPanel(this.shell.$headerPanel);
+      this.headerPanel = new HeaderPanel(this.shell.$headerPanel);
     } else {
       this.shell.$headerPanel.hide();
     }

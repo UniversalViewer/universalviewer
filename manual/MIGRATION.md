@@ -27,13 +27,16 @@ This means that the configuration for `OpenSeadragonCenterPanel` has now been sp
 
 #### pagingHeaderPanel
 
-The paging functionality has been moved from the `pagingHeaderPanel` to new `PagingControls` and `PageViewControls` components, contained within the `OpenSeadragonCenterPanel`. Several config options pertaining to the old `pagingHeaderPanel`'s autocomplete, page view, and 'page mode' switch have been removed, and will do nothing if set:
+The paging functionality has been moved from the `pagingHeaderPanel` to new `PagingControls` and `PageViewControls` components, contained within the `OpenSeadragonCenterPanel`. Several config options pertaining to the old `pagingHeaderPanel`'s autocomplete, page view, and 'page mode' switch have been removed:
 
 - autoCompleteBoxEnabled
 - autocompleteAllowWords
 - imageSelectionBoxEnabled
 - pageModeEnabled
 - modeOptionsEnabled
+
+Other options for functionality that has been carried over are now found in the `OpenSeadragonCenterPanel` config:
+
 - galleryButtonEnabled
 - pagingToggleEnabled
 

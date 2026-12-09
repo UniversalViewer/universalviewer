@@ -10,8 +10,6 @@ import {
   DownloadDialogueOptions,
   FooterPanelContent,
   FooterPanelOptions,
-  HeaderPanelContent,
-  HeaderPanelOptions,
   ModuleConfig,
   SettingsDialogueContent,
   SettingsDialogueOptions,
@@ -48,24 +46,6 @@ type MultiSelectDialogueContent = DialogueContent & {
 export type MultiSelectDialogue = ModuleConfig & {
   options: MultiSelectDialogueOptions;
   content: MultiSelectDialogueContent;
-};
-
-type PagingHeaderPanelOptions = HeaderPanelOptions & {
-  galleryButtonEnabled: boolean;
-  /** Determines if paging toggle is enabled */
-  pagingToggleEnabled: boolean;
-};
-
-type PagingHeaderPanelContent = HeaderPanelContent & {
-  gallery: string;
-  help: string;
-  oneUp: string;
-  twoUp: string;
-};
-
-type PagingHeaderPanel = ModuleConfig & {
-  options: PagingHeaderPanelOptions;
-  content: PagingHeaderPanelContent;
 };
 
 type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
@@ -282,7 +262,6 @@ type Modules = {
   contentLeftPanel: ContentLeftPanel;
   downloadDialogue: OSDDownloadDialogue;
   multiSelectDialogue: MultiSelectDialogue;
-  pagingHeaderPanel: PagingHeaderPanel;
   openSeadragonCenterPanel: OpenSeadragonCenterPanel;
   searchFooterPanel: SearchFooterPanel;
   mobileFooterPanel: MobileFooterPanel;
