@@ -6,11 +6,14 @@ import { IIIFEvents } from "../../IIIFEvents";
 import { CenterPanel } from "../uv-shared-module/CenterPanel";
 import { OpenSeadragonExtensionEvents } from "../../extensions/uv-openseadragon-extension/Events";
 import { Config } from "../../extensions/uv-openseadragon-extension/config/Config";
+import OpenSeadragonExtension from "../../extensions/uv-openseadragon-extension/Extension";
 
 import { createElement } from "react";
 import { createRoot, Root } from "react-dom/client";
 import ImageControls from "./ImageControls";
 import PagingControls, { PagingDirection } from "./PagingControls";
+import PageViewControls from "./PageViewControls";
+
 import { CanvasListItem } from "./CanvasList";
 import { LanguageMap } from "manifesto.js";
 
@@ -38,6 +41,10 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
   pagingControlsRoot: Root;
 
   canvasListItems: CanvasListItem[];
+
+  $pageViewControlsContainer: JQuery;
+  pageViewControlsRoot: Root;
+  galleryOpen: boolean = false;
 
   // The AdjustImageDialogue and ChoiceSwitchDialogue return focus to the old jquery buttons,
   // so these getters allow them access - but ultimately the dialogues should be redesigned and become part of the ImageControls react component,
@@ -91,6 +98,28 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       }
     );
 
+        this.extensionHost.subscribe(IIIFEvents.SETTINGS_CHANGE, () => {
+      this.updatePagingToggle();
+    });
+
+    this.extensionHost.subscribe(
+      OpenSeadragonExtensionEvents.PAGING_TOGGLED,
+      () => {
+        this.updatePagingToggle();
+      }
+    );
+
+    this.extensionHost.subscribe(IIIFEvents.LEFTPANEL_EXPAND_FULL_START, () => {
+      this.openGallery();
+    });
+
+    this.extensionHost.subscribe(
+      IIIFEvents.LEFTPANEL_COLLAPSE_FULL_START,
+      () => {
+        this.closeGallery();
+      }
+    );
+
     this.createUI();
   }
 
@@ -98,6 +127,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
     this.createImageControls();
     this.createPagingControls();
     this.createNavigationButtons();
+    this.createPageViewControls();
     this.hidePrevButton();
     this.hideNextButton();
     this.setupControlsFade();
@@ -317,6 +347,34 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
           break;
       }
     });
+  }
+
+  createPageViewControls(): void {
+    this.$pageViewControlsContainer = $('<div class="pagingRightOptions"></div>');
+    this.$content.prepend(this.$pageViewControlsContainer);
+    this.pageViewControlsRoot = createRoot(this.$pageViewControlsContainer[0]);
+    this.renderPageViewControls();
+  }
+
+  renderPageViewControls(): void {
+        if (!this.pageViewControlsRoot) return;
+
+    this.pageViewControlsRoot.render(
+      createElement(PageViewControls, {
+        extensionHost: this.extensionHost,
+        extension: <OpenSeadragonExtension>this.extension,
+        options: this.options,
+        content: this.content,
+        galleryOpen: this.galleryOpen,
+        onPagingChange: (enabled: boolean) => {
+          this.updateSettings({ pagingEnabled: enabled });
+          this.extensionHost.publish(
+            OpenSeadragonExtensionEvents.PAGING_TOGGLED,
+            enabled
+          );
+        },
+      })
+    );
   }
 
   openPagesHandler(): void {
