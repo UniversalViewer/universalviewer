@@ -4,7 +4,17 @@ import { ExpandPanel } from "../../extensions/config/ExpandPanel";
 import { BaseView } from "./BaseView";
 
 export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
-  isExpanded: boolean = false;
+  // The panel's state, which each flag records once its animation has ended:
+  //
+  //   closed:            isOpenFinished false, isFullyExpanded false
+  //   open:              isOpenFinished true,  isFullyExpanded false
+  //   fills the viewer:  isOpenFinished true,  isFullyExpanded true
+  //
+  // The expand and collapse buttons move between "closed" and "open". Expand
+  // full moves to "fills the viewer", and collapse full back to "open".
+  // The open class changes as soon as a toggle starts, so use it,
+  // not isOpenFinished, to decide what a toggle will do.
+  isOpenFinished: boolean = false;
   isFullyExpanded: boolean = false;
   isUnopened: boolean = true;
   autoToggled: boolean = false;
@@ -124,7 +134,10 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
 
     this.$element.toggleClass("open");
 
-    if (this.isExpanded) {
+    // Collapsing: decided by the open class, which changes at once, as
+    // isOpenFinished only changes once the animation's finished (so is out
+    // of date for a toggle made while the panel's still opening or closing).
+    if (!this.$element.hasClass("open")) {
       this.$top.attr("aria-hidden", "true");
       this.$main.attr("aria-hidden", "true");
       this.$closed.attr("aria-hidden", "false");
@@ -155,15 +168,23 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
   toggled(): void {
     this.toggleStart();
 
-    this.isExpanded = !this.isExpanded;
+    this.isOpenFinished = !this.isOpenFinished;
 
     // if expanded show content when animation finished.
-    if (this.isExpanded) {
+    if (this.isOpenFinished) {
       this.$top.attr("aria-hidden", "false");
       this.$main.attr("aria-hidden", "false");
       this.$closed.attr("aria-hidden", "true");
       this.$collapseButton.attr("aria-expanded", "true");
       this.$expandButton.attr("aria-expanded", "true");
+    } else {
+      // Also set when collapsing starts, but a toggle made while the panel
+      // was opening finishes after that.
+      this.$top.attr("aria-hidden", "true");
+      this.$main.attr("aria-hidden", "true");
+      this.$closed.attr("aria-hidden", "false");
+      this.$collapseButton.attr("aria-expanded", "false");
+      this.$expandButton.attr("aria-expanded", "false");
     }
 
     this.toggleFinish();
@@ -201,7 +222,7 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
     }
 
     setTimeout(() => {
-      if (!this.isExpanded) {
+      if (!this.isOpenFinished) {
         this.toggled();
       }
       this.expandFullFinish();
@@ -258,22 +279,6 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
     }, timeout);
   }
 
-  getTargetWidth(): number {
-    return 0;
-  }
-
-  getTargetLeft(): number {
-    return 0;
-  }
-
-  getFullTargetWidth(): number {
-    return 0;
-  }
-
-  getFullTargetLeft(): number {
-    return 0;
-  }
-
   toggleStart(): void {}
 
   toggleFinish(): void {
@@ -281,7 +286,7 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
       return;
     }
 
-    if (this.isExpanded) {
+    if (this.isOpenFinished) {
       this.focusCollapseButton();
     } else {
       this.focusExpandButton();

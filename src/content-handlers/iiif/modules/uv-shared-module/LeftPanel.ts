@@ -39,7 +39,8 @@ export class LeftPanel<
     });
 
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_RIGHT_PANEL, () => {
-      if (this.extension.isMetric("sm") && this.isExpanded) {
+      // Open or opening (see BaseExpandPanel.toggle).
+      if (this.extension.isMetric("sm") && this.$element.hasClass("open")) {
         this.toggle(true);
       }
     });
@@ -51,27 +52,15 @@ export class LeftPanel<
     });
   }
 
-  getTargetWidth(): number {
-    if (this.isFullyExpanded || !this.isExpanded) {
-      return this.options.panelExpandedWidth;
-    } else {
-      return this.options.panelCollapsedWidth;
-    }
-  }
-
-  getFullTargetWidth(): number {
-    return this.$element.parent().width();
-  }
-
   toggleFinish(): void {
     super.toggleFinish();
 
-    if (this.isExpanded) {
+    if (this.isOpenFinished) {
       this.extensionHost.publish(IIIFEvents.OPEN_LEFT_PANEL);
     } else {
       this.extensionHost.publish(IIIFEvents.CLOSE_LEFT_PANEL);
     }
-    this.extension.updateSettings({ leftPanelOpen: this.isExpanded });
+    this.extension.updateSettings({ leftPanelOpen: this.isOpenFinished });
 
     this.$element.toggleClass("open-finished");
   }
@@ -81,7 +70,8 @@ export class LeftPanel<
   }
 
   toggle(autoToggled?: boolean): void {
-    if (this.isExpanded) {
+    // Open now (see BaseExpandPanel.toggle), so collapsing.
+    if (this.$element.hasClass("open")) {
       this.$element.parent().removeClass("leftPanelOpen");
     } else {
       this.$element.parent().addClass("leftPanelOpen");
