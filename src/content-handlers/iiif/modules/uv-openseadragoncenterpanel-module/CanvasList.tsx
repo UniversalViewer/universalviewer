@@ -22,7 +22,7 @@ const CanvasList: React.FC<Props> = ({
 }) => {
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // Use layout effect so it's already scrolled to when first rendered rather than jumping (JM todo: we should also be using this in the thumbnail component)
+  // Use layout effect so it's already scrolled to when first rendered rather than jumping
   useLayoutEffect(() => {
     const grid = gridRef.current;
     const row = grid?.querySelector<HTMLButtonElement>(
