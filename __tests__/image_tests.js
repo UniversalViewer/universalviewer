@@ -29,17 +29,6 @@ describe("Universal Viewer", () => {
   let browser;
   let page;
 
-  // What a real click at the centre of this element would land on.
-  const hitAt = (selector) =>
-    page.$eval(selector, (el) => {
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(
-        r.x + r.width / 2,
-        r.y + r.height / 2
-      );
-      return el.contains(hit) ? "the button" : hit?.outerHTML.slice(0, 150);
-    });
-
   const getRotationFromNavigator = async () => {
     return await page.evaluate(() => {
       const el = document.querySelector(".displayregioncontainer");
