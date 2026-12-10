@@ -211,7 +211,8 @@
       "options": {
         "centerOptionsEnabled": true,
         "localeToggleEnabled": false,
-        "settingsButtonEnabled": true
+        "settingsButtonEnabled": true,
+        "titleEnabled": true
       },
       "content": {
         "close": "$close",
@@ -295,8 +296,8 @@
     },
     "centerPanel": {
       "options": {
-        "titleEnabled": true,
-        "subtitleEnabled": true,
+        "titleEnabled": false,
+        "subtitleEnabled": false,
         "mostSpecificRequiredStatement": true,
         "requiredStatementEnabled": true
       },
@@ -317,8 +318,8 @@
         "requiredStatementEnabled": true,
         "showHomeControl": false,
         "showAdjustImageControl": true,
-        "subtitleEnabled": true,
-        "titleEnabled": true,
+        "subtitleEnabled": false,
+        "titleEnabled": false,
         "galleryButtonEnabled": true,
         "pagingToggleEnabled": true
       },

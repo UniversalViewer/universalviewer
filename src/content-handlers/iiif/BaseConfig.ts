@@ -136,6 +136,8 @@ export type HeaderPanelOptions = {
   /** Determines if help is enabled */
   helpEnabled?: boolean;
   helpUrl?: string;
+  /** Determines if the manifest title is shown in the header */
+  titleEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
