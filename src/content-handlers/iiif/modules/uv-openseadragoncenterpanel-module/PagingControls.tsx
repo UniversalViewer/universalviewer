@@ -96,6 +96,7 @@ const PagingControls: React.FC<Props> = ({
       >
         {(close) => (
           <CanvasList
+            label={content.goToImage}
             items={canvases}
             currentIndices={currentIndices}
             onSelect={(i) => {
