@@ -225,7 +225,7 @@ describe("Universal Viewer", () => {
     // with the left panel's toggle, which brings back the sidebar thumbnails.
     await page.click(".leftPanel .uv-btn.collapseButton");
     await page.waitForSelector(gallery, { hidden: true });
-    await page.waitForSelector(thumbsView, { visible: true, timeout });
+    await page.waitForSelector(thumbsView, { visible: true, timeout: 5000 });
     await waitForPressed(galleryButton, "false");
   });
 
