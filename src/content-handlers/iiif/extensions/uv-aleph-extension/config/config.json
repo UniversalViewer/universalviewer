@@ -366,20 +366,40 @@
     "label": "English (GB)",
     "locales": [
       {
+        "name": "cy-GB",
+        "label": "Cymraeg"
+      },
+      {
+        "name": "de-DE",
+        "label": "Deutsch (DE)"
+      },
+      {
         "name": "en-GB",
         "label": "English (GB)"
+      },
+      {
+        "name": "fr-FR",
+        "label": "Français (FR)"
+      },
+      {
+        "name": "pl-PL",
+        "label": "Polski"
+      },
+      {
+        "name": "sv-SE",
+        "label": "Svenska"
       }
     ]
   },
   "content": {
-    "authCORSError": "Your browser does not support CORS, please upgrade to view this content.",
-    "authorisationFailedMessage": "Your log-in attempt did not appear to be successful. Please try again.",
-    "canvasIndexOutOfRange": "Canvas index out of range.",
-    "fallbackDegradedLabel": "Login",
-    "fallbackDegradedMessage": "Please log in to view this content at full resolution.",
-    "forbiddenResourceMessage": "Your current access rights are insufficient to view this image",
-    "termsOfUse": "Terms of Use",
-    "mediaViewer": "Media Viewer",
-    "skipToDownload": "Skip to downloads and alternative formats"
+    "authCORSError": "$authCORSError",
+    "authorisationFailedMessage": "$authorisationFailedMessage",
+    "canvasIndexOutOfRange": "$canvasIndexOutOfRange",
+    "fallbackDegradedLabel": "$fallbackDegradedLabel",
+    "fallbackDegradedMessage": "$fallbackDegradedMessage",
+    "forbiddenResourceMessage": "$forbiddenResourceMessage",
+    "termsOfUse": "$termsOfUse",
+    "mediaViewer": "$mediaViewer",
+    "skipToDownload": "$skipToDownload"
   }
 }

@@ -429,6 +429,10 @@
         "label": "Cymraeg"
       },
       {
+        "name": "de-DE",
+        "label": "Deutsch (DE)"
+      },
+      {
         "name": "en-GB",
         "label": "English (GB)"
       },
