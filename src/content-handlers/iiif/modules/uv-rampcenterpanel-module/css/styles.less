@@ -1,0 +1,39 @@
+.ramp-player-scope .ramp--media_player > div:has(> .vjs-waveform-container) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ramp-player-scope .vjs-waveform-container {
+  order: -1;
+  border: none; 
+  box-shadow: none;
+}
+
+.ramp-player-scope,
+.ramp-player-scope .ramp--media_player {
+  height: 100%;
+}
+
+.ramp-player-scope .ramp--media_player > div:has(> .vjs-waveform-container) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ramp-player-scope .vjs-waveform-container {
+  order: -1;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+.ramp-player-scope .vjs-waveform-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ramp-player-scope .ramp--media_player > div:has(> .vjs-waveform-container) > .video-js {
+  margin-top: auto;
+}
