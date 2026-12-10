@@ -23,6 +23,7 @@ export default function Popover({
   children,
 }: PopoverProps) {
   const [open, setOpen] = useState(false);
+  const [maxHeight, setMaxHeight] = useState<number>();
   const anchorRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -82,6 +83,45 @@ export default function Popover({
     }
   };
 
+  const POPOVER_GAP = 8; // space between the popover and the trigger button
+  const EDGE_MARGIN = 8; // keep clear of the edge
+
+  const measureMaxHeight = useCallback((): number | undefined => {
+    const anchor = anchorRef.current;
+    const centerPanel = anchor?.closest<HTMLElement>(".centerPanel");
+    if (!anchor || !centerPanel) return undefined;
+
+    // calculate available space within the center panel
+    const a = anchor.getBoundingClientRect();
+    const cp = centerPanel.getBoundingClientRect();
+    const top = Math.max(cp.top, 0);
+    const bottom = Math.min(cp.bottom, window.innerHeight);
+
+    const space =
+      placement === "top"
+        ? a.top - top
+        : placement === "bottom"
+          ? bottom - a.bottom
+          : bottom - top; // left/right open alongside, so the full height is available
+
+    return Math.max(0, space - POPOVER_GAP - EDGE_MARGIN);
+  }, [placement]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const update = () => setMaxHeight(measureMaxHeight());
+    const centerPanel = anchorRef.current?.closest(".centerPanel");
+    const observer = new ResizeObserver(update);
+    if (centerPanel) observer.observe(centerPanel);
+    window.addEventListener("resize", update);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [open, measureMaxHeight]);
+
   const panelClasses = [
     "uv-popover",
     `uv-popover--${placement}`,
@@ -107,7 +147,10 @@ export default function Popover({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (!open) setMaxHeight(measureMaxHeight());
+          setOpen((o) => !o);
+        }}
       >
         {trigger}
       </Button>
@@ -120,6 +163,13 @@ export default function Popover({
           role="dialog"
           aria-label={label}
           tabIndex={-1}
+          style={
+            maxHeight !== undefined
+              ? ({
+                  "--uv-popover-max-height": `${maxHeight}px`,
+                } as React.CSSProperties)
+              : undefined
+          }
         >
           <div className="uv-popover__body">
             {typeof children === "function" ? children(close) : children}

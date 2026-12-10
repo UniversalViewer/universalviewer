@@ -109,7 +109,10 @@
 
   // Scrolling happens here, not on .uv-popover, or the arrow would be clipped
   .uv-popover__body {
-    max-height: min(400px, 60vh);
+    // maximum 400px, no more than the available space measured by Popover.tsx, 60vh as a fallback
+    // the ~ tells Less to use this as literal css so it can be dynamic.
+    max-height: ~"min(300px, var(--uv-popover-max-height, 60vh))";
+
     overflow-y: auto;
     overscroll-behavior: contain;
 
