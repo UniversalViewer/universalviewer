@@ -13,7 +13,9 @@ const bundledPackages = [
   "jquery",
   "jsviews",
   "xss",
-  "@iiif/vocabulary"
+  "@iiif/vocabulary",
+  "mediaelement",
+  "mediaelement-plugins",
 ];
 
 // This plugin will ensure that mediaelement css is loaded correctly. It's currently using a webpack specific
@@ -45,7 +47,7 @@ async function main() {
     minify: true,
     external: [
       ...Object.keys(pkg.dependencies).filter(
-        (t) => t.indexOf(bundledPackages) !== -1
+        (t) => bundledPackages.indexOf(t) === -1
       ),
     ],
     plugins: [

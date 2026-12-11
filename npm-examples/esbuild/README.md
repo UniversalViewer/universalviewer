@@ -39,6 +39,46 @@ Then open http://localhost:3001.
 - `npm start` rebuilds when `src/` changes and reloads the page.
 - `npm run build` builds once. It also starts the server, so it keeps running until you stop it with Ctrl+C.
 
+## Showing PDFs
+
+To show PDFs, your site has to serve one extra file, `pdf.worker.min.mjs`, that isn't in your bundle. UV displays PDFs with [PDF.js](https://mozilla.github.io/pdf.js/), and PDF.js needs this file to read them. esbuild doesn't include it.
+
+Put the file in the same folder as the HTML page that shows the viewer. UV looks for it there. From your project's folder:
+
+```
+cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs <folder with your page>/
+```
+
+Copy it again each time you update UV. The file has to come from the same PDF.js version as your bundle, or PDFs won't open.
+
+To check it worked, open a PDF in the viewer and look in your browser's network tab: `pdf.worker.min.mjs` should load with status 200. A 404 means the file isn't where UV is looking for it, and the PDF won't appear.
+
+### In this example
+
+The page is `dist/index.html`, and UV is installed from this repository, so PDF.js is in the repository's `node_modules`. From `npm-examples/esbuild`:
+
+```
+cp ../../node_modules/pdfjs-dist/build/pdf.worker.min.mjs dist/
+```
+
+### Serving the file from another folder
+
+Set the `pdfjsWorkerSrc` option to the file's URL. A relative URL counts from the page's URL. For example, if the file is at `/assets/pdf.worker.min.mjs`:
+
+```ts
+const uv = init(container, { manifest: "https://…/manifest" });
+
+uv.on("configure", ({ cb }) => {
+  cb({
+    modules: {
+      pdfCenterPanel: {
+        options: { pdfjsWorkerSrc: "/assets/pdf.worker.min.mjs" },
+      },
+    },
+  });
+});
+```
+
 ## Files
 
 - [`src/index.ts`](src/index.ts): creates the viewer. Change the `manifest` URL here to open a different IIIF manifest.
