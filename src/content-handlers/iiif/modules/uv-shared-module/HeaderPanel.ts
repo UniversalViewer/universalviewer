@@ -6,7 +6,7 @@ import { InformationAction } from "./InformationAction";
 import { InformationArgs } from "./InformationArgs";
 import { InformationFactory } from "./InformationFactory";
 import { Bools } from "../../Utils";
-import { isVisible } from "../../../../Utils";
+import { sanitize, isVisible } from "../../../../Utils";
 import { BaseConfig } from "../../BaseConfig";
 
 import { createRoot, Root } from "react-dom/client";
@@ -23,6 +23,7 @@ export class HeaderPanel<
   information: Information;
   $rightOptionsRoot: JQuery;
   rightOptionsRoot: Root;
+  $title: JQuery;
 
   constructor($element: JQuery) {
     super($element, false, false);
@@ -49,6 +50,9 @@ export class HeaderPanel<
 
     this.$centerOptions = $('<div class="centerOptions"></div>');
     this.$options.append(this.$centerOptions);
+
+    this.$title = $('<h1 class="title"></h1>');
+    this.$centerOptions.append(this.$title);
 
     this.$rightOptions = $('<div class="rightOptions"></div>');
     this.$options.append(this.$rightOptions);
@@ -79,6 +83,7 @@ export class HeaderPanel<
     });
 
     this.renderRightOptions();
+    this.updateTitle();
 
     if (!Bools.getBool(this.options.centerOptionsEnabled, true)) {
       this.$centerOptions.hide();
@@ -96,6 +101,18 @@ export class HeaderPanel<
         content: this.content,
       })
     );
+  }
+
+  updateTitle(): void {
+    const title: string | null = this.extension.helper.getLabel();
+
+    if (Bools.getBool(this.options.titleEnabled, false) && title) {
+      const text = sanitize(title);
+      this.$title.text(text).attr("title", text);
+      this.$title.show();
+    } else {
+      this.$title.hide();
+    }
   }
 
   showInformation(args: InformationArgs): void {
@@ -148,6 +165,14 @@ export class HeaderPanel<
 
     const headerWidth: number = this.$element.width();
     const center: number = headerWidth / 2;
+
+    // keep the title clear of the right options on both sides so it stays centred
+    const rightWidth: number = this.$rightOptions.outerWidth(true);
+    this.$title.css(
+      "max-width",
+      Math.max(0, headerWidth - 2 * rightWidth - 20)
+    );
+
     const containerWidth: number = this.$centerOptions.outerWidth();
     const pos: number = center - containerWidth / 2;
 

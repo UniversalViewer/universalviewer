@@ -99,11 +99,7 @@ export class CenterPanel<
       this.resize();
     });
 
-    if (Bools.getBool(this.options.titleEnabled, true)) {
-      this.$title.show();
-    } else {
-      this.$title.hide();
-    }
+    this.$title.toggle(this.isTitleVisible());
 
     if (Bools.getBool(this.options.subtitleEnabled, false)) {
       this.$subtitle.show();
@@ -231,16 +227,22 @@ export class CenterPanel<
     }
   }
 
+  isTitleVisible(): boolean {
+    return (
+      Bools.getBool(this.options.titleEnabled, true) ||
+      this.extension.isMetric("sm")
+    );
+  }
+
   resize(): void {
     super.resize();
 
     let titleHeight: number;
     let subtitleHeight: number;
 
-    if (
-      (this.options && this.options.titleEnabled === false) ||
-      !isVisible(this.$title)
-    ) {
+    this.$title.toggle(this.isTitleVisible());
+
+    if (!isVisible(this.$title)) {
       titleHeight = 0;
     } else {
       titleHeight = this.$title.outerHeight(true);

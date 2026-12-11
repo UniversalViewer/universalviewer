@@ -46,6 +46,10 @@ Determines if selection of multiple images for download is enabled. Allows for u
 **Default**: `false`  
 Determines if locale toggle is enabled - a header button which switches between English and Welsh. Set in config.json files.
 
+**Type**: `boolean`  
+**Default**: `true`  
+Determines if the title is visible in the header panel.
+
 #### openSeadragonCenterPanel
 
 ##### autoHideControls
@@ -818,7 +822,7 @@ Determines URL the help button opens.
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 
@@ -990,7 +994,7 @@ Determines if the subtitle is enabled.
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 #### openSeadragonBackgroundPanel
 
@@ -1066,7 +1070,7 @@ Whether to zoom in to the first annotation on load.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 
@@ -1134,7 +1138,7 @@ Specifies the URL of the spritesheet used by MediaElement.
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 
