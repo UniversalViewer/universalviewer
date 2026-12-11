@@ -67,6 +67,15 @@ const viewerUrl = (manifestUrl, locales) => {
 const waitForOneUp = (page) =>
   page.waitForSelector(".uv-btn.pagingToggle.two-up", { visible: true });
 
+const waitForPressed = (page, selector, value) =>
+  page.waitForFunction(
+    (sel, val) =>
+      document.querySelector(sel).getAttribute("aria-pressed") === val,
+    {},
+    selector,
+    value
+  );
+
 module.exports = {
   afterDoubleClickDebounce,
   annotationTargets,
@@ -75,4 +84,5 @@ module.exports = {
   expectPanelTitle,
   viewerUrl,
   waitForOneUp,
+  waitForPressed,
 };

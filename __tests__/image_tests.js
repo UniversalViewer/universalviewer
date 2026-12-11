@@ -6,6 +6,7 @@ const {
   waitForAnnotationOn,
   doubleClickViewer,
   viewerUrl,
+  waitForPressed,
 } = require("../scripts/tests/testViewer");
 
 // Local paged book of static images, with ranges for the Index tab. Modelled
@@ -198,14 +199,6 @@ describe("Universal Viewer", () => {
         const el = document.querySelector(sel);
         return !!el && el.offsetParent !== null;
       }, selector);
-    const waitForPressed = (selector, value) =>
-      page.waitForFunction(
-        (sel, val) =>
-          document.querySelector(sel).getAttribute("aria-pressed") === val,
-        {},
-        selector,
-        value
-      );
 
     // Gallery view is not the default: the sidebar thumbnails show instead.
     await page.waitForSelector(galleryButton, { visible: true });
@@ -218,7 +211,7 @@ describe("Universal Viewer", () => {
     await page.click(galleryButton);
     await page.waitForSelector(gallery, { visible: true });
     await page.waitForSelector(thumbsView, { hidden: true });
-    await waitForPressed(galleryButton, "true");
+    await waitForPressed(page, galleryButton, "true");
     expect(await page.$$eval(`${gallery} .thumb`, (els) => els.length)).toBe(6);
 
     // The expanded panel covers the gallery button, so leave gallery view
@@ -226,7 +219,7 @@ describe("Universal Viewer", () => {
     await page.click(".leftPanel .uv-btn.collapseButton");
     await page.waitForSelector(gallery, { hidden: true });
     await page.waitForSelector(thumbsView, { visible: true, timeout: 5000 });
-    await waitForPressed(galleryButton, "false");
+    await waitForPressed(page, galleryButton, "false");
   });
 
   it("labels gallery thumbnail size controls", async () => {
