@@ -1136,6 +1136,12 @@ Minimum scale factor to apply to PDFs when using PDF.js.
 **Default**: `true`  
 Determines if PDF.js should be used for PDF rendering - uses the UV's interface instead of default PDF viewer.
 
+##### pdfjsWorkerSrc
+
+**Type**: `string`
+**Default**: "./pdf.worker.min.mjs"
+URL of the PDF.js worker, pdf.worker.min.mjs, resolved against the page's URL. The ES module and CommonJS builds don't include the worker, so a page using them must serve it and set this.  See example build README for details.
+
 #### mediaElementCenterPanel
 
 ##### autoPlayOnSetTarget
