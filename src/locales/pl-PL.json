@@ -100,7 +100,7 @@
   "$previousPage": "Poprzednia stron",
   "$settings": "Ustawienia",
   "$twoPageView": "Widok dwóch stro",
-  "$goHome": "Zobacz całą stronę",
+  "$goHome": "Dopasuj obraz",
   "$imageUnavailable": "Obraz niedostępny",
   "$rotateRight": "Obróć w prawo",
   "$zoomIn": "Przybliż",
@@ -162,5 +162,6 @@
   "$rights": "Prawa",
   "$layers": "Warstwy",
   "$canvas": "Kanwa {0}",
-  "$choice": "Opcja {0}"
+  "$choice": "Opcja {0}",
+  "$goToImage": "Przejdź do obrazu"
 }

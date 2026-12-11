@@ -10,13 +10,13 @@ import {
   DownloadDialogueOptions,
   FooterPanelContent,
   FooterPanelOptions,
-  HeaderPanelContent,
-  HeaderPanelOptions,
   ModuleConfig,
   SettingsDialogueContent,
   SettingsDialogueOptions,
   ShareDialogueContent,
   ShareDialogueOptions,
+  BackgroundPanelContent,
+  BackgroundPanelOptions,
 } from "@/content-handlers/iiif/BaseConfig";
 
 import { ContentLeftPanel } from "../../config/ContentLeftPanel";
@@ -48,71 +48,61 @@ export type MultiSelectDialogue = ModuleConfig & {
   content: MultiSelectDialogueContent;
 };
 
-type PagingHeaderPanelOptions = HeaderPanelOptions & {
-  /** Determines if autocomplete for words is allowed */
-  autocompleteAllowWords: boolean;
-  /** Determines if autocomplete box is enabled */
-  autoCompleteBoxEnabled: boolean;
-  /** Determines if gallery button is enabled */
-  galleryButtonEnabled: boolean;
-  /** Determines if image selection box is enabled */
-  imageSelectionBoxEnabled: boolean;
-  /** Determines if mode options is enabled */
-  modeOptionsEnabled: boolean;
-  /** Determines if page mode is enabled */
-  pageModeEnabled: boolean;
-  /** Determines if paging toggle is enabled */
-  pagingToggleEnabled: boolean;
-};
-
-type PagingHeaderPanelContent = HeaderPanelContent & {
-  emptyValue: string;
-  first: string;
-  firstImage: string;
-  firstPage: string;
-  folio: string;
-  gallery: string;
-  go: string;
-  help: string;
-  image: string;
-  last: string;
-  lastImage: string;
-  lastPage: string;
-  next: string;
-  nextImage: string;
-  nextPage: string;
-  of: string;
-  oneUp: string;
-  page: string;
-  pageSearchLabel: string;
-  previous: string;
-  previousImage: string;
-  previousPage: string;
-  twoUp: string;
-};
-
-type PagingHeaderPanel = ModuleConfig & {
-  options: PagingHeaderPanelOptions;
-  content: PagingHeaderPanelContent;
-};
-
 type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
-  /** Duration of the animation */
-  animationTime: number;
   /** Determines if controls are hidden automatically */
   autoHideControls: boolean;
   /** Determines if required statement is enabled */
   requiredStatementEnabled: boolean;
-  /** Time taken to blend images */
-  blendTime: number;
-  /** Determines if panning is constrained */
-  constrainDuringPan: boolean;
   /** Time after which controls fade after inactivity */
   controlsFadeAfterInactive: number;
   /** Delay before controls start to fade */
   controlsFadeDelay: number;
   /** Duration of controls fade */
   controlsFadeLength: number;
+  /** Position of the navigator */
+  navigatorPosition: string;
+  /** Determines if home control is shown */
+  showHomeControl: boolean;
+  /** Determines if adjust image control is shown */
+  showAdjustImageControl: boolean;
+  /** Determines if gallery button is shown */
+  galleryButtonEnabled: boolean;
+  /** Determines if page view toggle is shown */
+  pagingToggleEnabled: boolean;
+};
+
+type OpenSeadragonCenterPanelContent = CenterPanelContent & {
+  attribution: string;
+  goHome: string;
+  imageUnavailable: string;
+  nextImage: string;
+  previousImage: string;
+  rotateRight: string;
+  zoomIn: string;
+  zoomOut: string;
+  adjustImage: string;
+  layers: string;
+  firstImage: string;
+  goToImage: string;
+  lastImage: string;
+  of: string;
+  gallery: string;
+  oneUp: string;
+  twoUp: string;
+};
+
+type OpenSeadragonCenterPanel = ModuleConfig & {
+  options: OpenSeadragonCenterPanelOptions;
+  content: OpenSeadragonCenterPanelContent;
+};
+
+type OpenSeadragonBackgroundPanelOptions = BackgroundPanelOptions & {
+  /** Duration of the animation */
+  animationTime: number;
+  /** Time taken to blend images */
+  blendTime: number;
+  /** Determines if panning is constrained */
+  constrainDuringPan: boolean;
   /** Default zoom level */
   defaultZoomLevel: number;
   /** Determines if annotation is enabled */
@@ -121,14 +111,8 @@ type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   immediateRender: boolean;
   /** Maximum pixel ratio for zoom */
   maxZoomPixelRatio: number;
-  /** Position of the navigator */
-  navigatorPosition: string;
   /** Gap between pages */
   pageGap: number;
-  /** Determines if home control is shown */
-  showHomeControl: boolean;
-  /** Determines if adjust image control is shown */
-  showAdjustImageControl: boolean;
   /** Ratio of visibility */
   visibilityRatio: number;
   /** The maximum amount of time in milliseconds an image operation can take */
@@ -137,23 +121,13 @@ type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   zoomToInitialAnnotation: boolean;
 };
 
-type OpenSeadragonCenterPanelContent = CenterPanelContent & {
-  attribution: string;
-  goHome: string;
-  imageUnavailable: string;
+type OpenSeadragonBackgroundPanelContent = BackgroundPanelContent & {
   mediaViewer: string;
-  nextImage: string;
-  previousImage: string;
-  rotateRight: string;
-  zoomIn: string;
-  zoomOut: string;
-  adjustImage: string;
-  layers: string;
 };
 
-type OpenSeadragonCenterPanel = ModuleConfig & {
-  options: OpenSeadragonCenterPanelOptions;
-  content: OpenSeadragonCenterPanelContent;
+type OpenSeadragonBackgroundPanel = ModuleConfig & {
+  options: OpenSeadragonBackgroundPanelOptions;
+  content: OpenSeadragonBackgroundPanelContent;
 };
 
 type SearchFooterPanelOptions = FooterPanelOptions & {
@@ -288,7 +262,6 @@ type Modules = {
   contentLeftPanel: ContentLeftPanel;
   downloadDialogue: OSDDownloadDialogue;
   multiSelectDialogue: MultiSelectDialogue;
-  pagingHeaderPanel: PagingHeaderPanel;
   openSeadragonCenterPanel: OpenSeadragonCenterPanel;
   searchFooterPanel: SearchFooterPanel;
   mobileFooterPanel: MobileFooterPanel;
@@ -296,6 +269,7 @@ type Modules = {
   settingsDialogue: OSDSettingsDialogue;
   adjustImageDialogue: AdjustImageDialogue;
   choiceSwitchDialogue: ChoiceSwitchDialogue;
+  openSeadragonBackgroundPanel: OpenSeadragonBackgroundPanel;
 };
 
 export type Config = BaseConfig & {

@@ -100,7 +100,7 @@
   "$previousPage": "Page précédent",
   "$settings": "Paramètres",
   "$twoPageView": "Affichage double page",
-  "$goHome": "Retour",
+  "$goHome": "Adapter l’image",
   "$imageUnavailable": "Image non disponible",
   "$rotateRight": "Pivoter à droite",
   "$zoomIn": "Zoomer",
@@ -162,5 +162,6 @@
   "$rights": "Droits",
   "$layers": "Couches",
   "$canvas": "Canvas {0}",
-  "$choice": "Choix {0}"
+  "$choice": "Choix {0}",
+  "$goToImage": "Aller à l'image"
 }

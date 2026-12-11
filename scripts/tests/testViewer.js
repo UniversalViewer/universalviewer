@@ -1,6 +1,6 @@
 const { BASE_URL } = require("./testBaseUrl");
 
-const oneUpButton = ".btn.imageBtn.one-up";
+const oneUpButton = ".uv-btn.one-up";
 
 // The viewer publishes a double-click 100ms later (the debounce in
 // OpenSeadragonCenterPanel). Browsers run timers with an equal delay in
@@ -63,12 +63,17 @@ const viewerUrl = (manifestUrl, locales) => {
 };
 
 // Wait for One-Up View to fully load.
+// In one-up view, the page view toggle offers two-up.
 const waitForOneUp = (page) =>
+  page.waitForSelector(".uv-btn.pagingToggle.two-up", { visible: true });
+
+const waitForPressed = (page, selector, value) =>
   page.waitForFunction(
-    (sel) =>
-      document.querySelector(sel)?.getAttribute("aria-pressed") === "true",
+    (sel, val) =>
+      document.querySelector(sel).getAttribute("aria-pressed") === val,
     {},
-    oneUpButton
+    selector,
+    value
   );
 
 module.exports = {
@@ -79,4 +84,5 @@ module.exports = {
   expectPanelTitle,
   viewerUrl,
   waitForOneUp,
+  waitForPressed,
 };

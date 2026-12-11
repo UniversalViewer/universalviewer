@@ -4,9 +4,11 @@
 @import "icons";
 @import "scaffolding";
 @import "buttons";
+@import "popovers";
 @import "range";
 @import "button-groups";
 @import "header-panel";
+@import "side-panel";
 @import "left-panel";
 @import "right-panel";
 @import "center-panel";
@@ -99,22 +101,15 @@
   .headerPanel {
     position: relative;
     color: #fff;
-    height: 40px;
-  }
-
-  .mainPanel {
-    position: relative;
-    padding-top: @panel-margin;
-    margin-right: @panel-margin;
-    margin-bottom: 0;
-    margin-left: @panel-margin;
-    background: @body-bg; // important, otherwise you see two spinners
+    height: 30px;
   }
 
   .mainPanel {
     margin: 0;
     padding: 0;
     overflow: hidden;
+    position: relative;
+    background: @body-bg; // important, otherwise you see two spinners
 
     .md-mediaquery({
             padding: 0.5rem;
@@ -161,6 +156,12 @@
     );
   }
 
+  .backgroundPanel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
   .centerPanel {
     position: absolute;
     overflow: hidden;
@@ -170,86 +171,6 @@
             z-index: 15;
             grid-area: center;
         });
-  }
-
-  .leftPanel,
-  .rightPanel {
-    background: @panel-dark-bg;
-    border: @panel-border;
-
-    overflow: hidden;
-    z-index: 20;
-
-    transition-property: all;
-    transition-timing-function: linear;
-    transition-duration: calc(
-      var(--uv-animation) * var(--uv-animation-duration)
-    );
-
-    position: absolute;
-    inset: calc(5em + 8px) 0 2em;
-
-    width: 100%;
-    height: auto;
-
-    .md-mediaquery({
-            display: block;
-            position: relative;
-
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-
-            width: auto;
-            height: auto;
-        });
-
-    // by default top and main are shown, as on mobile the panel is transformed to off-screen
-    // but on md they're hidden, just in case
-    .top,
-    .main {
-      display: block;
-
-      .md-mediaquery({
-                display: none;
-            });
-    }
-
-    // by default closed is hidden unless on md and up
-    // when it serves as a tab to click
-    .closed {
-      display: none;
-
-      .md-mediaquery({
-                display: block;
-            });
-    }
-
-    // open-finished hides the .closed tab on md+
-    &.open-finished {
-      .closed {
-        display: none;
-
-        .md-mediaquery({
-                    display: none;
-                });
-      }
-    }
-
-    // only when the container has open & open-finished can top and main display on md+
-    // this prevents the content getting squished when the panels contract when the grid changes
-    &.open.open-finished {
-      .md-mediaquery({
-                .top,
-                .main {
-                    display: block;
-                }
-                .closed {
-                    display: none;
-                }
-            });
-    }
   }
 
   .leftPanel {
@@ -326,5 +247,13 @@
     .mobileFooterPanel {
       display: none;
     }
+  }
+}
+
+.uv-iiif-extension-host.loading {
+  .mainPanel,
+  .mainPanel .leftPanel,
+  .mainPanel .rightPanel {
+    transition: none !important;
   }
 }

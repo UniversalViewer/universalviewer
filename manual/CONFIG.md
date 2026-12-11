@@ -46,13 +46,9 @@ Determines if selection of multiple images for download is enabled. Allows for u
 **Default**: `false`  
 Determines if locale toggle is enabled - a header button which switches between English and Welsh. Set in config.json files.
 
-#### pagingHeaderPanel
-
-##### pagingToggleEnabled
-
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if paging toggle is enabled - when false, one up and two up buttons are removed.
+Determines if the title is visible in the header panel.
 
 #### openSeadragonCenterPanel
 
@@ -73,6 +69,12 @@ Determines if home control is shown in image adjustment buttons - resets zoom le
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if adjust image control is shown - contrast/brightness/saturation.
+
+##### pagingToggleEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Determines if paging toggle is enabled - when false, one up and two up buttons are removed.
 
 #### footerPanel
 
@@ -303,7 +305,7 @@ Determines the duration of the panel expand/collapse animation.
 ##### panelCollapsedWidth
 
 **Type**: `number`  
-**Default**: `30`   
+**Default**: `30`  
 Width of the collapsed panel.
 
 ##### panelExpandedWidth
@@ -394,7 +396,7 @@ Width of the gallery thumbnail.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Hides the thumbnails view within the left panel. 
+Hides the thumbnails view within the left panel.
 
 ##### oneColThumbHeight
 
@@ -616,8 +618,6 @@ Determines if sharing is enabled.
 
 #### headerPanel
 
-For OSD, these options may need to be modified from within pagingHeaderPanel instead.
-
 ##### centerOptionsEnabled
 
 **Type**: `boolean`  
@@ -678,7 +678,7 @@ Order in which manifests are displayed.
 
 **Type**: `string`  
 **Default**: `""`  
-Excludes the field from the displayed manifest e.g "title". 
+Excludes the field from the displayed manifest e.g "title".
 
 ##### panelAnimationDuration
 
@@ -774,35 +774,11 @@ Determines if the top close button is enabled.
 
 #### pagingHeaderPanel
 
-##### autoCompleteBoxEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if autocomplete box is enabled.
-
-##### autocompleteAllowWords
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if autocomplete for words is allowed.
-
 ##### galleryButtonEnabled
 
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if the gallery button is enabled.
-
-##### imageSelectionBoxEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if the drop-down list of available pages should be displayed in the paging header panel; only applies if `autoCompleteBoxEnabled` is set to `false`.
-
-##### pageModeEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if page mode is enabled.
 
 ##### pagingToggleEnabled
 
@@ -820,7 +796,7 @@ Determines if center options are enabled.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Determines if locale toggle is enabled - button within header to switch between English and Welsh. Has to be set to true on pagingHeaderPanel to work.
+Determines if locale toggle is enabled - button within header to switch between English and Welsh.
 
 ##### settingsButtonEnabled
 
@@ -840,19 +816,13 @@ Determines if help button is enabled.
 **Default**: `https://universalviewer.io`  
 Determines URL the help button opens.
 
-##### modeOptionsEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if mode options are enabled.
-
 #### centerPanel
 
 ##### titleEnabled
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 
@@ -960,29 +930,11 @@ Determines if ranges auto advance.
 
 #### openSeadragonCenterPanel
 
-##### animationTime
-
-**Type**: `number`  
-**Default**: `0.15`  
-Duration of the animation.
-
 ##### autoHideControls
 
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if controls are hidden automatically.
-
-##### blendTime
-
-**Type**: `number`  
-**Default**: `0`  
-Time taken to blend images.
-
-##### constrainDuringPan
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if panning is constrained.
 
 ##### controlsFadeAfterInactive
 
@@ -1002,30 +954,6 @@ Delay before controls start to fade.
 **Default**: `250`  
 Duration of controls fade.
 
-##### defaultZoomLevel
-
-**Type**: `number`  
-**Default**: `0`  
-Default zoom level.
-
-##### doubleClickAnnotationEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if annotation is enabled.
-
-##### immediateRender
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if rendering is immediate.
-
-##### maxZoomPixelRatio
-
-**Type**: `number`  
-**Default**: `1.25`  
-Maximum pixel ratio for zoom.
-
 ##### mostSpecificRequiredStatement
 
 **Type**: `boolean`  
@@ -1037,12 +965,6 @@ Determines whether the most specific (deeply nested) requiredStatement is displa
 **Type**: `string`  
 **Default**: `"BOTTOM_RIGHT"`  
 Position of the navigator.
-
-##### pageGap
-
-**Type**: `number`  
-**Default**: `50`  
-Gap between pages.
 
 ##### requiredStatementEnabled
 
@@ -1068,17 +990,67 @@ Determines if adjust image control is shown.
 **Default**: `true`  
 Determines if the subtitle is enabled.
 
+##### titleEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Determines if the title is visible in the center panel.
+
+#### openSeadragonBackgroundPanel
+
+##### animationTime
+
+**Type**: `number`  
+**Default**: `0.15`  
+Duration of the animation.
+
+##### blendTime
+
+**Type**: `number`  
+**Default**: `0`  
+Time taken to blend images.
+
+##### constrainDuringPan
+
+**Type**: `boolean`  
+**Default**: `false`  
+Determines if panning is constrained.
+
+##### defaultZoomLevel
+
+**Type**: `number`  
+**Default**: `0`  
+Default zoom level.
+
+##### doubleClickAnnotationEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Determines if annotation is enabled.
+
+##### immediateRender
+
+**Type**: `boolean`  
+**Default**: `false`  
+Determines if rendering is immediate.
+
+##### maxZoomPixelRatio
+
+**Type**: `number`  
+**Default**: `1.25`  
+Maximum pixel ratio for zoom.
+
+##### pageGap
+
+**Type**: `number`  
+**Default**: `50`  
+Gap between pages.
+
 ##### tileTimeout
 
 **Type**: `number`
 **Default**: `30_000`
 Controls the maximum amount of time in milliseconds OpenSeadragon allows for any tile operation.
-
-##### titleEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if the title is enabled.
 
 ##### visibilityRatio
 
@@ -1098,7 +1070,7 @@ Whether to zoom in to the first annotation on load.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 
@@ -1166,7 +1138,7 @@ Specifies the URL of the spritesheet used by MediaElement.
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is enabled.
+Determines if the title is visible in the center panel.
 
 ##### subtitleEnabled
 

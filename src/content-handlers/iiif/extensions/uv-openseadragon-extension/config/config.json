@@ -43,7 +43,8 @@
     "tokenStorage": "session",
     "useArrowKeysToNavigate": false,
     "zoomToSearchResultEnabled": true,
-    "zoomToBoundsEnabled": true
+    "zoomToBoundsEnabled": true,
+    "keepImageInViewEnabled": true
   },
   "modules": {
     "leftPanel": {
@@ -210,7 +211,8 @@
       "options": {
         "centerOptionsEnabled": true,
         "localeToggleEnabled": false,
-        "settingsButtonEnabled": true
+        "settingsButtonEnabled": true,
+        "titleEnabled": true
       },
       "content": {
         "close": "$close",
@@ -292,53 +294,10 @@
         "title": "$selectPagesForDownload"
       }
     },
-    "pagingHeaderPanel": {
-      "options": {
-        "autoCompleteBoxEnabled": true,
-        "autocompleteAllowWords": false,
-        "galleryButtonEnabled": true,
-        "imageSelectionBoxEnabled": false,
-        "pageModeEnabled": false,
-        "pagingToggleEnabled": true,
-        "centerOptionsEnabled": true,
-        "localeToggleEnabled": false,
-        "settingsButtonEnabled": true,
-        "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io/",
-        "modeOptionsEnabled": true
-      },
-      "content": {
-        "close": "$close",
-        "emptyValue": "$emptyValue",
-        "first": "$first",
-        "firstImage": "$firstImage",
-        "firstPage": "$firstPage",
-        "folio": "$folio",
-        "gallery": "$gallery",
-        "go": "$go",
-        "help": "$help",
-        "image": "$image",
-        "last": "$last",
-        "lastImage": "$lastImage",
-        "lastPage": "$lastPage",
-        "next": "$next",
-        "nextImage": "$nextImage",
-        "nextPage": "$nextPage",
-        "of": "$of",
-        "oneUp": "$singlePageView",
-        "page": "$page",
-        "pageSearchLabel": "$searchByPageNumber",
-        "previous": "$previous",
-        "previousImage": "$previousImage",
-        "previousPage": "$previousPage",
-        "settings": "$settings",
-        "twoUp": "$twoPageView"
-      }
-    },
     "centerPanel": {
       "options": {
-        "titleEnabled": true,
-        "subtitleEnabled": true,
+        "titleEnabled": false,
+        "subtitleEnabled": false,
         "mostSpecificRequiredStatement": true,
         "requiredStatementEnabled": true
       },
@@ -350,29 +309,19 @@
     },
     "openSeadragonCenterPanel": {
       "options": {
-        "animationTime": 0.15,
         "autoHideControls": true,
-        "blendTime": 0,
-        "constrainDuringPan": false,
         "controlsFadeAfterInactive": 1500,
         "controlsFadeDelay": 250,
         "controlsFadeLength": 250,
-        "defaultZoomLevel": 0,
-        "doubleClickAnnotationEnabled": false,
-        "immediateRender": false,
-        "maxZoomPixelRatio": 1.25,
         "mostSpecificRequiredStatement": true,
         "navigatorPosition": "BOTTOM_RIGHT",
-        "pageGap": 50,
         "requiredStatementEnabled": true,
         "showHomeControl": false,
         "showAdjustImageControl": true,
-        "subtitleEnabled": true,
-        "titleEnabled": true,
-        "visibilityRatio": 0.5,
-        "zoomToInitialAnnotation": true,
-        "trimAttributionCount": 150,
-        "tileTimeout": 30000
+        "subtitleEnabled": false,
+        "titleEnabled": false,
+        "galleryButtonEnabled": true,
+        "pagingToggleEnabled": true
       },
       "content": {
         "attribution": "$attribution",
@@ -380,14 +329,43 @@
         "closeAttribution": "$closeAttribution",
         "goHome": "$goHome",
         "imageUnavailable": "$imageUnavailable",
-        "mediaViewer": "$mediaViewer",
         "nextImage": "$nextImage",
         "previousImage": "$previousImage",
         "rotateRight": "$rotateRight",
         "zoomIn": "$zoomIn",
         "zoomOut": "$zoomOut",
         "adjustImage": "$adjustImage",
-        "layers": "$layers"
+        "layers": "$layers",
+        "goToImage": "$goToImage",
+        "firstImage": "$firstImage",
+        "lastImage": "$lastImage",
+        "of": "$of",
+        "gallery": "$gallery",
+        "oneUp": "$singlePageView",
+        "twoUp": "$twoPageView"
+      }
+    },
+
+    "backgroundPanel": {
+      "options": {},
+      "content": {}
+    },
+    "openSeadragonBackgroundPanel": {
+      "options": {
+        "animationTime": 0.15,
+        "blendTime": 0,
+        "constrainDuringPan": false,
+        "defaultZoomLevel": 0,
+        "doubleClickAnnotationEnabled": false,
+        "immediateRender": false,
+        "maxZoomPixelRatio": 1.25,
+        "pageGap": 50,
+        "visibilityRatio": 0.5,
+        "zoomToInitialAnnotation": true,
+        "tileTimeout": 30000
+      },
+      "content": {
+        "mediaViewer": "$mediaViewer"
       }
     },
     "searchFooterPanel": {

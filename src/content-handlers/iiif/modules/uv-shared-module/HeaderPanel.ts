@@ -1,26 +1,29 @@
 const $ = require("jquery");
 import { IIIFEvents } from "../../IIIFEvents";
 import { BaseView } from "./BaseView";
-import { ILocale } from "./ILocale";
 import { Information } from "./Information";
 import { InformationAction } from "./InformationAction";
 import { InformationArgs } from "./InformationArgs";
 import { InformationFactory } from "./InformationFactory";
 import { Bools } from "../../Utils";
-import { isVisible } from "../../../../Utils";
+import { sanitize, isVisible } from "../../../../Utils";
 import { BaseConfig } from "../../BaseConfig";
+
+import { createRoot, Root } from "react-dom/client";
+import HeaderPanelRightOptions from "./HeaderPanelRightOptions";
+import { createElement } from "react";
 
 export class HeaderPanel<
   T extends BaseConfig["modules"]["headerPanel"],
 > extends BaseView<T> {
   $centerOptions: JQuery;
-  $helpButton: JQuery;
   $informationBox: JQuery;
-  $localeToggleButton: JQuery;
   $options: JQuery;
   $rightOptions: JQuery;
-  $settingsButton: JQuery;
   information: Information;
+  $rightOptionsRoot: JQuery;
+  rightOptionsRoot: Root;
+  $title: JQuery;
 
   constructor($element: JQuery) {
     super($element, false, false);
@@ -48,26 +51,15 @@ export class HeaderPanel<
     this.$centerOptions = $('<div class="centerOptions"></div>');
     this.$options.append(this.$centerOptions);
 
+    this.$title = $('<h1 class="title"></h1>');
+    this.$centerOptions.append(this.$title);
+
     this.$rightOptions = $('<div class="rightOptions"></div>');
     this.$options.append(this.$rightOptions);
 
-    this.$localeToggleButton = $('<a class="localeToggle" tabindex="0"></a>');
-    this.$rightOptions.append(this.$localeToggleButton);
-
-    this.$settingsButton = $(`
-          <button class="btn imageBtn settings" tabindex="0" title="${this.content.settings}">
-            <i class="uv-icon-settings" aria-hidden="true"></i>
-          </button>
-        `);
-    this.$settingsButton.attr("title", this.content.settings);
-    this.$rightOptions.append(this.$settingsButton);
-
-    this.$helpButton = $(`
-      <a class="btn imageBtn help" tabindex="0" title="${this.content.help}" role="button">
-        <i class="uv-icon-help" aria-hidden="true"></i>
-      </a>
-    `);
-    this.$rightOptions.append(this.$helpButton);
+    this.$rightOptionsRoot = $('<div class="rightOptionsReact"></div>');
+    this.$rightOptions.append(this.$rightOptionsRoot);
+    this.rightOptionsRoot = createRoot(this.$rightOptionsRoot[0]);
 
     this.$informationBox = $(
       '<div class="informationBox" aria-hidden="true"> \
@@ -90,64 +82,37 @@ export class HeaderPanel<
       this.extensionHost.publish(IIIFEvents.HIDE_INFORMATION);
     });
 
-    this.$localeToggleButton.on("click", () => {
-      this.extension.changeLocale(
-        String(this.$localeToggleButton.data("locale"))
-      );
-    });
-
-    this.$settingsButton.onPressed(() => {
-      this.extensionHost.publish(
-        IIIFEvents.SHOW_SETTINGS_DIALOGUE,
-        this.$settingsButton
-      );
-    });
+    this.renderRightOptions();
+    this.updateTitle();
 
     if (!Bools.getBool(this.options.centerOptionsEnabled, true)) {
       this.$centerOptions.hide();
     }
-
-    this.updateLocaleToggle();
-    this.updateSettingsButton();
   }
 
-  updateLocaleToggle(): void {
-    if (!this.localeToggleIsVisible()) {
-      this.$localeToggleButton.hide();
-      return;
-    }
+  renderRightOptions(): void {
+    if (!this.rightOptionsRoot) return;
 
-    const alternateLocale: any = this.extension.getAlternateLocale();
-    const text: string = alternateLocale.name.split("-")[0].toUpperCase();
-
-    this.$localeToggleButton.data("locale", alternateLocale.name);
-    this.$localeToggleButton.attr("title", alternateLocale.label);
-    this.$localeToggleButton.text(text);
-  }
-
-  updateSettingsButton(): void {
-    const settingsEnabled: boolean = Bools.getBool(
-      this.options.settingsButtonEnabled,
-      true
+    this.rightOptionsRoot.render(
+      createElement(HeaderPanelRightOptions, {
+        extensionHost: this.extensionHost,
+        extension: this.extension,
+        options: this.options,
+        content: this.content,
+      })
     );
-    if (!settingsEnabled) {
-      this.$settingsButton.hide();
-    } else {
-      this.$settingsButton.show();
-    }
   }
 
-  localeToggleIsVisible(): boolean {
-    const locales: ILocale[] | undefined = this.extension.data.locales;
+  updateTitle(): void {
+    const title: string | null = this.extension.helper.getLabel();
 
-    if (locales) {
-      return (
-        locales.length > 1 &&
-        Bools.getBool(this.options.localeToggleEnabled, false)
-      );
+    if (Bools.getBool(this.options.titleEnabled, false) && title) {
+      const text = sanitize(title);
+      this.$title.text(text).attr("title", text);
+      this.$title.show();
+    } else {
+      this.$title.hide();
     }
-
-    return false;
   }
 
   showInformation(args: InformationArgs): void {
@@ -200,6 +165,14 @@ export class HeaderPanel<
 
     const headerWidth: number = this.$element.width();
     const center: number = headerWidth / 2;
+
+    // keep the title clear of the right options on both sides so it stays centred
+    const rightWidth: number = this.$rightOptions.outerWidth(true);
+    this.$title.css(
+      "max-width",
+      Math.max(0, headerWidth - 2 * rightWidth - 20)
+    );
+
     const containerWidth: number = this.$centerOptions.outerWidth();
     const pos: number = center - containerWidth / 2;
 
@@ -222,21 +195,6 @@ export class HeaderPanel<
       }
     }
 
-    this.$helpButton.onPressed(() => {
-      window.open(this.options.helpUrl);
-    });
-
-    if (this.options.helpEnabled && this.options.helpUrl) {
-      this.$helpButton.show();
-    } else {
-      this.$helpButton.hide();
-    }
-
-    // hide toggle buttons below minimum width
-    if (this.extension.isMobileMetric()) {
-      if (this.localeToggleIsVisible()) this.$localeToggleButton.hide();
-    } else {
-      if (this.localeToggleIsVisible()) this.$localeToggleButton.show();
-    }
+    this.renderRightOptions();
   }
 }
