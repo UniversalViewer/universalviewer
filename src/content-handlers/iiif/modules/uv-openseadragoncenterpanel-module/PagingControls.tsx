@@ -1,11 +1,13 @@
 import React from "react";
 import Button from "../uv-shared-module/Button";
+import Popover from "../uv-shared-module/Popover";
 import {
   FirstPage,
   LastPage,
   NextPage,
   PreviousPage,
 } from "../uv-shared-module/Icons";
+import CanvasList, { CanvasListItem } from "./CanvasList";
 
 export enum PagingDirection {
   First = "first",
@@ -19,6 +21,7 @@ interface PagingContent {
   nextImage: string;
   lastImage: string;
   of: string;
+  goToImage: string;
 }
 
 interface Props {
@@ -29,6 +32,9 @@ interface Props {
   isFirst: boolean;
   isLast: boolean;
   onNavigate: (direction: PagingDirection) => void;
+  canvases: CanvasListItem[];
+  onGoTo: (index: number) => void;
+  currentIndices: number[];
 }
 
 const PagingControls: React.FC<Props> = ({
@@ -39,6 +45,9 @@ const PagingControls: React.FC<Props> = ({
   isFirst,
   isLast,
   onNavigate,
+  canvases,
+  onGoTo,
+  currentIndices,
 }) => {
   const labels: Record<PagingDirection, string> = {
     [PagingDirection.First]: content.firstImage,
@@ -54,6 +63,8 @@ const PagingControls: React.FC<Props> = ({
 
   const backDisabled = rtl ? isLast : isFirst;
   const forwardDisabled = rtl ? isFirst : isLast;
+
+  const counter = `${index + 1} ${content.of.replace("{0}", total.toString())}`;
 
   return (
     <>
@@ -77,9 +88,24 @@ const PagingControls: React.FC<Props> = ({
         <PreviousPage />
       </Button>
 
-      <span className="pagingIndex">
-        {index + 1} {content.of.replace("{0}", total.toString())}
-      </span>
+      <Popover
+        label={content.goToImage}
+        trigger={counter}
+        triggerClassName="uv-btn--text pagingIndex"
+        placement="top"
+      >
+        {(close) => (
+          <CanvasList
+            label={content.goToImage}
+            items={canvases}
+            currentIndices={currentIndices}
+            onSelect={(i) => {
+              close();
+              onGoTo(i);
+            }}
+          />
+        )}
+      </Popover>
 
       <Button
         className="next pagingControlButton"

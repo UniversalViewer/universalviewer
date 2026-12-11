@@ -6,6 +6,8 @@ This guide covers changes that require action when upgrading to UV version 5.
 
 ### Configuration
 
+#### OpenSeadragonBackgroundPanel
+
 Previous versions of UV combined the OpenSeadragon canvas and its controls into one module, `OpenSeadragonCenterPanel`.
 In UV 5, a new `OpenSeadragonBackgroundPanel` displays the OSD canvas, while the existing `OpenSeadragonCenterPanel` retains the controls.
 
@@ -22,3 +24,27 @@ This means that the configuration for `OpenSeadragonCenterPanel` has now been sp
 - [visibilityRatio](./CONFIG.md#visibilityratio)
 - [tileTimeout](./CONFIG.md#tiletimeout)
 - [zoomToInitialAnnotation](./CONFIG.md#zoomtoinitialannotation)
+
+#### pagingHeaderPanel
+
+The paging functionality has been moved from the `pagingHeaderPanel` to a new `PagingControls` component, contained within the `OpenSeadragonCenterPanel`. Several config options pertaining to the old `pagingHeaderPanel`'s autocomplete and 'page mode' switch have been removed, and will do nothing if set:
+
+- autoCompleteBoxEnabled
+- autocompleteAllowWords
+- imageSelectionBoxEnabled
+- pageModeEnabled
+- modeOptionsEnabled
+
+### Content
+
+#### OpenSeadragonCenterPanel
+
+`OpenSeadragonCenterPanel` now owns the paging component, and so the following content strings, previously in `pagingHeaderPanel.content`, are set in `openSeadragonCenterPanel.content`:
+
+- firstImage
+- lastImage
+- of
+
+in addition to a new content string
+
+- goToImage

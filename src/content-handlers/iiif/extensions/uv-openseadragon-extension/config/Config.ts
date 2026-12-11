@@ -51,45 +51,15 @@ export type MultiSelectDialogue = ModuleConfig & {
 };
 
 type PagingHeaderPanelOptions = HeaderPanelOptions & {
-  /** Determines if autocomplete for words is allowed */
-  autocompleteAllowWords: boolean;
-  /** Determines if autocomplete box is enabled */
-  autoCompleteBoxEnabled: boolean;
-  /** Determines if gallery button is enabled */
   galleryButtonEnabled: boolean;
-  /** Determines if image selection box is enabled */
-  imageSelectionBoxEnabled: boolean;
-  /** Determines if mode options is enabled */
-  modeOptionsEnabled: boolean;
-  /** Determines if page mode is enabled */
-  pageModeEnabled: boolean;
   /** Determines if paging toggle is enabled */
   pagingToggleEnabled: boolean;
 };
 
 type PagingHeaderPanelContent = HeaderPanelContent & {
-  emptyValue: string;
-  first: string;
-  firstImage: string;
-  firstPage: string;
-  folio: string;
   gallery: string;
-  go: string;
   help: string;
-  image: string;
-  last: string;
-  lastImage: string;
-  lastPage: string;
-  next: string;
-  nextImage: string;
-  nextPage: string;
-  of: string;
   oneUp: string;
-  page: string;
-  pageSearchLabel: string;
-  previous: string;
-  previousImage: string;
-  previousPage: string;
   twoUp: string;
 };
 
@@ -128,6 +98,10 @@ type OpenSeadragonCenterPanelContent = CenterPanelContent & {
   zoomOut: string;
   adjustImage: string;
   layers: string;
+  firstImage: string;
+  goToImage: string;
+  lastImage: string;
+  of: string;
 };
 
 type OpenSeadragonCenterPanel = ModuleConfig & {

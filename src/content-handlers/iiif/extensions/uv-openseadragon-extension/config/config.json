@@ -295,43 +295,19 @@
     },
     "pagingHeaderPanel": {
       "options": {
-        "autoCompleteBoxEnabled": true,
-        "autocompleteAllowWords": false,
-        "galleryButtonEnabled": true,
-        "imageSelectionBoxEnabled": false,
-        "pageModeEnabled": false,
-        "pagingToggleEnabled": true,
         "centerOptionsEnabled": true,
+        "galleryButtonEnabled": true,
+        "pagingToggleEnabled": true,
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
         "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io/",
-        "modeOptionsEnabled": true
+        "helpUrl": "https://universalviewer.io/"
       },
       "content": {
         "close": "$close",
-        "emptyValue": "$emptyValue",
-        "first": "$first",
-        "firstImage": "$firstImage",
-        "firstPage": "$firstPage",
-        "folio": "$folio",
         "gallery": "$gallery",
-        "go": "$go",
         "help": "$help",
-        "image": "$image",
-        "last": "$last",
-        "lastImage": "$lastImage",
-        "lastPage": "$lastPage",
-        "next": "$next",
-        "nextImage": "$nextImage",
-        "nextPage": "$nextPage",
-        "of": "$of",
         "oneUp": "$singlePageView",
-        "page": "$page",
-        "pageSearchLabel": "$searchByPageNumber",
-        "previous": "$previous",
-        "previousImage": "$previousImage",
-        "previousPage": "$previousPage",
         "settings": "$settings",
         "twoUp": "$twoPageView"
       }
@@ -375,7 +351,11 @@
         "zoomIn": "$zoomIn",
         "zoomOut": "$zoomOut",
         "adjustImage": "$adjustImage",
-        "layers": "$layers"
+        "layers": "$layers",
+        "goToImage": "$goToImage",
+        "firstImage": "$firstImage",
+        "lastImage": "$lastImage",
+        "of": "$of"
       }
     },
 

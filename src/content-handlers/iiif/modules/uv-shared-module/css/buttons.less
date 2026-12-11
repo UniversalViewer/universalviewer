@@ -222,6 +222,20 @@
         opacity: 0.35;
       }
     }
+
+    &.uv-btn--text {
+      width: auto;
+      min-width: @uv-btn-size;
+      padding: 0 10px;
+      font-size: @font-size-small;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    // Stay highlighted while this button's popover is open
+    &[aria-haspopup][aria-expanded="true"] {
+      color: @icon-highlight;
+    }
   }
 
   // Tooltips

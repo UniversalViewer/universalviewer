@@ -303,7 +303,7 @@ Determines the duration of the panel expand/collapse animation.
 ##### panelCollapsedWidth
 
 **Type**: `number`  
-**Default**: `30`   
+**Default**: `30`  
 Width of the collapsed panel.
 
 ##### panelExpandedWidth
@@ -394,7 +394,7 @@ Width of the gallery thumbnail.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Hides the thumbnails view within the left panel. 
+Hides the thumbnails view within the left panel.
 
 ##### oneColThumbHeight
 
@@ -774,35 +774,11 @@ Determines if the top close button is enabled.
 
 #### pagingHeaderPanel
 
-##### autoCompleteBoxEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if autocomplete box is enabled.
-
-##### autocompleteAllowWords
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if autocomplete for words is allowed.
-
 ##### galleryButtonEnabled
 
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if the gallery button is enabled.
-
-##### imageSelectionBoxEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if the drop-down list of available pages should be displayed in the paging header panel; only applies if `autoCompleteBoxEnabled` is set to `false`.
-
-##### pageModeEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if page mode is enabled.
 
 ##### pagingToggleEnabled
 
@@ -839,12 +815,6 @@ Determines if help button is enabled.
 **Type**: `string`  
 **Default**: `https://universalviewer.io`  
 Determines URL the help button opens.
-
-##### modeOptionsEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if mode options are enabled.
 
 #### centerPanel
 

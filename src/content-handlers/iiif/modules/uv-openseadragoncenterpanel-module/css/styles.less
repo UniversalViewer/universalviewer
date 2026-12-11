@@ -10,9 +10,11 @@
     0 8px 24px rgb(0 0 0 / 20%);
 
   --uv-tooltip-bg: rgb(26 26 26 / 60%);
+  --uv-popover-bg: rgb(26 26 26 / 60%);
 
   .uv-btn,
-  .uv-tooltip {
+  .uv-tooltip,
+  .uv-popover {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px); /* Safari */
   }
@@ -227,22 +229,68 @@
         flex-direction: row;
         display: none; // hide on small screens
 
+        &:has(.uv-popover) .uv-tooltip {
+          display: none;
+        }
+
         .md-mediaquery({
           display: flex;
         });
 
-        .pagingIndex {
+        .uv-canvas-list {
+          padding: 4px 0;
+        }
+
+        .uv-canvas-list__item {
           display: flex;
-          align-items: center;
-          height: 30px;
-          padding: 0 10px;
-          background: rgb(26 26 26 / 60%);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-          color: #fff;
-          font-size: @font-size-small;
+          gap: 8px;
+          width: 100%;
+          padding: 4px 10px;
+          border: 0;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          text-align: start;
+          cursor: pointer;
+          transition: background-color color 100ms ease-in-out;
+
+          @media (hover: hover) {
+            &:hover {
+              color: @icon-highlight;
+              background-color: rgb(255 255 255 / 10%);
+            }
+          }
+
+          &:focus {
+            outline: none;
+          }
+
+          &:focus-visible {
+            outline: 1px solid @link-color;
+            outline-offset: -1px;
+          }
+        }
+
+        .uv-canvas-list__item--current {
+          background-color: rgb(255 255 255 / 18%);
+
+          .uv-canvas-list__index {
+            opacity: 1;
+          }
+        }
+
+        .uv-canvas-list__index {
+          flex: none;
+          min-width: 4ch; // up to 9999
+          text-align: end;
+          font-variant-numeric: tabular-nums;
+          opacity: 0.7;
+        }
+
+        .uv-canvas-list__label {
+          overflow: hidden;
+          text-overflow: ellipsis;
           white-space: nowrap;
-          font-variant-numeric: tabular-nums; // stops the width jumping as the numbers change
         }
       }
     }

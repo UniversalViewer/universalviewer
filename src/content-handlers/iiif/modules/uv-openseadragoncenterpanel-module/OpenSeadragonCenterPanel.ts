@@ -11,6 +11,8 @@ import { createElement } from "react";
 import { createRoot, Root } from "react-dom/client";
 import ImageControls from "./ImageControls";
 import PagingControls, { PagingDirection } from "./PagingControls";
+import { CanvasListItem } from "./CanvasList";
+import { LanguageMap } from "manifesto.js";
 
 export class OpenSeadragonCenterPanel extends CenterPanel<
   Config["modules"]["openSeadragonCenterPanel"]
@@ -34,6 +36,8 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
   $pagingControlsContainer: JQuery;
   pagingControlsRoot: Root;
+
+  canvasListItems: CanvasListItem[];
 
   // The AdjustImageDialogue and ChoiceSwitchDialogue return focus to the old jquery buttons,
   // so these getters allow them access - but ultimately the dialogues should be redesigned and become part of the ImageControls react component,
@@ -77,6 +81,13 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       IIIFEvents.CANVAS_INDEX_CHANGE,
       (canvasIndex: number) => {
         this.renderPagingControls(canvasIndex);
+      }
+    );
+
+    this.extensionHost.subscribe(
+      OpenSeadragonExtensionEvents.PAGING_TOGGLED,
+      () => {
+        this.renderPagingControls();
       }
     );
 
@@ -159,6 +170,14 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
   }
 
   createPagingControls(): void {
+    const locale = this.extension.helper.options.locale;
+    this.canvasListItems = this.extension.helper
+      .getCanvases()
+      .map((canvas, index) => ({
+        index,
+        label: LanguageMap.getValue(canvas.getLabel(), locale) ?? "",
+      }));
+
     this.$pagingControlsContainer = $(
       '<div class="pagingControlsContainer"></div>'
     );
@@ -189,8 +208,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
 
     this.pagingControlsRoot.render(
       createElement(PagingControls, {
-        content: (<Config>this.extension.data.config).modules.pagingHeaderPanel
-          .content,
+        content: this.content,
         rtl: helper.isRightToLeft(),
         index,
         total,
@@ -198,6 +216,13 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
         isLast: helper.isLastCanvas(index),
         onNavigate: (direction: PagingDirection) =>
           this.extensionHost.publish(events[direction]),
+        canvases: this.canvasListItems,
+        onGoTo: (index: number) =>
+          this.extensionHost.publish(
+            OpenSeadragonExtensionEvents.IMAGE_SEARCH,
+            index
+          ),
+        currentIndices: this.extension.getPagedIndices(index),
       })
     );
   }
