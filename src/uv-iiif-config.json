@@ -29,17 +29,13 @@
         "localeToggleEnabled": false
       }
     },
-    "pagingHeaderPanel": {
-      "options": {
-        "pagingToggleEnabled": true
-      }
-    },
     "openSeadragonCenterPanel": {
       "options": {
         "autoHideControls": true,
         "controlsFadeAfterInactive": 3000,
         "showHomeControl": true,
-        "showAdjustImageControl": true
+        "showAdjustImageControl": true,
+        "pagingToggleEnabled": true
       }
     },
     "mediaElementCenterPanel": {

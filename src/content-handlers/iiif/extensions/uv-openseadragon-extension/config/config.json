@@ -293,25 +293,6 @@
         "title": "$selectPagesForDownload"
       }
     },
-    "pagingHeaderPanel": {
-      "options": {
-        "centerOptionsEnabled": true,
-        "galleryButtonEnabled": true,
-        "pagingToggleEnabled": true,
-        "localeToggleEnabled": false,
-        "settingsButtonEnabled": true,
-        "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io/"
-      },
-      "content": {
-        "close": "$close",
-        "gallery": "$gallery",
-        "help": "$help",
-        "oneUp": "$singlePageView",
-        "settings": "$settings",
-        "twoUp": "$twoPageView"
-      }
-    },
     "centerPanel": {
       "options": {
         "titleEnabled": true,
@@ -337,7 +318,9 @@
         "showHomeControl": false,
         "showAdjustImageControl": true,
         "subtitleEnabled": true,
-        "titleEnabled": true
+        "titleEnabled": true,
+        "galleryButtonEnabled": true,
+        "pagingToggleEnabled": true
       },
       "content": {
         "attribution": "$attribution",
@@ -355,7 +338,10 @@
         "goToImage": "$goToImage",
         "firstImage": "$firstImage",
         "lastImage": "$lastImage",
-        "of": "$of"
+        "of": "$of",
+        "gallery": "$gallery",
+        "oneUp": "$singlePageView",
+        "twoUp": "$twoPageView"
       }
     },
 

@@ -6,18 +6,18 @@ import OpenSeadragonExtension from "../../extensions/uv-openseadragon-extension/
 import { Config } from "../../extensions/uv-openseadragon-extension/config/Config";
 import { OneUp, TwoUp, Gallery } from "../uv-shared-module/Icons";
 
-type PagingHeaderPanelConfig = Config["modules"]["pagingHeaderPanel"];
+type PageViewControlsConfig = Config["modules"]["openSeadragonCenterPanel"];
 
 interface Props {
   extensionHost: IIIFExtensionHost;
   extension: OpenSeadragonExtension;
-  options: PagingHeaderPanelConfig["options"];
-  content: PagingHeaderPanelConfig["content"];
+  options: PageViewControlsConfig["options"];
+  content: PageViewControlsConfig["content"];
   galleryOpen: boolean;
   onPagingChange: (enabled: boolean) => void;
 }
 
-const PagingHeaderRightOptions: React.FC<Props> = ({
+const PageViewControls: React.FC<Props> = ({
   extensionHost,
   extension,
   options,
@@ -37,33 +37,29 @@ const PagingHeaderRightOptions: React.FC<Props> = ({
     extension.isLeftPanelEnabled() &&
     !isMobile;
 
-  // In gallery view neither paging button is "on"
   const pagingEnabled = extension.isPagingSettingEnabled();
-  const oneUpOn = !galleryOpen && !pagingEnabled;
-  const twoUpOn = !galleryOpen && pagingEnabled;
+  const ToggleIcon = pagingEnabled ? OneUp : TwoUp;
+  const toggleLabel = pagingEnabled ? content.oneUp : content.twoUp;
+  const toggleClass = pagingEnabled
+    ? "pagingToggle one-up"
+    : "pagingToggle two-up";
+
+  // The far right button gets its tooltip aligned to the end so it doesn't run under the side panel
+  const lastButton = showGallery ? "gallery" : "pagingToggle";
+  const alignFor = (name: string) => (lastButton === name ? "end" : "center");
 
   return (
     <>
-      {/* JM todo: turn this into an actual toggle (only one icon shows at a time) when moved to bottom right of canvas */}
       {showPagingToggle && (
-        <>
-          <Button
-            className={oneUpOn ? "one-up on" : "one-up"}
-            label={content.oneUp}
-            aria-pressed={oneUpOn}
-            onClick={() => onPagingChange(false)}
-          >
-            <OneUp />
-          </Button>
-          <Button
-            className={twoUpOn ? "two-up on" : "two-up"}
-            label={content.twoUp}
-            aria-pressed={twoUpOn}
-            onClick={() => onPagingChange(true)}
-          >
-            <TwoUp />
-          </Button>
-        </>
+        <Button
+          className={toggleClass}
+          label={toggleLabel}
+          onClick={() => onPagingChange(!pagingEnabled)}
+          tooltipPlacement="top"
+          tooltipAlign={alignFor("pagingToggle")}
+        >
+          <ToggleIcon />
+        </Button>
       )}
 
       {showGallery && (
@@ -74,6 +70,8 @@ const PagingHeaderRightOptions: React.FC<Props> = ({
           onClick={() =>
             extensionHost.publish(IIIFEvents.TOGGLE_EXPAND_LEFT_PANEL)
           }
+          tooltipPlacement="top"
+          tooltipAlign={alignFor("gallery")}
         >
           <Gallery />
         </Button>
@@ -82,4 +80,4 @@ const PagingHeaderRightOptions: React.FC<Props> = ({
   );
 };
 
-export default PagingHeaderRightOptions;
+export default PageViewControls;

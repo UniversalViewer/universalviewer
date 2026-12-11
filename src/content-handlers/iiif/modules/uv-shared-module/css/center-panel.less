@@ -81,15 +81,13 @@
         background: fadeout(@gray-dark, 30%);
         backdrop-filter: blur(5px);
         position: absolute;
+        margin: 25px 20px;
         width: 220px;
         font-size: @font-size-small;
-
-        .sm-mediaquery({
-                    margin: 25px 20px;
-                });
+        z-index: 1;
 
         .md-mediaquery({
-                    margin: @margin-medium-horizontal @margin-medium-horizontal @margin-medium-vertical @margin-medium-horizontal;
+                    margin: 0;
                 });
 
         .header {

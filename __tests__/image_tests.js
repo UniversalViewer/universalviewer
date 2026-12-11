@@ -6,6 +6,7 @@ const {
   waitForAnnotationOn,
   doubleClickViewer,
   viewerUrl,
+  waitForPressed,
 } = require("../scripts/tests/testViewer");
 
 // Local paged book of static images, with ranges for the Index tab. Modelled
@@ -186,7 +187,6 @@ describe("Universal Viewer", () => {
 
   it("can toggle gallery view", async () => {
     const galleryButton = ".uv-btn.gallery";
-    const twoUpButton = ".uv-btn.two-up";
     // The gallery view's component is only created once gallery view is
     // first opened; the multi-select dialogue has its own hidden one.
     const gallery = ".galleryView .iiif-gallery-component";
@@ -200,10 +200,6 @@ describe("Universal Viewer", () => {
         return !!el && el.offsetParent !== null;
       }, selector);
 
-    // The header hides the gallery and paging buttons at Puppeteer's default
-    // 800px width, so use a desktop-sized viewport to click them as a user.
-    await page.setViewport({ width: 1280, height: 800 });
-
     // Gallery view is not the default: the sidebar thumbnails show instead.
     await page.waitForSelector(galleryButton, { visible: true });
     await page.waitForSelector(thumbsView, { visible: true });
@@ -215,25 +211,15 @@ describe("Universal Viewer", () => {
     await page.click(galleryButton);
     await page.waitForSelector(gallery, { visible: true });
     await page.waitForSelector(thumbsView, { hidden: true });
-    await page.waitForFunction(
-      (sel) =>
-        document.querySelector(sel).getAttribute("aria-pressed") === "true",
-      {},
-      galleryButton
-    );
+    await waitForPressed(page, galleryButton, "true");
     expect(await page.$$eval(`${gallery} .thumb`, (els) => els.length)).toBe(6);
 
-    // Choosing two-up toggles gallery view off again.
-    await page.click(twoUpButton);
+    // The expanded panel covers the gallery button, so leave gallery view
+    // with the left panel's toggle, which brings back the sidebar thumbnails.
+    await page.click(".leftPanel .uv-btn.collapseButton");
     await page.waitForSelector(gallery, { hidden: true });
-    await page.waitForSelector(thumbsView, { visible: true });
-    await page.waitForFunction(
-      (sel) =>
-        document.querySelector(sel).getAttribute("aria-pressed") === "false",
-      {},
-      galleryButton
-    );
-    expect(await ariaPressed(twoUpButton)).toBe("true");
+    await page.waitForSelector(thumbsView, { visible: true, timeout: 5000 });
+    await waitForPressed(page, galleryButton, "false");
   });
 
   it("labels gallery thumbnail size controls", async () => {
@@ -260,7 +246,8 @@ describe("Universal Viewer", () => {
       "Increase thumbnail size",
     ]);
 
-    await page.click(".uv-btn.two-up");
+    await page.click(".leftPanel .uv-btn.collapseButton");
+    await page.waitForSelector(gallery, { hidden: true });
   });
 
   it("settings button is visible", async () => {
@@ -373,32 +360,22 @@ describe("Universal Viewer", () => {
       expect(rotatedRot).toBe(90);
     });
 
-    // double-click annotation (the viewerinputhook dblClickHandler hook)
     it("publishes a double-click annotation in one-up but not two-up", async () => {
-      const twoUpButton = ".uv-btn.two-up";
-      const oneUpButton = ".uv-btn.one-up";
-      const waitForPressed = (sel) =>
-        page.waitForFunction(
-          (s) =>
-            document.querySelector(s).getAttribute("aria-pressed") === "true",
-          {},
-          sel
-        );
+      // The page view toggle shows the view you can switch to: the one-up
+      // button in two-up view, and the two-up button in one-up view.
+      const toOneUpButton = ".uv-btn.pagingToggle.one-up";
+      const toTwoUpButton = ".uv-btn.pagingToggle.two-up";
 
-      // The header hides the paging buttons at Puppeteer's default 800px width.
-      await page.setViewport({ width: 1280, height: 800 });
-      await page.waitForSelector(oneUpButton, { visible: true });
-
-      // Two-up on p1: publishes nothing.
-      await waitForPressed(twoUpButton);
+      // The book opens in two-up view on p1: publishes nothing.
+      await page.waitForSelector(toOneUpButton, { visible: true });
       await doubleClickViewer(page);
       await afterDoubleClickDebounce(page);
       expect(await annotationTargets(page)).toEqual([]);
 
-      // One-up on p2: publishes p2's target.
-      await page.click(oneUpButton);
-      await waitForPressed(oneUpButton);
-      await page.click(".uv-btn.next");
+      // Switch to one-up and go to p2: publishes p2's target.
+      await page.click(toOneUpButton);
+      await page.waitForSelector(toTwoUpButton, { visible: true });
+      await page.click(".uv-btn.pagingControlButton.next");
       await waitForCanvasValue(page, 1);
       await doubleClickViewer(page);
       await waitForAnnotationOn(page, "p2");

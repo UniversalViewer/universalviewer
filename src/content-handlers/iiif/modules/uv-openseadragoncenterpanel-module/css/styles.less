@@ -46,7 +46,8 @@
     .subtitle .expand-btn,
     .imageControlsContainer,
     #osd-navigator-container,
-    .pagingControlsContainer {
+    .pagingControlsContainer,
+    .pageViewControlsContainer {
       pointer-events: auto;
     }
 
@@ -54,7 +55,8 @@
     .imageControlsContainer,
     #osd-navigator-container,
     .paging.btn,
-    .pagingControlsContainer {
+    .pagingControlsContainer,
+    .pageViewControlsContainer {
       transition-property: opacity;
       transition-timing-function: linear;
       transition-duration: var(--fade-length, 250ms);
@@ -64,7 +66,8 @@
       .imageControlsContainer,
       #osd-navigator-container,
       .paging.btn,
-      .pagingControlsContainer {
+      .pagingControlsContainer,
+      .pageViewControlsContainer {
         opacity: 0;
         pointer-events: none;
       }
@@ -73,7 +76,7 @@
     #osd-navigator-container {
       position: absolute;
       bottom: 0;
-      right: 0;
+      left: 0;
       z-index: 1;
       width: 100px;
       height: 100px;
@@ -205,6 +208,10 @@
       position: relative;
       width: 100% !important;
 
+      .attribution {
+        z-index: 2;
+      }
+
       .imageControlsContainer {
         .overlay-controls();
         position: absolute;
@@ -218,6 +225,24 @@
         });
       }
 
+      .pageViewControlsContainer {
+        .overlay-controls();
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        display: none; // hide on small screens
+        flex-direction: row;
+
+        .md-mediaquery({
+          display: flex;
+        });
+
+        // two-up icon is wide so give a bit more space
+        .pagingToggle.two-up {
+          width: 40px;
+        }
+      }
+
       .pagingControlsContainer {
         .overlay-controls();
         position: absolute;
@@ -228,6 +253,7 @@
         width: fit-content;
         flex-direction: row;
         display: none; // hide on small screens
+        z-index: 3;
 
         &:has(.uv-popover) .uv-tooltip {
           display: none;

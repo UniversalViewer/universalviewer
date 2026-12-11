@@ -10,8 +10,6 @@ import {
   DownloadDialogueOptions,
   FooterPanelContent,
   FooterPanelOptions,
-  HeaderPanelContent,
-  HeaderPanelOptions,
   ModuleConfig,
   SettingsDialogueContent,
   SettingsDialogueOptions,
@@ -50,24 +48,6 @@ export type MultiSelectDialogue = ModuleConfig & {
   content: MultiSelectDialogueContent;
 };
 
-type PagingHeaderPanelOptions = HeaderPanelOptions & {
-  galleryButtonEnabled: boolean;
-  /** Determines if paging toggle is enabled */
-  pagingToggleEnabled: boolean;
-};
-
-type PagingHeaderPanelContent = HeaderPanelContent & {
-  gallery: string;
-  help: string;
-  oneUp: string;
-  twoUp: string;
-};
-
-type PagingHeaderPanel = ModuleConfig & {
-  options: PagingHeaderPanelOptions;
-  content: PagingHeaderPanelContent;
-};
-
 type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   /** Determines if controls are hidden automatically */
   autoHideControls: boolean;
@@ -85,6 +65,10 @@ type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   showHomeControl: boolean;
   /** Determines if adjust image control is shown */
   showAdjustImageControl: boolean;
+  /** Determines if gallery button is shown */
+  galleryButtonEnabled: boolean;
+  /** Determines if page view toggle is shown */
+  pagingToggleEnabled: boolean;
 };
 
 type OpenSeadragonCenterPanelContent = CenterPanelContent & {
@@ -102,6 +86,9 @@ type OpenSeadragonCenterPanelContent = CenterPanelContent & {
   goToImage: string;
   lastImage: string;
   of: string;
+  gallery: string;
+  oneUp: string;
+  twoUp: string;
 };
 
 type OpenSeadragonCenterPanel = ModuleConfig & {
@@ -275,7 +262,6 @@ type Modules = {
   contentLeftPanel: ContentLeftPanel;
   downloadDialogue: OSDDownloadDialogue;
   multiSelectDialogue: MultiSelectDialogue;
-  pagingHeaderPanel: PagingHeaderPanel;
   openSeadragonCenterPanel: OpenSeadragonCenterPanel;
   searchFooterPanel: SearchFooterPanel;
   mobileFooterPanel: MobileFooterPanel;
