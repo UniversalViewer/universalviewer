@@ -85,7 +85,7 @@
     "postcss-less": "6.0.0",
     "prettier": "^3.5.3",
     "puppeteer": "^25.14.0",
-    "serve": "14.2.7",
+    "serve": "14.2.8",
     "source-map-loader": "^5.0.0",
     "style-loader": "4.0.0",
     "stylelint": "18.2.0",
