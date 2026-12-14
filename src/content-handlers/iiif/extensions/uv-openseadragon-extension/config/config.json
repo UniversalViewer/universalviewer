@@ -212,29 +212,28 @@
         "centerOptionsEnabled": true,
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
-        "titleEnabled": true,
+        "helpEnabled": false,
+        "helpUrl": "https://universalviewer.io",
         "downloadEnabled": true,
-        "bookmarkEnabled": true,
-        "openEnabled": true,
-        "feedbackEnabled": true,
+        "bookmarkEnabled": false,
+        "openEnabled": false,
+        "feedbackEnabled": false,
         "shareEnabled": true,
-        "embedEnabled": true,
         "fullScreenEnabled": true,
-        "printEnabled": true
+        "titleEnabled": true,
+        "printEnabled": false
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
         "help": "$help",
         "download": "$download",
-        "bookmark": "$add_to_bookmarks",
+        "bookmark": "$bookmark",
         "open": "$open",
         "feedback": "$feedback",
         "share": "$share",
-        "embed": "$embed",
         "fullScreen": "$fullScreen",
-        "exitFullScreen": "$exitFullScreen",
-        "print": "$print"
+        "exitFullScreen": "$exitFullScreen"
       }
     },
     "helpDialogue": {

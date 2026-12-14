@@ -132,11 +132,10 @@
         "helpEnabled": false,
         "helpUrl": "https://universalviewer.io",
         "downloadEnabled": true,
-        "bookmarkEnabled": true,
-        "openEnabled": true,
-        "feedbackEnabled": true,
+        "bookmarkEnabled": false,
+        "openEnabled": false,
+        "feedbackEnabled": false,
         "shareEnabled": true,
-        "embedEnabled": true,
         "fullScreenEnabled": true
       },
       "content": {
@@ -148,7 +147,6 @@
         "open": "$open",
         "feedback": "$feedback",
         "share": "$share",
-        "embed": "$embed",
         "fullScreen": "$fullScreen",
         "exitFullScreen": "$exitFullScreen"
       }

@@ -145,7 +145,6 @@ export type HeaderPanelOptions = {
   openEnabled?: boolean;
   feedbackEnabled?: boolean;
   shareEnabled?: boolean;
-  embedEnabled?: boolean;
   fullscreenEnabled?: boolean;
   printEnabled?: boolean;
 };
@@ -159,7 +158,6 @@ export type HeaderPanelContent = {
   open: string;
   feedback: string;
   share: string;
-  embed: string;
   fullScreen: string;
   exitFullScreen: string;
   print?: string;
@@ -204,10 +202,10 @@ export type FooterPanelOptions = {
   bookmarkEnabled: boolean;
   /** Determines if downloading is enabled */
   downloadEnabled: boolean;
-  /** Determines if embedding is enabled */
-  embedEnabled: boolean;
   /** Determines if feedback is enabled */
   feedbackEnabled: boolean;
+  /** Determines if embed is enabled */
+  embedEnabled: boolean;
   /** Determines if fullscreen mode is enabled */
   fullscreenEnabled: boolean;
   /** Determines if buttons are minimised */

@@ -36,21 +36,18 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   const showLocale =
     options.localeToggleEnabled === true && !!locales && locales.length > 1;
-  // const showHelp = !!(options.helpEnabled && options.helpUrl);
-  const showHelp = true;
-  const showSettings = options.settingsButtonEnabled !== false;
-  const showDownload = options.downloadEnabled !== false;
+  const showHelp = options.helpEnabled === true && !!options.helpUrl;
+  const showSettings = options.settingsButtonEnabled === true;
+  const showDownload = options.downloadEnabled === true;
   const showBookmark = options.bookmarkEnabled === true;
-  // Only shows when embedded in an iframe: opens the page set in the 'open template'
+  // Only apears when embedded in an iframe
   const showOpen = options.openEnabled === true && Documents.isInIFrame();
   const showFeedback = options.feedbackEnabled === true;
   const showShare =
-    options.shareEnabled !== false && extension.helper.isUIEnabled("share");
-  const showEmbed =
-    options.embedEnabled === true && extension.helper.isUIEnabled("embed");
+    options.shareEnabled === true && extension.helper.isUIEnabled("share");
   const showFullScreen =
-    options.fullscreenEnabled !== false && Documents.supportsFullscreen();
-  // For now, only extensions that handle IIIFEvents.PRINT enable this
+    options.fullscreenEnabled === true && Documents.supportsFullscreen();
+  // Extensions that handle IIIFEvents.PRINT (currently OpenSeadragon) enable this
   const showPrint = options.printEnabled === true && !!content.print;
 
   const isFullScreen = extension.isFullScreen();
@@ -61,23 +58,32 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   // visibleButtons must be in the same order as the Button components
   const visibleButtons = [
-    showEmbed && "embed",
-    showShare && "share",
     showFeedback && "feedback",
-    showOpen && "open",
+    showPrint && "print",
+    showShare && "share",
     showBookmark && "bookmark",
+    showHelp && "help",
     showDownload && "download",
     alternateLocale && "locale",
-    showHelp && "help",
     showSettings && "settings",
+    showOpen && "open",
     showFullScreen && "fullScreen",
-    showPrint && "print",
   ].filter(Boolean);
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
 
   return (
     <>
+      {showFeedback && (
+        <Button
+          className="feedback"
+          label={content.feedback}
+          tooltipAlign={alignFor("feedback")}
+          onClick={() => extensionHost.publish(IIIFEvents.FEEDBACK)}
+        >
+          <Feedback />
+        </Button>
+      )}
       {showPrint && (
         <Button
           className="print"
@@ -99,16 +105,6 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           }}
         >
           <Share />
-        </Button>
-      )}
-      {showFeedback && (
-        <Button
-          className="feedback"
-          label={content.feedback}
-          tooltipAlign={alignFor("feedback")}
-          onClick={() => extensionHost.publish(IIIFEvents.FEEDBACK)}
-        >
-          <Feedback />
         </Button>
       )}
       {showBookmark && (
