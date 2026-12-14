@@ -10,6 +10,7 @@ import {
   ExitFullScreen,
   Feedback,
   FullScreen,
+  Help,
   Settings,
   Share,
 } from "./Icons";
@@ -33,7 +34,8 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   const showLocale =
     options.localeToggleEnabled === true && !!locales && locales.length > 1;
-  const showHelp = !!(options.helpEnabled && options.helpUrl);
+  // const showHelp = !!(options.helpEnabled && options.helpUrl);
+  const showHelp = true;
   const showSettings = options.settingsButtonEnabled !== false;
   const showDownload = options.downloadEnabled !== false;
   const showBookmark = options.bookmarkEnabled === true;
@@ -147,8 +149,7 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
             window.open(options.helpUrl, "_blank", "noopener,noreferrer")
           }
         >
-          {/* JM todo: replace with new Help svg icon */}
-          <i className="uv-icon-help" aria-hidden="true" />
+          <Help />
         </Button>
       )}
       {showSettings && (

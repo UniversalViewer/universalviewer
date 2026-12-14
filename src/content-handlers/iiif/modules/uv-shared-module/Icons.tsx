@@ -305,6 +305,28 @@ export const Gallery: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Help: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M14.9 22.1C15.3 22.1 15.7 22 16 21.7C16.3 21.4 16.4 21.1 16.4 20.6C16.4 20.1 16.3 19.8 16 19.5C15.7 19.2 15.4 19.1 14.9 19.1C14.5 19.1 14.1 19.2 13.8 19.5C13.5 19.8 13.4 20.1 13.4 20.6C13.4 21.1 13.5 21.4 13.8 21.7C14.1 22 14.5 22.1 14.9 22.1Z" />
+    <path d="M13.8 17.5H16C16 16.8 16.1 16.3 16.2 16C16.3 15.7 16.8 15.1 17.5 14.5C18 14 18.4 13.5 18.7 13C19 12.5 19.1 12 19.1 11.3C19.1 10.2 18.7 9.3 17.9 8.7C17.1 8.1 16.1 7.8 15 7.8C13.9 7.8 13 8.1 12.3 8.7C11.6 9.3 11.1 10 10.8 10.8L12.8 11.6C12.9 11.2 13.1 10.9 13.5 10.4C13.8 10 14.4 9.8 15.1 9.8C15.7 9.8 16.2 10 16.5 10.3C16.8 10.6 17 11 17 11.4C17 11.8 16.9 12.2 16.6 12.5C16.4 12.8 16.1 13.2 15.7 13.5C14.8 14.3 14.3 14.9 14.1 15.3C13.9 15.8 13.8 16.5 13.8 17.5Z" />
+  </svg>
+);
+
 export const LastPage: React.FC<IconProps> = ({
   className = "",
   width = 30,
