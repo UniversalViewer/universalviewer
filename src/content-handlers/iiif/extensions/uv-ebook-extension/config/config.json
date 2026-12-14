@@ -143,7 +143,7 @@
         "settings": "$settings",
         "help": "$help",
         "download": "$download",
-        "bookmark": "$bookmark",
+        "bookmark": "$add_to_bookmarks",
         "open": "$open",
         "feedback": "$feedback",
         "share": "$share",
