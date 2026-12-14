@@ -147,6 +147,7 @@ export type HeaderPanelOptions = {
   shareEnabled?: boolean;
   embedEnabled?: boolean;
   fullscreenEnabled?: boolean;
+  printEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -161,6 +162,7 @@ export type HeaderPanelContent = {
   embed: string;
   fullScreen: string;
   exitFullScreen: string;
+  print?: string;
 };
 
 type HeaderPanel = ModuleConfig & {

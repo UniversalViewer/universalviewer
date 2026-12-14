@@ -12,6 +12,7 @@ import {
   FullScreen,
   Help,
   Open,
+  Print,
   Settings,
   Share,
 } from "./Icons";
@@ -49,6 +50,8 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     options.embedEnabled === true && extension.helper.isUIEnabled("embed");
   const showFullScreen =
     options.fullscreenEnabled !== false && Documents.supportsFullscreen();
+  // For now, only extensions that handle IIIFEvents.PRINT enable this
+  const showPrint = options.printEnabled === true && !!content.print;
 
   const isFullScreen = extension.isFullScreen();
 
@@ -68,12 +71,23 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     showHelp && "help",
     showSettings && "settings",
     showFullScreen && "fullScreen",
+    showPrint && "print",
   ].filter(Boolean);
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
 
   return (
     <>
+      {showPrint && (
+        <Button
+          className="print"
+          label={content.print!}
+          tooltipAlign={alignFor("print")}
+          onClick={() => extensionHost.publish(IIIFEvents.PRINT)}
+        >
+          <Print />
+        </Button>
+      )}
       {showShare && (
         <Button
           className="share"

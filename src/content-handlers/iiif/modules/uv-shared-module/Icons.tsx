@@ -449,6 +449,33 @@ export const PreviousPage: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Print: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g>
+      <polygon points="21,14 21,19 20,19 20,17 10,17 10,19 9,19 9,14 10,14 20,14 			" />
+      <path
+        d="M19,13V9h-8v4H19z M19,22v-2v-1v-1h-8v1v1v2H19z M21,19v-5h-1H10H9v5h1v-2h10v2H21z M22,13v7
+				h-2v3H10v-3H8v-7h2V8h10v5H22z"
+      />
+    </g>
+  </svg>
+);
+
 export const Rotate: React.FC<IconProps> = ({
   className = "",
   width = 30,

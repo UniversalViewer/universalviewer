@@ -219,7 +219,8 @@
         "feedbackEnabled": true,
         "shareEnabled": true,
         "embedEnabled": true,
-        "fullScreenEnabled": true
+        "fullScreenEnabled": true,
+        "printEnabled": true
       },
       "content": {
         "close": "$close",
@@ -232,7 +233,8 @@
         "share": "$share",
         "embed": "$embed",
         "fullScreen": "$fullScreen",
-        "exitFullScreen": "$exitFullScreen"
+        "exitFullScreen": "$exitFullScreen",
+        "print": "$print"
       }
     },
     "helpDialogue": {
