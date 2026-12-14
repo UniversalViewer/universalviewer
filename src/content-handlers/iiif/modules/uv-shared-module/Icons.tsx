@@ -409,6 +409,26 @@ export const OneUp: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Open: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M8 8H14V10H10V20H20V16H22V22H8V8ZM16 8H22V14H20V11.4142L13.2071 18.2071L11.7929 16.7929L18.5858 10H16V8Z" />
+  </svg>
+);
+
 export const PreviousPage: React.FC<IconProps> = ({
   className = "",
   width = 30,

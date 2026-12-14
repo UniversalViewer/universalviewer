@@ -90,14 +90,13 @@ const DownloadDialogue = ({
 
   useEffect(() => {
     if (open) {
-      const top: number =
-        parent.clientHeight -
-        ref.current!.clientHeight -
-        triggerButton.clientHeight;
+      const parentRect = parent.getBoundingClientRect();
+      const buttonRect = triggerButton.getBoundingClientRect();
 
-      let left: number =
-        triggerButton.getBoundingClientRect().left -
-        parent.getBoundingClientRect().left;
+      const verticalPadding = 4;
+      const top: number = buttonRect.bottom - parentRect.top + verticalPadding;
+
+      let left: number = buttonRect.left - parentRect.left;
 
       const normalisedPos: number = Maths.normalise(
         left,
@@ -105,11 +104,19 @@ const DownloadDialogue = ({
         parent.clientWidth
       );
 
-      left =
-        parent.clientWidth * normalisedPos -
-        ref.current!.clientWidth * normalisedPos;
+      const el = ref.current!;
+      const style = getComputedStyle(el);
+      const width =
+        el.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const horizontalPadding = 2;
 
-      const arrowLeft = ref.current!.clientWidth * normalisedPos;
+      left =
+        Math.floor(parent.clientWidth * normalisedPos - width * normalisedPos) +
+        horizontalPadding;
+
+      const arrowLeft = Math.floor(width * normalisedPos);
 
       setPosition({ top: `${top}px`, left: `${left}px` });
       setArrowPosition(`${arrowLeft}px 0px`);
@@ -760,8 +767,12 @@ const DownloadDialogue = ({
   }
 
   return (
-    <div ref={ref} className={cx("overlay download")} style={position}>
-      <div className="top"></div>
+    <div
+      ref={ref}
+      className={cx("overlay download arrow-top")}
+      style={position}
+    >
+      <div className="top" style={{ backgroundPosition: arrowPosition }}></div>{" "}
       <div className="middle">
         <div className="content">
           <div role="heading" className="heading">
@@ -826,12 +837,6 @@ const DownloadDialogue = ({
           </button>
         </div>
       </div>
-      <div
-        className={cx("bottom")}
-        style={{
-          backgroundPosition: arrowPosition,
-        }}
-      ></div>
     </div>
   );
 };

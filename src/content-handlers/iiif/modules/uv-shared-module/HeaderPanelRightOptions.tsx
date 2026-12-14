@@ -11,6 +11,7 @@ import {
   Feedback,
   FullScreen,
   Help,
+  Open,
   Settings,
   Share,
 } from "./Icons";
@@ -96,16 +97,6 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           <Feedback />
         </Button>
       )}
-      {showOpen && (
-        <Button
-          className="open"
-          label={content.open}
-          tooltipAlign={alignFor("open")}
-          onClick={() => extensionHost.publish(IIIFEvents.OPEN)}
-        >
-          0{/* JM todo: open icon */}
-        </Button>
-      )}
       {showBookmark && (
         <Button
           className="bookmark"
@@ -114,6 +105,18 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           onClick={() => extensionHost.publish(IIIFEvents.BOOKMARK)}
         >
           <Bookmark />
+        </Button>
+      )}
+      {showHelp && (
+        <Button
+          className="help"
+          label={content.help}
+          tooltipAlign={alignFor("help")}
+          onClick={() =>
+            window.open(options.helpUrl, "_blank", "noopener,noreferrer")
+          }
+        >
+          <Help />
         </Button>
       )}
       {showDownload && (
@@ -140,18 +143,7 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           {localeCode}
         </Button>
       )}
-      {showHelp && (
-        <Button
-          className="help"
-          label={content.help}
-          tooltipAlign={alignFor("help")}
-          onClick={() =>
-            window.open(options.helpUrl, "_blank", "noopener,noreferrer")
-          }
-        >
-          <Help />
-        </Button>
-      )}
+
       {showSettings && (
         <Button
           className="settings"
@@ -163,6 +155,16 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           }}
         >
           <Settings />
+        </Button>
+      )}
+      {showOpen && (
+        <Button
+          className="open"
+          label={content.open}
+          tooltipAlign={alignFor("open")}
+          onClick={() => extensionHost.publish(IIIFEvents.OPEN)}
+        >
+          <Open />
         </Button>
       )}
       {showFullScreen && (
