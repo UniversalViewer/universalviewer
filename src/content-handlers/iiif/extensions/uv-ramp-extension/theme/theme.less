@@ -259,4 +259,22 @@ a.ramp--structured-nav__item-link {
 
 .ramp-player-scope {
   @import (less) "../../../../../../node_modules/@samvera/ramp/dist/ramp.css";
+
+  // Match the video volume slider to the audio slider
+  .video-js {
+    .vjs-volume-panel-horizontal {
+      .vjs-volume-control {
+        opacity: 1 !important;
+        width: 48px !important;
+        min-width: 48px !important;
+      }
+      .vjs-volume-level {
+        height: 100% !important;
+
+        .vjs-svg-icon {
+          margin-top: 0.1em !important;
+        }
+      }
+    }
+  }
 }

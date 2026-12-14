@@ -51,11 +51,34 @@ export function RAMPBridge({
         | (HTMLElement & {
             player?: {
               trigger: (event: string) => void;
+              getChild: (name: string) => any;
             };
           })
         | null;
       if (playerEl?.player) {
         playerEl?.player.trigger("resize");
+
+        // Make the video volume slider horizontal
+        const vp = playerEl.player
+          .getChild("controlBar")
+          ?.getChild("volumePanel");
+        const vc = vp?.getChild("volumeControl");
+        const vb = vc?.getChild("volumeBar");
+
+        if (vb?.vertical()) {
+          vb.vertical(false);
+
+          vp.removeClass("vjs-volume-panel-vertical");
+          vp.addClass("vjs-volume-panel-horizontal");
+
+          vc.removeClass("vjs-volume-vertical");
+          vc.addClass("vjs-volume-horizontal");
+
+          vb.removeClass("vjs-slider-vertical");
+          vb.addClass("vjs-slider-horizontal");
+
+          vb.update();
+        }
       }
     });
     observer.observe(centerPanelEl);
