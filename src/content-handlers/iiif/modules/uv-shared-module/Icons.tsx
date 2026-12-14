@@ -189,6 +189,33 @@ export const ExpandLeftPanel: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Feedback: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M24 10.0005L15 17L6 10.0005L6.85714 8L15 14.333L23.1429 8L24 10.0005Z"
+      fill="white"
+    />
+    <rect x="6" y="8" width="2" height="14" fill="white" />
+    <rect x="22" y="8" width="2" height="14" fill="white" />
+    <rect x="6" y="20" width="18" height="2" fill="white" />
+    <rect x="6" y="8" width="18" height="2" fill="white" />
+  </svg>
+);
+
 export const FirstPage: React.FC<IconProps> = ({
   className = "",
   width = 30,

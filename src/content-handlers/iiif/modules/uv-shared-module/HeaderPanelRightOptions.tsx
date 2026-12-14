@@ -8,6 +8,7 @@ import {
   Bookmark,
   Download,
   ExitFullScreen,
+  Feedback,
   FullScreen,
   Settings,
   Share,
@@ -70,19 +71,6 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   return (
     <>
-      {showEmbed && (
-        <Button
-          className="embed"
-          label={content.embed}
-          tooltipAlign={alignFor("embed")}
-          onClick={(e) => {
-            const el = e.currentTarget;
-            extensionHost.publish(IIIFEvents.SHOW_EMBED_DIALOGUE, el);
-          }}
-        >
-          E{/* JM todo: embed icon */}
-        </Button>
-      )}
       {showShare && (
         <Button
           className="share"
@@ -103,7 +91,7 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           tooltipAlign={alignFor("feedback")}
           onClick={() => extensionHost.publish(IIIFEvents.FEEDBACK)}
         >
-          F{/* JM todo: feedback icon */}
+          <Feedback />
         </Button>
       )}
       {showOpen && (
