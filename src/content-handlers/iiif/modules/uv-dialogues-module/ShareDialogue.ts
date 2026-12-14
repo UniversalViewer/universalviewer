@@ -373,6 +373,6 @@ export class ShareDialogue<
   }
 
   resize(): void {
-    this.setDockedPosition("below");
+    this.setDockedPosition(this.getDockedPosition());
   }
 }

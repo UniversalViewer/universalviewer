@@ -332,6 +332,6 @@ export class DownloadDialogue extends Dialogue<
   }
 
   resize(): void {
-    this.setDockedPosition("below");
+    this.setDockedPosition(this.getDockedPosition());
   }
 }

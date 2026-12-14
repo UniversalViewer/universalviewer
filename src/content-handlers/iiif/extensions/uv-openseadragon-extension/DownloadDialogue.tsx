@@ -88,13 +88,21 @@ const DownloadDialogue = ({
   const [selectedPage, setSelectedPage] = useState<"left" | "right">("left");
   const hasNormalDimensions: boolean = rotation % 180 == 0;
 
+  // Header buttons open the dialogue below, footer buttons above
+  const opensBelow = !!triggerButton?.closest(".headerPanel");
+
   useEffect(() => {
     if (open) {
       const parentRect = parent.getBoundingClientRect();
       const buttonRect = triggerButton.getBoundingClientRect();
 
       const verticalPadding = 4;
-      const top: number = buttonRect.bottom - parentRect.top + verticalPadding;
+      const top: number = opensBelow
+        ? buttonRect.bottom - parentRect.top + verticalPadding
+        : buttonRect.top -
+          parentRect.top -
+          ref.current!.offsetHeight +
+          verticalPadding;
 
       let left: number = buttonRect.left - parentRect.left;
 
@@ -769,10 +777,13 @@ const DownloadDialogue = ({
   return (
     <div
       ref={ref}
-      className={cx("overlay download arrow-top")}
+      className={cx("overlay download", { "arrow-top": opensBelow })}
       style={position}
     >
-      <div className="top" style={{ backgroundPosition: arrowPosition }}></div>{" "}
+      <div
+        className="top"
+        style={opensBelow ? { backgroundPosition: arrowPosition } : undefined}
+      ></div>
       <div className="middle">
         <div className="content">
           <div role="heading" className="heading">
@@ -837,6 +848,12 @@ const DownloadDialogue = ({
           </button>
         </div>
       </div>
+      {!opensBelow && (
+        <div
+          className="bottom"
+          style={{ backgroundPosition: arrowPosition }}
+        ></div>
+      )}
     </div>
   );
 };

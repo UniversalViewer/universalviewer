@@ -93,6 +93,13 @@ export class Dialogue<
     this.$closeButton.hide();
   }
 
+  // Header buttons open their dialogue below, footer buttons above
+  getDockedPosition(): "above" | "below" {
+    return this.$triggerButton?.closest(".headerPanel").length
+      ? "below"
+      : "above";
+  }
+
   setDockedPosition(position: "above" | "below" = "above"): void {
     let top: number = Math.floor(
       this.extension.height() - this.$element.outerHeight(true)
