@@ -152,7 +152,7 @@
         "openEnabled": false,
         "feedbackEnabled": false,
         "shareEnabled": true,
-        "fullScreenEnabled": true
+        "fullscreenEnabled": true
       },
       "content": {
         "close": "$close",
