@@ -102,6 +102,9 @@ export type Options = {
 
   /** A default animation duration */
   animationDuration?: number;
+
+  /** Determines if the image stays in view when panels open */
+  keepImageInViewEnabled?: boolean;
 };
 
 type Locale = {
@@ -132,13 +135,38 @@ export type HeaderPanelOptions = {
   settingsButtonEnabled: boolean;
   /** Determines if help is enabled */
   helpEnabled?: boolean;
+  /** Determines if the help button is shown in the header */
   helpUrl?: string;
+  /** Determines if the manifest title is shown in the header */
+  titleEnabled?: boolean;
+  /** Determines if the download button is shown in the header */
+  downloadEnabled: boolean;
+  /** Determines if the bookmark button is shown in the header */
+  bookmarkEnabled?: boolean;
+  /** Determines if the open button is shown in the header */
+  openEnabled?: boolean;
+  /** Determines if the feedback button is shown in the header */
+  feedbackEnabled?: boolean;
+  /** Determines if the share button is shown in the header */
+  shareEnabled?: boolean;
+  /** Determines if the fullscreen button is shown in the header */
+  fullscreenEnabled?: boolean;
+  /** Determines if the print button is shown in the header */
+  printEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
   close: string;
   settings: string;
   help: string;
+  download: string;
+  bookmark: string;
+  open: string;
+  feedback: string;
+  share: string;
+  fullScreen: string;
+  exitFullScreen: string;
+  print?: string;
 };
 
 type HeaderPanel = ModuleConfig & {
@@ -166,15 +194,24 @@ type CenterPanel = ModuleConfig & {
   content: CenterPanelContent;
 };
 
+export type BackgroundPanelOptions = {};
+
+export type BackgroundPanelContent = {};
+
+type BackgroundPanel = ModuleConfig & {
+  options: BackgroundPanelOptions;
+  content: BackgroundPanelContent;
+};
+
 export type FooterPanelOptions = {
   /** Determines if bookmarking is enabled */
   bookmarkEnabled: boolean;
   /** Determines if downloading is enabled */
   downloadEnabled: boolean;
-  /** Determines if embedding is enabled */
-  embedEnabled: boolean;
   /** Determines if feedback is enabled */
   feedbackEnabled: boolean;
+  /** Determines if embed is enabled */
+  embedEnabled: boolean;
   /** Determines if fullscreen mode is enabled */
   fullscreenEnabled: boolean;
   /** Determines if buttons are minimised */
@@ -486,6 +523,7 @@ export type BaseConfig = {
     shareDialogue: ShareDialogue;
     adjustImageDialogue: AdjustImageDialogue;
     choiceSwitchDialogue: ChoiceSwitchDialogue;
+    backgroundPanel?: BackgroundPanel;
   };
   localisation: Localisation;
   content: Content;

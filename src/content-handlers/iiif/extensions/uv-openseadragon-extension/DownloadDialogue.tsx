@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import cx from "classnames";
-import { Files, Maths, Strings } from "../../Utils";
+import { Files, Strings } from "../../Utils";
 import {
   Canvas,
   Size,
@@ -88,28 +88,46 @@ const DownloadDialogue = ({
   const [selectedPage, setSelectedPage] = useState<"left" | "right">("left");
   const hasNormalDimensions: boolean = rotation % 180 == 0;
 
+  // Header buttons open the dialogue below, footer buttons above
+  const opensBelow = !!triggerButton?.closest(".headerPanel");
+
   useEffect(() => {
     if (open) {
-      const top: number =
-        parent.clientHeight -
-        ref.current!.clientHeight -
-        triggerButton.clientHeight;
+      const parentRect = parent.getBoundingClientRect();
+      const buttonRect = triggerButton.getBoundingClientRect();
 
-      let left: number =
-        triggerButton.getBoundingClientRect().left -
-        parent.getBoundingClientRect().left;
+      const verticalPadding = 4;
+      const top: number = opensBelow
+        ? buttonRect.bottom - parentRect.top + verticalPadding
+        : buttonRect.top -
+          parentRect.top -
+          ref.current!.offsetHeight +
+          verticalPadding;
 
-      const normalisedPos: number = Maths.normalise(
-        left,
-        0,
-        parent.clientWidth
+      const ARROW_WIDTH = 22;
+      const EDGE_GAP = 10;
+
+      const style = getComputedStyle(ref.current!);
+      const paddingLeft = parseFloat(style.paddingLeft);
+      const paddingRight = parseFloat(style.paddingRight);
+      const dialogueWidth = ref.current!.offsetWidth;
+      const width = dialogueWidth - paddingLeft - paddingRight;
+
+      const buttonCentre =
+        buttonRect.left - parentRect.left + buttonRect.width / 2;
+
+      const right = buttonCentre + ARROW_WIDTH / 2 + EDGE_GAP + paddingRight;
+      const left = Math.floor(
+        Math.min(
+          Math.max(right - dialogueWidth, 0),
+          parent.clientWidth - dialogueWidth
+        )
       );
 
-      left =
-        parent.clientWidth * normalisedPos -
-        ref.current!.clientWidth * normalisedPos;
-
-      const arrowLeft = ref.current!.clientWidth * normalisedPos;
+      const arrowLeft = Math.min(
+        Math.max(buttonCentre - left - paddingLeft - ARROW_WIDTH / 2, EDGE_GAP),
+        width - ARROW_WIDTH - EDGE_GAP
+      );
 
       setPosition({ top: `${top}px`, left: `${left}px` });
       setArrowPosition(`${arrowLeft}px 0px`);
@@ -760,8 +778,15 @@ const DownloadDialogue = ({
   }
 
   return (
-    <div ref={ref} className={cx("overlay download")} style={position}>
-      <div className="top"></div>
+    <div
+      ref={ref}
+      className={cx("overlay download", { "arrow-top": opensBelow })}
+      style={position}
+    >
+      <div
+        className="top"
+        style={opensBelow ? { backgroundPosition: arrowPosition } : undefined}
+      ></div>
       <div className="middle">
         <div className="content">
           <div role="heading" className="heading">
@@ -826,12 +851,12 @@ const DownloadDialogue = ({
           </button>
         </div>
       </div>
-      <div
-        className={cx("bottom")}
-        style={{
-          backgroundPosition: arrowPosition,
-        }}
-      ></div>
+      {!opensBelow && (
+        <div
+          className="bottom"
+          style={{ backgroundPosition: arrowPosition }}
+        ></div>
+      )}
     </div>
   );
 };

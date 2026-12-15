@@ -1,0 +1,244 @@
+// A lot of this is duplicated from the tooltip styling in buttons.less, so could be consolidated
+
+@popover-duration: 50ms;
+@popover-shift: 4px;
+
+// Start slightly towards the button, then move into place
+@keyframes uv-popover-in-top {
+  from {
+    opacity: 0;
+    translate: 0 @popover-shift;
+  }
+}
+
+@keyframes uv-popover-in-bottom {
+  from {
+    opacity: 0;
+    translate: 0 -@popover-shift;
+  }
+}
+
+@keyframes uv-popover-in-left {
+  from {
+    opacity: 0;
+    translate: @popover-shift 0;
+  }
+}
+
+@keyframes uv-popover-in-right {
+  from {
+    opacity: 0;
+    translate: -@popover-shift 0;
+  }
+}
+
+@keyframes uv-popover-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// this defines a fade at the top and bottom of the popover which appears only when scrolling is activated
+@property --uv-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --uv-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes uv-fade-top {
+  from {
+    --uv-fade-top: 0px;
+  }
+  to {
+    --uv-fade-top: 16px;
+  }
+}
+
+@keyframes uv-fade-bottom {
+  from {
+    --uv-fade-bottom: 16px;
+  }
+  to {
+    --uv-fade-bottom: 0px;
+  }
+}
+
+.uv {
+  @popover-gap: 8px;
+  @popover-arrow-size: 5px;
+  @popover-arrow-inset: 10px;
+  @popover-bg: var(--uv-popover-bg, @gray);
+
+  .uv-popover-anchor {
+    position: relative;
+    display: flex;
+  }
+
+  .uv-popover {
+    position: absolute;
+    z-index: 999;
+    min-width: 160px;
+    max-width: 320px;
+    background-color: @popover-bg;
+    color: #fff;
+    font-size: @font-size-small;
+    font-weight: normal;
+    line-height: 1.4;
+    filter: drop-shadow(0 2px 4px rgb(0, 0, 0, 30%));
+
+    animation-duration: @popover-duration;
+    animation-timing-function: ease-in-out;
+
+    &:focus {
+      outline: none;
+    }
+
+    // Arrow
+    &::before {
+      content: "";
+      position: absolute;
+      border: @popover-arrow-size solid transparent;
+    }
+  }
+
+  // Scrolling happens here, not on .uv-popover, or the arrow would be clipped
+  .uv-popover__body {
+    // maximum 400px, no more than the available space measured by Popover.tsx, 60vh as a fallback
+    // the ~ tells Less to use this as literal css so it can be dynamic.
+    max-height: ~"min(300px, var(--uv-popover-max-height, 60vh))";
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    // Fade the content out at the top and bottom edges
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--uv-fade-top),
+      #000 calc(100% - var(--uv-fade-bottom)),
+      transparent 100%
+    );
+
+    // Without scroll animations: a fixed fade at both ends
+    --uv-fade-top: 12px;
+    --uv-fade-bottom: 12px;
+
+    // With them: the top fade grows over the first 24px of scrolling,
+    // and the bottom fade shrinks over the last 24px
+    @supports (animation-timeline: scroll()) {
+      --uv-fade-top: 0px;
+      --uv-fade-bottom: 0px;
+      animation:
+        uv-fade-top linear both,
+        uv-fade-bottom linear both;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range:
+        0 24px,
+        calc(100% - 24px) 100%;
+    }
+  }
+
+  // Placement
+
+  .uv-popover--bottom {
+    top: 100%;
+    margin-top: @popover-gap;
+    animation-name: uv-popover-in-bottom;
+    &::before {
+      bottom: 100%;
+      border-bottom-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--top {
+    bottom: 100%;
+    margin-bottom: @popover-gap;
+    animation-name: uv-popover-in-top;
+    &::before {
+      top: 100%;
+      border-top-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--left {
+    right: 100%;
+    margin-right: @popover-gap;
+    animation-name: uv-popover-in-left;
+    &::before {
+      left: 100%;
+      border-left-color: @popover-bg;
+    }
+  }
+
+  .uv-popover--right {
+    left: 100%;
+    margin-left: @popover-gap;
+    animation-name: uv-popover-in-right;
+    &::before {
+      right: 100%;
+      border-right-color: @popover-bg;
+    }
+  }
+
+  // Alignment
+
+  .uv-popover--top,
+  .uv-popover--bottom {
+    &.uv-popover--align-center {
+      left: 50%;
+      transform: translateX(-50%);
+      &::before {
+        left: 50%;
+        margin-left: -@popover-arrow-size;
+      }
+    }
+    &.uv-popover--align-start {
+      left: 0;
+      &::before {
+        left: @popover-arrow-inset;
+      }
+    }
+    &.uv-popover--align-end {
+      right: 0;
+      &::before {
+        right: @popover-arrow-inset;
+      }
+    }
+  }
+
+  .uv-popover--left,
+  .uv-popover--right {
+    &.uv-popover--align-center {
+      top: 50%;
+      transform: translateY(-50%);
+      &::before {
+        top: 50%;
+        margin-top: -@popover-arrow-size;
+      }
+    }
+    &.uv-popover--align-start {
+      top: 0;
+      &::before {
+        top: @popover-arrow-inset;
+      }
+    }
+    &.uv-popover--align-end {
+      bottom: 0;
+      &::before {
+        bottom: @popover-arrow-inset;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uv-popover {
+      animation-name: uv-popover-fade-in;
+    }
+  }
+}

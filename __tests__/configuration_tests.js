@@ -131,7 +131,7 @@ describe("Configuration options", () => {
       await applyCustomConfig({
         options: { pagingEnabled: false },
         modules: {
-          openSeadragonCenterPanel: {
+          openSeadragonBackgroundPanel: {
             options: { doubleClickAnnotationEnabled: false },
           },
         },

@@ -196,12 +196,25 @@
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
         "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io"
+        "helpUrl": "https://universalviewer.io",
+        "downloadEnabled": true,
+        "bookmarkEnabled": true,
+        "openEnabled": true,
+        "feedbackEnabled": true,
+        "shareEnabled": true,
+        "fullscreenEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
-        "help": "$help"
+        "help": "$help",
+        "download": "$download",
+        "bookmark": "$true",
+        "open": "$open",
+        "feedback": "$feedback",
+        "share": "$share",
+        "fullScreen": "$fullScreen",
+        "exitFullScreen": "$exitFullScreen"
       }
     },
     "helpDialogue": {

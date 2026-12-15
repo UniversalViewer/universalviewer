@@ -54,7 +54,6 @@ async function main() {
         paths: [
           "node_modules/",
           "./src/content-handlers/iiif/modules/uv-shared-module/img",
-          "./src/content-handlers/iiif/modules/uv-pagingheaderpanel-module/img",
           "./src/content-handlers/iiif/modules/uv-openseadragoncenterpanel-module/img",
           "./src/content-handlers/iiif/modules/uv-searchfooterpanel-module/img",
         ],
