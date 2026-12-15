@@ -117,7 +117,7 @@ type OpenSeadragonCenterPanelOptions = CenterPanelOptions & {
   defaultZoomLevel: number;
   /** Determines if annotation is enabled */
   doubleClickAnnotationEnabled: boolean;
-  /** OpenSeadragon drawer used to render images: "auto", "webgl" or "canvas" */
+  /** OpenSeadragon drawer used to render images: "canvas" (default), "auto" or "webgl" */
   drawer: string;
   /** Determines if rendering is immediate */
   immediateRender: boolean;

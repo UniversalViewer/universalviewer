@@ -282,7 +282,7 @@ export class OpenSeadragonCenterPanel extends CenterPanel<
       "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
     const drawer = (this.config.options.drawer ||
-      "auto") as OpenSeadragon.DrawerType;
+      "canvas") as OpenSeadragon.DrawerType;
 
     this.viewer = OpenSeadragon({
       // id: this.viewerId,
