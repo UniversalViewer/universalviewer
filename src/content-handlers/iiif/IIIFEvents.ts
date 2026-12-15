@@ -72,6 +72,7 @@ export class IIIFEvents {
   static PINPOINT_ANNOTATION_CLICKED: string = "pinpointAnnotationClicked";
   static PLUS: string = "plus";
   static PREV: string = "prev";
+  static PRINT: string = "print";
   static RANGE_CHANGE: string = "rangeChange";
   static REDIRECT: string = "redirect";
   static REFRESH: string = "refresh";

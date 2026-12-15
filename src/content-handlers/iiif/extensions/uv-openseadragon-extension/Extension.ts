@@ -327,7 +327,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
       }
     );
 
-    this.extensionHost.subscribe(OpenSeadragonExtensionEvents.PRINT, () => {
+    this.extensionHost.subscribe(IIIFEvents.PRINT, () => {
       this.print();
     });
 
@@ -489,7 +489,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
       (triggerButton) => {
         const state = this.store.getState();
         if (state !== null) {
-          state.openDownloadDialogue(triggerButton[0]);
+          state.openDownloadDialogue($(triggerButton)[0]);
         }
       }
     );
@@ -1093,7 +1093,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
     // args.format = this.data.config!.options.printMimeType;
     // args.sequence = this.helper.getCurrentSequence().id;
     window.print();
-    this.fire(OpenSeadragonExtensionEvents.PRINT);
+    this.fire(IIIFEvents.PRINT);
   }
 
   getCroppedImageDimensions(

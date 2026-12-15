@@ -26,7 +26,8 @@
     },
     "headerPanel": {
       "options": {
-        "localeToggleEnabled": false
+        "localeToggleEnabled": false,
+        "fullscreenEnabled": true
       }
     },
     "openSeadragonCenterPanel": {

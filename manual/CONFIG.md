@@ -40,15 +40,85 @@ Determines if selection of multiple images for download is enabled. Allows for u
 
 #### headerPanel
 
+Each extension's config.json sets these options. A button that's switched off, or whose option is missing, isn't shown. In the PDF extension, these options are in `pdfHeaderPanel`.
+
+##### bookmarkEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Shows the bookmark button.
+
+##### centerOptionsEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Determines if center options (buttons displayed over the center panel) are enabled.
+
+##### downloadEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Shows the download button, which opens the download dialogue.
+
+##### feedbackEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Shows the feedback button.
+
+##### fullscreenEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Shows the fullscreen button.
+
+##### helpEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Shows the help button. Requires `helpUrl`.
+
+##### helpUrl
+
+**Type**: `string`  
+**Default**: `https://universalviewer.io`  
+The URL the help button opens, in a new tab.
+
 ##### localeToggleEnabled
 
 **Type**: `boolean`  
 **Default**: `false`  
-Determines if locale toggle is enabled - a header button which switches between English and Welsh. Set in config.json files.
+Shows a button that toggles between the first two configured locales.
+
+##### openEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Shows the open button, which opens the URL set by the `openTemplate` option. Only shown when the viewer is embedded in an iframe.
+
+##### printEnabled
+
+**Type**: `boolean`  
+**Default**: `false`  
+Shows the print button. Only available in extensions that support printing (currently the OpenSeadragon extension), which also set the button's `print` label.
+
+##### settingsButtonEnabled
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if the title is visible in the header panel.
+Shows the settings button.
+
+##### shareEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Shows the share button, which opens the share dialogue. The share dialogue includes the embed code when `shareDialogue.embedEnabled` is true.
+
+##### titleEnabled
+
+**Type**: `boolean`  
+**Default**: `true`  
+Shows the item's title in the header.
 
 #### openSeadragonCenterPanel
 
@@ -616,20 +686,6 @@ Determines if printing is enabled.
 **Default**: `true`  
 Determines if sharing is enabled.
 
-#### headerPanel
-
-##### centerOptionsEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if center options are enabled.
-
-##### localeToggleEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if locale toggle is enabled - button within header to switch between English and Welsh.
-
 ##### settingsButtonEnabled
 
 **Type**: `boolean`  
@@ -771,50 +827,6 @@ Determines if page mode is enabled.
 **Type**: `boolean`  
 **Default**: `false`  
 Determines if the top close button is enabled.
-
-#### pagingHeaderPanel
-
-##### galleryButtonEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if the gallery button is enabled.
-
-##### pagingToggleEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if the paging toggle is enabled.
-
-##### centerOptionsEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if center options are enabled.
-
-##### localeToggleEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if locale toggle is enabled - button within header to switch between English and Welsh.
-
-##### settingsButtonEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if the settings button is enabled.
-
-##### helpEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if help button is enabled.
-
-##### helpUrl
-
-**Type**: `string`  
-**Default**: `https://universalviewer.io`  
-Determines URL the help button opens.
 
 #### centerPanel
 
