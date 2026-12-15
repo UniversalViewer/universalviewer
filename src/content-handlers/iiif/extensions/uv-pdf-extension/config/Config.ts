@@ -22,8 +22,6 @@ type PDFCenterPanelOptions = CenterPanelOptions & {
   maxScale: number;
   /** Determines if PDF.js should be used for PDF rendering */
   usePdfJs: boolean;
-  /** URL of the PDF.js worker */
-  pdfjsWorkerSrc: string;
 };
 
 type PDFCenterPanelContent = CenterPanelContent & {

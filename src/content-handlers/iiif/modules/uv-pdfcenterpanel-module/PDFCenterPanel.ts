@@ -6,6 +6,7 @@ import { Bools } from "../../Utils";
 import { AnnotationBody, Canvas, IExternalResource } from "manifesto.js";
 import { Events } from "../../../../Events";
 import { Config } from "../../extensions/uv-pdf-extension/config/Config";
+import { loadPdfjs, PdfjsDecoderFactory } from "./pdfjs";
 
 // declare var PDFJS: any;
 
@@ -311,12 +312,7 @@ export class PDFCenterPanel extends CenterPanel<
       window.PDFObject.embed(pdfUri, ".pdfContainer", { id: "PDF" });
     } else {
       if (!this._pdfjsLib) {
-        const pdfjs = await import(
-          /* webpackChunkName: "pdfjs" */ /* webpackMode: "lazy" */ "pdfjs-dist"
-        );
-        this._pdfjsLib = pdfjs;
-        this._pdfjsLib.GlobalWorkerOptions.workerSrc =
-          this.options.pdfjsWorkerSrc || "./pdf.worker.min.mjs";
+        this._pdfjsLib = await loadPdfjs();
       } else {
         this._$progress[0].setAttribute("value", "0");
         this._$progress.show();
@@ -326,6 +322,7 @@ export class PDFCenterPanel extends CenterPanel<
       const parameter = {
         url: mediaUri,
         withCredentials: canvas.externalResource.isAccessControlled(),
+        BinaryDataFactory: PdfjsDecoderFactory,
       };
 
       const loadingTask = this._pdfjsLib.getDocument(parameter);

@@ -244,8 +244,7 @@
         "requiredStatementEnabled": true,
         "minScale": 0.7,
         "maxScale": 5,
-        "usePdfJs": true,
-        "pdfjsWorkerSrc": "./pdf.worker.min.mjs"
+        "usePdfJs": true
       },
       "content": {
         "attribution": "$attribution",
