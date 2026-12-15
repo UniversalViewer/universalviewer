@@ -110,7 +110,6 @@ export class Dialogue<
 
     if (this.$triggerButton) {
       const verticalPadding: number = 4;
-      const horizontalPadding: number = 2;
 
       const a: number = (<any>this.$triggerButton.offset()).top;
       const b: number = (<JQueryCoordinates>this.extension.$element.offset())
@@ -132,11 +131,10 @@ export class Dialogue<
 
       normalisedPos = Maths.normalise(h, 0, this.extension.width());
 
-      left =
-        Math.floor(
-          this.extension.width() * normalisedPos -
-            this.$element.width() * normalisedPos
-        ) + horizontalPadding;
+      left = Math.floor(
+        this.extension.width() * normalisedPos -
+          this.$element.width() * normalisedPos
+      );
       arrowLeft = Math.floor(this.$element.width() * normalisedPos);
     }
 

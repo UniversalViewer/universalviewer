@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import cx from "classnames";
-import { Files, Maths, Strings } from "../../Utils";
+import { Files, Strings } from "../../Utils";
 import {
   Canvas,
   Size,
@@ -104,31 +104,28 @@ const DownloadDialogue = ({
           ref.current!.offsetHeight +
           verticalPadding;
 
-      let left: number = buttonRect.left - parentRect.left;
+      const ARROW_WIDTH = 22;
+      const EDGE_GAP = 10;
 
-      const normalisedPos: number = Maths.normalise(
-        left,
-        0,
-        parent.clientWidth
+      const style = getComputedStyle(ref.current!);
+      const paddingLeft = parseFloat(style.paddingLeft);
+      const paddingRight = parseFloat(style.paddingRight);
+      const dialogueWidth = ref.current!.offsetWidth;
+      const width = dialogueWidth - paddingLeft - paddingRight;
+
+      const buttonCentre =
+        buttonRect.left - parentRect.left + buttonRect.width / 2;
+
+      const right = buttonCentre + ARROW_WIDTH / 2 + EDGE_GAP + paddingRight;
+      const left = Math.floor(
+        Math.min(
+          Math.max(right - dialogueWidth, 0),
+          parent.clientWidth - dialogueWidth
+        )
       );
 
-      const el = ref.current!;
-      const style = getComputedStyle(el);
-      const width =
-        el.clientWidth -
-        parseFloat(style.paddingLeft) -
-        parseFloat(style.paddingRight);
-      const horizontalPadding = 2;
-
-      left =
-        Math.floor(parent.clientWidth * normalisedPos - width * normalisedPos) +
-        horizontalPadding;
-
-      // Keep the arrow a little way in from the dialogue's edges
-      const ARROW_WIDTH = 20;
-      const EDGE_GAP = 10;
       const arrowLeft = Math.min(
-        Math.max(Math.floor(width * normalisedPos), EDGE_GAP),
+        Math.max(buttonCentre - left - paddingLeft - ARROW_WIDTH / 2, EDGE_GAP),
         width - ARROW_WIDTH - EDGE_GAP
       );
 
