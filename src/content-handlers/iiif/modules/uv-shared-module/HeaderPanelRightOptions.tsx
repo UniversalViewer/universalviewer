@@ -55,7 +55,6 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   const alternateLocale = showLocale ? extension.getAlternateLocale() : null;
   const localeCode = alternateLocale?.name.split("-")[0].toUpperCase();
 
-  // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   // visibleButtons must be in the same order as the Button components
   const visibleButtons = [
     showFeedback && "feedback",
@@ -69,6 +68,8 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     showOpen && "open",
     showFullScreen && "fullScreen",
   ].filter(Boolean);
+
+  // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
 
