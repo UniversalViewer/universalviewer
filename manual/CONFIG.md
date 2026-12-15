@@ -52,7 +52,7 @@ Shows the bookmark button.
 
 **Type**: `boolean`  
 **Default**: `true`  
-Determines if center options are enabled.
+Determines if center options (buttons displayed over the center panel) are enabled.
 
 ##### downloadEnabled
 
@@ -685,20 +685,6 @@ Determines if printing is enabled.
 **Type**: `boolean`  
 **Default**: `true`  
 Determines if sharing is enabled.
-
-#### headerPanel
-
-##### centerOptionsEnabled
-
-**Type**: `boolean`  
-**Default**: `true`  
-Determines if center options are enabled.
-
-##### localeToggleEnabled
-
-**Type**: `boolean`  
-**Default**: `false`  
-Determines if locale toggle is enabled - button within header to switch between English and Welsh.
 
 ##### settingsButtonEnabled
 
