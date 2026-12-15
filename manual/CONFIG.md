@@ -88,7 +88,7 @@ The URL the help button opens, in a new tab.
 
 **Type**: `boolean`  
 **Default**: `false`  
-Shows a button that switches to the next available locale that toggles between the first two configured locales.
+Shows a button that toggles between the first two configured locales.
 
 ##### openEnabled
 
