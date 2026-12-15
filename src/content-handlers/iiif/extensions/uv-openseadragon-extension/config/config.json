@@ -233,7 +233,8 @@
         "feedback": "$feedback",
         "share": "$share",
         "fullScreen": "$fullScreen",
-        "exitFullScreen": "$exitFullScreen"
+        "exitFullScreen": "$exitFullScreen",
+        "print": "$print"
       }
     },
     "helpDialogue": {
