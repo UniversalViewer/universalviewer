@@ -1,10 +1,18 @@
 let puppeteer;
 const { BASE_URL } = require("../scripts/tests/testBaseUrl");
-const { viewerUrl } = require("../scripts/tests/testViewer");
+const {
+  viewerUrl,
+  waitForPdf,
+  waitForScannedPdf,
+} = require("../scripts/tests/testViewer");
 
 // Local multi-file PDF manifest (three single-page PDFs) for PDF-specific
 // behaviour, modelled on the Villanova manifest vudl:294631.
 const PDF_MULTI_FILE_MANIFEST = `${BASE_URL}/test-fixtures/pdf-multi-file-manifest.json`;
+
+// A PDF whose images are JPEG 2000, CCITT fax and JBIG2, which pdf.js decodes
+// with WebAssembly.
+const PDF_SCANNED_MANIFEST = `${BASE_URL}/test-fixtures/pdf-scanned-manifest.json`;
 
 describe("Universal Viewer", () => {
   let browser;
@@ -164,8 +172,8 @@ describe("Universal Viewer", () => {
     });
   });
 
-  // UV bundles pdf.js and lazy-loads it as a webpack chunk, with its worker
-  // served alongside uv.html (usePdfJs defaults to true).
+  // UV bundles pdf.js, its worker and its image decoders, and lazy-loads them
+  // as webpack chunks (usePdfJs defaults to true).
   describe("pdf.js", () => {
     let pdfPage;
     let requests;
@@ -174,14 +182,10 @@ describe("Universal Viewer", () => {
       pdfPage = await browser.newPage();
       requests = [];
       pdfPage.on("request", (request) => requests.push(request.url()));
-      const workerRequest = pdfPage.waitForRequest((request) =>
-        request.url().endsWith("/pdf.worker.min.mjs")
-      );
-      await pdfPage.goto(viewerUrl(PDF_MULTI_FILE_MANIFEST), {
-        waitUntil: "domcontentloaded",
-      });
-      await workerRequest;
     });
+
+    const open = (manifest) =>
+      pdfPage.goto(viewerUrl(manifest), { waitUntil: "domcontentloaded" });
 
     afterEach(async () => {
       await pdfPage.close();
@@ -199,14 +203,51 @@ describe("Universal Viewer", () => {
       expect(isPatched).toBe(true);
     });
 
-    it("loads the bundled pdf.js chunk and its local worker", () => {
+    it("runs the bundled pdf.js in a worker, with no separate worker file", async () => {
+      await open(PDF_MULTI_FILE_MANIFEST);
+      await waitForPdf(pdfPage);
+
+      expect(pdfPage.workers().map((worker) => worker.url())).toEqual([
+        expect.stringMatching(/^blob:/),
+      ]);
       expect(requests).toContainEqual(
         expect.stringMatching(/\/pdfjs\.[0-9a-f]+\.js$/)
       );
-      expect(requests).toContain(`${BASE_URL}/pdf.worker.min.mjs`);
       expect(requests).not.toContainEqual(
-        expect.stringContaining("cdnjs.cloudflare.com")
+        expect.stringMatching(/pdf\.worker|cdnjs\.cloudflare\.com/)
       );
+    });
+
+    it("draws the JPEG 2000, CCITT and JBIG2 images in a scanned PDF", async () => {
+      await open(PDF_SCANNED_MANIFEST);
+      await waitForScannedPdf(pdfPage);
+    });
+
+    it("opens the next PDF after pdf.js fails to download", async () => {
+      const isWorkerChunk = (url) => /\/pdfjs-worker\.[0-9a-f]+\.js$/.test(url);
+      let blocked = false;
+      await pdfPage.setRequestInterception(true);
+      pdfPage.on("request", (request) => {
+        if (!blocked && isWorkerChunk(request.url())) {
+          blocked = true;
+          request.abort();
+        } else {
+          request.continue();
+        }
+      });
+      const loadError = new Promise((resolve) =>
+        pdfPage.once("pageerror", resolve)
+      );
+
+      await open(PDF_MULTI_FILE_MANIFEST);
+      expect((await loadError).message).toContain("pdfjs-worker");
+
+      await pdfPage.waitForSelector(".thumb", { visible: true });
+      const thumbs = await pdfPage.$$(".thumb");
+      await thumbs[1].click();
+      await waitForPdf(pdfPage);
+
+      expect(requests.filter(isWorkerChunk)).toHaveLength(2);
     });
   });
 });

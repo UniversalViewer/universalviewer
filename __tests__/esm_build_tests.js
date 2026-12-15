@@ -21,4 +21,29 @@ describe("ESM build", () => {
 
     expect(warnings).toEqual([]);
   });
+
+  // A browser can't resolve a package name, so an import left external stops
+  // dist/esm loading without a bundler.
+  it("imports no packages", () => {
+    const { metafile } = buildSync({
+      absWorkingDir: repoRoot,
+      entryPoints: ["dist/esm/index.js"],
+      outdir: "unused",
+      bundle: true,
+      splitting: true,
+      format: "esm",
+      packages: "external",
+      metafile: true,
+      write: false,
+      logLevel: "silent",
+    });
+    const packages = Object.values(metafile.inputs)
+      .flatMap(({ imports }) => imports)
+      .filter(({ external }) => external)
+      .map(({ path }) => path)
+      // Images inlined in the stylesheets, and esbuild's own helper code.
+      .filter((path) => !path.startsWith("data:") && path !== "<runtime>");
+
+    expect([...new Set(packages)]).toEqual([]);
+  });
 });
