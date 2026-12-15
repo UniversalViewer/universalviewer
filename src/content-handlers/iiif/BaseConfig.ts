@@ -135,6 +135,7 @@ export type HeaderPanelOptions = {
   settingsButtonEnabled: boolean;
   /** Determines if help is enabled */
   helpEnabled?: boolean;
+  /** Determines if the help button is shown in the header */
   helpUrl?: string;
   /** Determines if the manifest title is shown in the header */
   titleEnabled?: boolean;
@@ -142,10 +143,15 @@ export type HeaderPanelOptions = {
   downloadEnabled: boolean;
   /** Determines if the bookmark button is shown in the header */
   bookmarkEnabled?: boolean;
+  /** Determines if the open button is shown in the header */
   openEnabled?: boolean;
+  /** Determines if the feedback button is shown in the header */
   feedbackEnabled?: boolean;
+  /** Determines if the share button is shown in the header */
   shareEnabled?: boolean;
+  /** Determines if the fullscreen button is shown in the header */
   fullscreenEnabled?: boolean;
+  /** Determines if the print button is shown in the header */
   printEnabled?: boolean;
 };
 
