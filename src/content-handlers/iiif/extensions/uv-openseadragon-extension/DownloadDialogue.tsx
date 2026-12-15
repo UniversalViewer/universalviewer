@@ -124,7 +124,13 @@ const DownloadDialogue = ({
         Math.floor(parent.clientWidth * normalisedPos - width * normalisedPos) +
         horizontalPadding;
 
-      const arrowLeft = Math.floor(width * normalisedPos);
+      // Keep the arrow a little way in from the dialogue's edges
+      const ARROW_WIDTH = 20;
+      const EDGE_GAP = 10;
+      const arrowLeft = Math.min(
+        Math.max(Math.floor(width * normalisedPos), EDGE_GAP),
+        width - ARROW_WIDTH - EDGE_GAP
+      );
 
       setPosition({ top: `${top}px`, left: `${left}px` });
       setArrowPosition(`${arrowLeft}px 0px`);
