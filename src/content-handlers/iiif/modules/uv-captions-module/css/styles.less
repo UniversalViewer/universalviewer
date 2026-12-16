@@ -1,0 +1,182 @@
+// The captions control (a button, and a popup holding its menu and a close
+// button) and the overlay that shows captions over the media, shared by UV's
+// audio/video players. Each player places the control and overlay; the popup
+// is positioned against the player's nearest positioned element, above the
+// control.
+@captions-highlight-color: #14a4c3;
+
+.captions-button {
+  margin: 0;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.captions-icon {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  vertical-align: middle;
+  background: data-uri("img/captions.svg") no-repeat center;
+  opacity: 0.6;
+}
+
+.captions-button:focus .captions-icon {
+  opacity: 1;
+}
+
+.captions-button.on .captions-icon {
+  opacity: 1;
+  box-shadow: inset 0 -3px 0 @captions-highlight-color;
+}
+
+// The menu and its close button. Only the menu scrolls, when the popup is
+// given a max height to fit the player, so the close button stays in view.
+.captions-popup {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  margin: 0 0 4px;
+  border-radius: 3px;
+  background: fade(#1c1c1c, 90%);
+  background: color-mix(in srgb, #1c1c1c 90%, transparent);
+  color: #fff;
+}
+
+// Keeps the dark popup and its white close icon in forced colours (e.g.
+// Windows High Contrast), where a system background could hide the icon.
+@media (forced-colors: active) {
+  .captions-popup {
+    forced-color-adjust: none;
+  }
+}
+
+// 44px square: WCAG 2.5.5 Target Size (Enhanced).
+.captions-close {
+  flex: none;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: data-uri("../../uv-shared-module/img/close.png") no-repeat center;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    background-color: fade(#fff, 15%);
+    background-color: color-mix(in srgb, #fff 15%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid @captions-highlight-color;
+    outline-offset: -2px;
+  }
+}
+
+.captions-menu {
+  min-height: 0;
+  padding: 0 0 4px;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 14px;
+
+  // At least 44px tall: WCAG 2.5.5 Target Size (Enhanced).
+  [role="menuitemradio"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 6px 14px 6px 30px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      outline: none;
+      background-color: fade(#fff, 15%);
+      background-color: color-mix(in srgb, #fff 15%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid @captions-highlight-color;
+      outline-offset: -2px;
+    }
+
+    // An image rather than generated text, which screen readers would
+    // read out as part of the item's name.
+    &[aria-checked="true"] {
+      background-image: data-uri("img/check.svg");
+      background-repeat: no-repeat;
+      background-position: 11px center;
+    }
+  }
+}
+
+// Captions are off: the colours have no effect yet, so they're dimmed,
+// but still choosable ahead of turning captions on. Dimmed no further than
+// keeps 7:1 contrast over any video (WCAG 1.4.6 Contrast (Enhanced)).
+.captions-colours.off [role="menuitemradio"] {
+  opacity: 0.75;
+
+  &:hover,
+  &:focus {
+    opacity: 1;
+  }
+}
+
+// Centred, as wide as its text up to 90% of the canvas.
+.captions-overlay {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  left: 0;
+  z-index: 2;
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 0.2em 0.6em;
+  border-radius: 2px;
+  background: fade(#000, 75%);
+  background: color-mix(in srgb, #000 75%, transparent);
+  color: #fff;
+  font-size: clamp(14px, 2.4vw, 24px);
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.captions-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: fade(#fff, 25%);
+  background: color-mix(in srgb, #fff 25%, transparent);
+}
+
+// A sample of a caption style's colours, beside its name.
+.captions-swatch {
+  display: inline-block;
+  width: 1.8em;
+  margin-right: 8px;
+  border-radius: 2px;
+  outline: 1px solid fade(#fff, 40%);
+  outline: 1px solid color-mix(in srgb, #fff 40%, transparent);
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+
+  &::before {
+    content: "Aa";
+  }
+}

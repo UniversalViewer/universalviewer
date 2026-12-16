@@ -271,7 +271,6 @@ export default function jqueryPlugins($) {
   };
 
   const on = $.fn.on;
-  let timer: any;
 
   $.fn.on = function () {
     const args: any = Array.apply(null, arguments);
@@ -281,6 +280,9 @@ export default function jqueryPlugins($) {
 
     const delay: any = args.pop();
     const fn: any = args.pop();
+    // Each binding is debounced on its own, so pressing one button doesn't
+    // cancel another's pending press.
+    let timer: any;
 
     args.push(function () {
       const self: any = this;
