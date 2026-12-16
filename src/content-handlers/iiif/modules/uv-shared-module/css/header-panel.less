@@ -26,39 +26,13 @@
       height: 30px;
       background-color: @panel-dark-bg;
 
-      .centerOptions {
-        position: absolute;
-
-        .title {
-          margin: 0;
-          font-size: @font-size-base;
-          font-weight: normal;
-          line-height: 30px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          text-align: center;
-        }
-      }
-
-      .rightOptions {
-        float: right;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        margin-right: 8px;
-
-        .rightOptionsReact {
-          display: contents;
-        }
-
-        .localeToggle {
-          font-size: @font-size-large;
-        }
-      }
+      display: grid;
+      grid-template-columns: 1fr minmax(0, auto) 1fr;
+      align-items: center;
 
       .leftOptions {
-        float: left;
+        grid-column: 1;
+        justify-self: start;
         height: 100%;
         display: flex;
         align-items: center;
@@ -126,6 +100,39 @@
               }
             }
           }
+        }
+      }
+
+      .centerOptions {
+        grid-column: 2;
+        min-width: 0;
+
+        .title {
+          margin: 0;
+          font-size: @font-size-base;
+          font-weight: normal;
+          line-height: 30px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-align: center;
+        }
+      }
+
+      .rightOptions {
+        grid-column: 3;
+        justify-self: end;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        margin-right: 8px;
+
+        .rightOptionsReact {
+          display: contents;
+        }
+
+        .localeToggle {
+          font-size: @font-size-large;
         }
       }
     }

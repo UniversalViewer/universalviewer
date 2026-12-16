@@ -167,23 +167,6 @@ export class HeaderPanel<
   resize(): void {
     super.resize();
 
-    const headerWidth: number = this.$element.width();
-    const center: number = headerWidth / 2;
-
-    // keep the title clear of the left and right options so it stays centred
-    const sideWidth: number = Math.max(
-      this.$leftOptions.outerWidth(true),
-      this.$rightOptions.outerWidth(true)
-    );
-    this.$title.css("max-width", Math.max(0, headerWidth - 2 * sideWidth - 20));
-
-    const containerWidth: number = this.$centerOptions.outerWidth();
-    const pos: number = center - containerWidth / 2;
-
-    this.$centerOptions.css({
-      left: pos,
-    });
-
     if (isVisible(this.$informationBox)) {
       const $actions: JQuery = this.$informationBox.find(".actions");
       const $message: JQuery = this.$informationBox.find(".message");
