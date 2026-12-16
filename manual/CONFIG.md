@@ -1014,6 +1014,12 @@ Default zoom level.
 **Default**: `false`  
 Determines if annotation is enabled.
 
+##### drawer
+
+**Type**: `string`  
+**Default**: `"canvas"`  
+The OpenSeadragon drawer used to render images: `"canvas"`, `"auto"` or `"webgl"`. `"canvas"` works with every image host, including images that rely on cookies (for example IIIF Authentication) or are served without CORS headers. `"auto"` uses WebGL where the browser supports it, and `"webgl"` always uses it. WebGL requires every image to be requested with an anonymous cross-origin policy, which omits cookies and fails for hosts without CORS headers, so only choose `"auto"` or `"webgl"` if all your image hosts send CORS headers and none need cookies.
+
 ##### immediateRender
 
 **Type**: `boolean`  
