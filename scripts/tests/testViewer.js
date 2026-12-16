@@ -97,6 +97,22 @@ const waitForPdf = (page, parts = 1) =>
     parts
   );
 
+// Waits for the mediaelement player to draw these icons on its buttons, such
+// as "play". An icon whose shape can't be found still has its <svg>, but
+// nothing in it to measure.
+const waitForPlayerIcons = (page, icons) =>
+  page.waitForFunction(
+    (names) =>
+      names.every((name) => {
+        const use = document.querySelector(
+          `.mejs__controls .mejs__icon-${name} use`
+        );
+        return use && use.getBBox().width > 0;
+      }),
+    {},
+    icons
+  );
+
 // pdf-fixture-4-scan.pdf has one image in each third of its page: JPEG 2000,
 // CCITT fax and JBIG2.
 const waitForScannedPdf = (page) => waitForPdf(page, 3);
@@ -110,5 +126,6 @@ module.exports = {
   viewerUrl,
   waitForOneUp,
   waitForPdf,
+  waitForPlayerIcons,
   waitForScannedPdf,
 };

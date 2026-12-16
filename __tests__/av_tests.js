@@ -1,6 +1,10 @@
 let puppeteer;
 const { BASE_URL } = require("../scripts/tests/testBaseUrl");
-const { expectPanelTitle, viewerUrl } = require("../scripts/tests/testViewer");
+const {
+  expectPanelTitle,
+  viewerUrl,
+  waitForPlayerIcons,
+} = require("../scripts/tests/testViewer");
 
 // AV (audiovisual) manifest for AV-specific behaviour. A simple single-file
 // AV manifest (no ranges) is rendered by the mediaelement extension.
@@ -171,6 +175,18 @@ describe("Universal Viewer", () => {
         el.textContent.trim()
       );
       expect(currentTime).toMatch(/^\d{2}:\d{2}/);
+    }, 60000);
+
+    // UV includes the icons, so implementations don't have to serve a file.
+    it("draws the buttons' icons without requesting a file", async () => {
+      const requests = [];
+      avPage.on("request", (request) => requests.push(request.url()));
+      await avPage.reload({ waitUntil: "domcontentloaded" });
+
+      await waitForPlayerIcons(avPage, ["play", "mute", "fullscreen"]);
+
+      expect(requests.length).toBeGreaterThan(0);
+      expect(requests.filter((url) => url.includes(".svg"))).toEqual([]);
     }, 60000);
 
     it("can play/pause the video", async () => {
