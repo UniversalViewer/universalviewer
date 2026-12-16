@@ -24,6 +24,7 @@ export class HeaderPanel<
   $rightOptionsRoot: JQuery;
   rightOptionsRoot: Root;
   $title: JQuery;
+  $leftOptions: JQuery;
 
   constructor($element: JQuery) {
     super($element, false, false);
@@ -47,6 +48,9 @@ export class HeaderPanel<
 
     this.$options = $('<div class="options"></div>');
     this.$element.append(this.$options);
+
+    this.$leftOptions = $('<div class="leftOptions"></div>');
+    this.$options.append(this.$leftOptions);
 
     this.$centerOptions = $('<div class="centerOptions"></div>');
     this.$options.append(this.$centerOptions);
@@ -166,12 +170,12 @@ export class HeaderPanel<
     const headerWidth: number = this.$element.width();
     const center: number = headerWidth / 2;
 
-    // keep the title clear of the right options on both sides so it stays centred
-    const rightWidth: number = this.$rightOptions.outerWidth(true);
-    this.$title.css(
-      "max-width",
-      Math.max(0, headerWidth - 2 * rightWidth - 20)
+    // keep the title clear of the left and right options so it stays centred
+    const sideWidth: number = Math.max(
+      this.$leftOptions.outerWidth(true),
+      this.$rightOptions.outerWidth(true)
     );
+    this.$title.css("max-width", Math.max(0, headerWidth - 2 * sideWidth - 20));
 
     const containerWidth: number = this.$centerOptions.outerWidth();
     const pos: number = center - containerWidth / 2;
