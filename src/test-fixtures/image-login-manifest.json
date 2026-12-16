@@ -1,0 +1,72 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/image-login-manifest.json",
+  "type": "Manifest",
+  "label": {
+    "en": ["Image that needs a login (e2e test fixture)"]
+  },
+  "summary": {
+    "en": [
+      "One static image with a login service from the <a href=\"https://iiif.io/api/auth/1.0/\">IIIF Authentication API 1.0</a>. UV opens its sign-in dialog if the server answers 401 for the image, which the test has to simulate."
+    ]
+  },
+  "requiredStatement": {
+    "label": {
+      "en": ["Attribution"]
+    },
+    "value": {
+      "en": ["Image via Wikimedia Commons: P. Oxy. I 29 (public domain)."]
+    }
+  },
+  "items": [
+    {
+      "id": "http://localhost:4444/test-fixtures/image-login-manifest.json/canvas/p1",
+      "type": "Canvas",
+      "label": {
+        "en": ["Euclid's Elements, Book II"]
+      },
+      "width": 1236,
+      "height": 1600,
+      "items": [
+        {
+          "id": "http://localhost:4444/test-fixtures/image-login-manifest.json/canvas/p1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://localhost:4444/test-fixtures/image-login-manifest.json/canvas/p1/page/annotation",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "http://localhost:4444/test-fixtures/image-fixture-1-euclid-page.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 1236,
+                "height": 1600,
+                "service": [
+                  {
+                    "@context": "http://iiif.io/api/auth/1/context.json",
+                    "@id": "http://localhost:4444/test-fixtures/login",
+                    "@type": "AuthCookieService1",
+                    "profile": "http://iiif.io/api/auth/1/login",
+                    "label": "Login to the test fixture",
+                    "header": "Please log in",
+                    "description": "This image needs a login.",
+                    "confirmLabel": "Login",
+                    "service": [
+                      {
+                        "@id": "http://localhost:4444/test-fixtures/token",
+                        "@type": "AuthTokenService1",
+                        "profile": "http://iiif.io/api/auth/1/token"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "target": "http://localhost:4444/test-fixtures/image-login-manifest.json/canvas/p1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
