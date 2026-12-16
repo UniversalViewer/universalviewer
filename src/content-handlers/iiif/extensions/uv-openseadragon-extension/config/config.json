@@ -221,7 +221,8 @@
         "shareEnabled": true,
         "fullscreenEnabled": true,
         "titleEnabled": true,
-        "printEnabled": false
+        "printEnabled": false,
+        "autocompleteAllowWords": false
       },
       "content": {
         "close": "$close",
@@ -234,7 +235,8 @@
         "share": "$share",
         "fullScreen": "$fullScreen",
         "exitFullScreen": "$exitFullScreen",
-        "print": "$print"
+        "print": "$print",
+        "searchWithin": "$searchWithinItem"
       }
     },
     "helpDialogue": {
