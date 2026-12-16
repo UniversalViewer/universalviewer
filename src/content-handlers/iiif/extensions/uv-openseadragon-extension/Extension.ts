@@ -57,6 +57,7 @@ import defaultConfig from "./config/config.json";
 import { Config } from "./config/Config";
 import { AdjustImageDialogue } from "../../modules/uv-dialogues-module/AdjustImageDialogue";
 import { ChoiceSwitchDialogue } from "./ChoiceSwitchDialogue";
+import SearchInput from "./SearchInput";
 
 export default class OpenSeadragonExtension extends BaseExtension<Config> {
   $downloadDialogue: JQuery;
@@ -88,6 +89,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
   settingsDialogue: SettingsDialogue;
   shareDialogue: ShareDialogue;
   defaultConfig: Config = defaultConfig;
+  searchInputRoot: Root;
 
   create(): void {
     super.create();
@@ -613,6 +615,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
 
     if (this.isHeaderPanelEnabled()) {
       this.headerPanel.init();
+      this.renderSearchInput();
     }
 
     if (this.isLeftPanelEnabled()) {
@@ -746,6 +749,23 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
           this.closeActiveDialogue();
           this.extensionHost.publish(IIIFEvents.SHOW_TERMS_OF_USE);
         },
+      })
+    );
+  }
+
+  renderSearchInput(): void {
+    if (!this.isSearchEnabled()) return;
+
+    // JM todo: move content and options from the search footer's config and adjust here
+    const config = this.data.config!.modules.searchFooterPanel;
+
+    this.searchInputRoot = createRoot(this.headerPanel.$leftOptions[0]);
+    this.searchInputRoot.render(
+      createElement(SearchInput, {
+        extensionHost: this.extensionHost,
+        extension: this,
+        content: config.content,
+        autocompleteAllowWords: !!config.options.autocompleteAllowWords,
       })
     );
   }
