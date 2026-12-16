@@ -63,6 +63,61 @@
         display: flex;
         align-items: center;
         margin-left: 8px;
+
+        .searchTextContainer {
+          position: relative;
+          display: flex;
+          align-items: center;
+
+          .searchText {
+            box-sizing: border-box;
+            height: 18px;
+            width: 180px;
+            margin: 0;
+            padding: 0 8px;
+            border: none;
+            border-radius: 0;
+            font: inherit;
+            color: @gray-dark;
+            background-color: #fff;
+          }
+
+          .autocomplete {
+            position: absolute;
+            background: #fff;
+            color: @gray-dark;
+            width: 180px;
+            border: 2px solid @brand-primary-lighter;
+            list-style-type: none;
+            -webkit-margin-before: 0;
+            -webkit-margin-after: 0;
+            -webkit-margin-start: 0;
+            -webkit-margin-end: 0;
+            -webkit-padding-start: 0;
+            margin: 0;
+            padding: 0;
+            max-height: 300px;
+            overflow: hidden auto;
+            z-index: 25;
+
+            .result {
+              padding: 4px;
+              width: 270px;
+              overflow: hidden;
+
+              &.loading {
+                background-image: url(@loader-white-bg);
+                background-repeat: no-repeat;
+                background-position: 4px 4px;
+                height: 25px;
+              }
+
+              &.selected {
+                background: @gray-lighter;
+              }
+            }
+          }
+        }
       }
     }
 

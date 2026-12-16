@@ -5,7 +5,8 @@ import { AutoComplete } from "../../modules/uv-shared-module/AutoComplete";
 import { Strings } from "../../Utils";
 import { OpenSeadragonExtensionEvents } from "./Events";
 import OpenSeadragonExtension from "./Extension";
-// import { Search } from "./Icons";
+import Button from "../../modules/uv-shared-module/Button";
+import { Search } from "../../modules/uv-shared-module/Icons";
 const $ = require("jquery");
 
 interface Props {
@@ -79,35 +80,31 @@ const SearchInput: React.FC<Props> = ({
 
   return (
     <div className="search">
-      <div className="searchOptions">
-        <label className="label" htmlFor="searchWithinInput">
-          {content.searchWithin}
-        </label>
-        {/* AutoComplete adds its results list in here, so React must never add
+      {/* AutoComplete adds its results list in here, so React must never add
             or remove children of this element, only update attributes */}
-        <div className="searchTextContainer">
-          <input
-            ref={inputRef}
-            id="searchWithinInput"
-            className={searching ? "searchText searching" : "searchText"}
-            type="text"
-            autoComplete="off"
-            maxLength={100}
-            placeholder={content.enterKeyword}
-            onKeyDown={(e) => {
-              if (!autocompleteUri && e.key === "Enter") {
-                search(e.currentTarget.value);
-              }
-            }}
-          />
-          <button
-            type="button"
-            className="imageButton searchButton"
-            aria-label={content.searchWithin}
-            title={content.searchWithin}
-            onClick={() => search(inputRef.current?.value ?? "")}
-          />
-        </div>
+      <div className="searchTextContainer">
+        <input
+          ref={inputRef}
+          id="searchWithinInput"
+          className={searching ? "searchText searching" : "searchText"}
+          type="text"
+          autoComplete="off"
+          maxLength={100}
+          placeholder={content.searchWithin}
+          aria-label={content.searchWithin}
+          onKeyDown={(e) => {
+            if (!autocompleteUri && e.key === "Enter") {
+              search(e.currentTarget.value);
+            }
+          }}
+        />
+        <Button
+          className="searchButton"
+          label={content.searchWithin}
+          onClick={() => search(inputRef.current?.value ?? "")}
+        >
+          <Search />
+        </Button>
       </div>
     </div>
   );

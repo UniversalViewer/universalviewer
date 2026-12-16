@@ -496,6 +496,30 @@ export const Rotate: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Search: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M22.3,20.2l-3.6-3.6c0.5-0.8,0.8-1.8,0.8-2.9c0-3.2-2.6-5.8-5.8-5.8S8,10.6,8,13.8
+      c0,3.2,2.6,5.8,5.8,5.8c1,0,2-0.3,2.9-0.8l3.6,3.6L22.3,20.2z M10,13.8c0-2.1,1.7-3.8,3.8-3.8s3.8,1.7,3.8,3.8s-1.7,3.8-3.8,3.8
+      S10,15.8,10,13.8z"
+    />
+  </svg>
+);
+
 export const Settings: React.FC<IconProps> = ({
   className = "",
   width = 30,
