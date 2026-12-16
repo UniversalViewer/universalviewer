@@ -14,7 +14,6 @@ interface Props {
   extension: OpenSeadragonExtension;
   content: {
     searchWithin: string;
-    enterKeyword: string;
   };
   autocompleteAllowWords: boolean;
 }

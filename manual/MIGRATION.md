@@ -30,7 +30,6 @@ This means that the configuration for `OpenSeadragonCenterPanel` has now been sp
 The paging functionality has been moved from the `pagingHeaderPanel` to new `PagingControls` and `PageViewControls` components, contained within the `OpenSeadragonCenterPanel`. Several config options pertaining to the old `pagingHeaderPanel`'s autocomplete, page view, and 'page mode' switch have been removed:
 
 - autoCompleteBoxEnabled
-- autocompleteAllowWords
 - imageSelectionBoxEnabled
 - pageModeEnabled
 - modeOptionsEnabled
@@ -61,6 +60,10 @@ The following footer options have been removed:
 - embedEnabled: the embed button has been removed, as it opened the same dialogue as the share button. The embed code is in the share dialogue, controlled by `shareDialogue.embedEnabled`.
 - minimiseButtons: header buttons always show an icon, with the label as a tooltip.
 
+Options concerning the behaviour of the search input have moved to the `headerPanel` options:
+
+- autocompleteAllowWords
+
 ### Content
 
 #### OpenSeadragonCenterPanel
@@ -90,6 +93,7 @@ The following content strings, previously in `footerPanel.content` (or `searchFo
 - open
 - print (OpenSeadragon extension only)
 - share
+- searchWithin
 
 The `embed` content string has been removed with the embed button.
 

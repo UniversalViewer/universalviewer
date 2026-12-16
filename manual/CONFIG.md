@@ -120,6 +120,12 @@ Shows the share button, which opens the share dialogue. The share dialogue inclu
 **Default**: `true`  
 Shows the item's title in the header.
 
+##### autocompleteAllowWords
+
+**Type**: `boolean`  
+**Default**: `false`  
+Determines if autocomplete for words is allowed.
+
 #### openSeadragonCenterPanel
 
 ##### autoHideControls

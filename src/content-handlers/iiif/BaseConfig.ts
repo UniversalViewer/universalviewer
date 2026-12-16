@@ -153,6 +153,8 @@ export type HeaderPanelOptions = {
   fullscreenEnabled?: boolean;
   /** Determines if the print button is shown in the header */
   printEnabled?: boolean;
+  /** Determines if autocomplete for words is allowed. */
+  autocompleteAllowWords?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -167,6 +169,7 @@ export type HeaderPanelContent = {
   fullScreen: string;
   exitFullScreen: string;
   print?: string;
+  searchWithin?: string;
 };
 
 type HeaderPanel = ModuleConfig & {

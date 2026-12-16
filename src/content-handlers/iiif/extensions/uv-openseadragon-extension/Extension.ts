@@ -754,17 +754,17 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
   }
 
   renderSearchInput(): void {
-    if (!this.isSearchEnabled()) return;
+    const config = this.data.config!.modules.headerPanel;
+    const searchWithin = config.content.searchWithin;
 
-    // JM todo: move content and options from the search footer's config and adjust here
-    const config = this.data.config!.modules.searchFooterPanel;
+    if (!this.isSearchEnabled() || !searchWithin) return;
 
     this.searchInputRoot = createRoot(this.headerPanel.$leftOptions[0]);
     this.searchInputRoot.render(
       createElement(SearchInput, {
         extensionHost: this.extensionHost,
         extension: this,
-        content: config.content,
+        content: { searchWithin },
         autocompleteAllowWords: !!config.options.autocompleteAllowWords,
       })
     );
