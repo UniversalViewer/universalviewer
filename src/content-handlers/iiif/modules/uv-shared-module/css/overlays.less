@@ -11,7 +11,7 @@
   .overlay {
     position: absolute;
 
-    a {
+    a:not(.btn) {
       color: @brand-primary; // for links on white background
     }
 
@@ -49,8 +49,6 @@
       }
       .copy-input,
       .embed-size-select {
-        color: black;
-        background-color: white;
         border: 1px solid black;
       }
       .copy-input {
