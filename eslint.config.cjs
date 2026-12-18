@@ -7,6 +7,12 @@ const prettierConfig = require("eslint-config-prettier");
 
 module.exports = defineConfig([
   {
+    // Written by scripts/generate_pdfjs_assets.js.
+    ignores: [
+      "src/content-handlers/iiif/modules/uv-pdfcenterpanel-module/js/*.js",
+    ],
+  },
+  {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
       parser: tsParser,

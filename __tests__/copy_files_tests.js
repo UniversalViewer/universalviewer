@@ -4,9 +4,9 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { copyFiles } = require("../scripts/copy_files");
 
-// build-tsc copies the stylesheets and images that the compiled dist/cjs
-// modules import, keeping their paths under src/.
-const ASSET = /\.(svg|gif|png|less|css)$/;
+// build-tsc copies the stylesheets, images and plain JavaScript files that
+// the compiled dist/cjs modules import, keeping their paths under src/.
+const ASSET = /\.(svg|gif|png|less|css|js)$/;
 
 describe("copy-files", () => {
   let out;
@@ -20,7 +20,7 @@ describe("copy-files", () => {
     fs.rmSync(out, { recursive: true, force: true });
   });
 
-  it("copies every stylesheet and image in src unchanged", () => {
+  it("copies every stylesheet, image and JavaScript file in src unchanged", () => {
     const tracked = execFileSync("git", ["ls-files", "src"], {
       encoding: "utf8",
     })

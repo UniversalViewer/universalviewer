@@ -1,9 +1,10 @@
-// Copies the stylesheets and images under src/ into dist/cjs, keeping their
-// paths, for the CommonJS build (build-tsc).
+// Copies the stylesheets, images and plain JavaScript files under src/ into
+// dist/cjs, keeping their paths, for the CommonJS build (build-tsc). tsc
+// compiles only the TypeScript.
 const fs = require("fs");
 const path = require("path");
 
-const ASSET = /\.(svg|gif|png|less|css)$/;
+const ASSET = /\.(svg|gif|png|less|css|js)$/;
 
 const copyFiles = (srcDir, outDir) => {
   const outFromSrc = path.relative(srcDir, outDir);
