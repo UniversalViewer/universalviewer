@@ -6,6 +6,7 @@ const { version } = require("../package.json");
 const { BASE_URL } = require("../scripts/tests/testBaseUrl");
 const {
   waitForPdf,
+  waitForPlayerIcons,
   waitForScannedPdf,
 } = require("../scripts/tests/testViewer");
 
@@ -76,6 +77,23 @@ const CASES = [
       ).toBe(
         "https://fixtures.iiif.io/video/indiana/lunchroom_manners/high/lunchroom_manners_1024kb.mp4"
       );
+      await waitForPlayerIcons(page, [
+        "play",
+        "captions",
+        "mute",
+        "fullscreen",
+      ]);
+    },
+  ],
+  [
+    "audio",
+    "https://iiif.io/api/cookbook/recipe/0002-mvm-audio/manifest.json",
+    async (page) => {
+      await expectViewer(page, "mediaelement");
+      await page.waitForSelector(".mejs__container.mejs__audio", {
+        visible: true,
+      });
+      await waitForPlayerIcons(page, ["play", "mute"]);
     },
   ],
   [
@@ -185,11 +203,6 @@ describe("ESM build in the browser", () => {
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), write(dir));
-      // The player's icons, which UV looks for next to the page.
-      fs.copyFileSync(
-        require.resolve("mediaelement/build/mejs-controls.svg"),
-        path.join(dir, "mejs-controls.svg")
-      );
     }
 
     puppeteer = (await import("puppeteer")).default;

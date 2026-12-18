@@ -48,46 +48,6 @@ If your site sends a `Content-Security-Policy` header:
 - `script-src` must allow `'unsafe-eval'`, or PDFs won't open. UV's thumbnail list needs it.
 - Allow `blob:` in `worker-src` if you can. UV then reads PDFs in the background. Without it, PDFs still open, but the page may be slow to respond while a large one loads.
 
-## Audio and video icons
-
-The audio and video player's buttons use an image file, `mejs-controls.svg`. Import it so esbuild copies it into your build, then give UV its URL. This needs a UV release newer than 4.4.4.
-
-1. In your script, import the file and set the `iconSprite` option:
-
-   ```ts
-   import { init } from "universalviewer";
-   import "universalviewer/dist/esm/index.css";
-   import iconSprite from "universalviewer/dist/mejs-controls.svg";
-
-   const uv = init(container, { manifest: "https://…/manifest" });
-
-   uv.on("configure", ({ cb }) => {
-     cb({
-       modules: {
-         mediaElementCenterPanel: {
-           options: { iconSprite },
-         },
-       },
-     });
-   });
-   ```
-
-2. In your esbuild options, tell esbuild to copy `.svg` files:
-
-   ```js
-   loader: { ".svg": "file" },
-   ```
-
-3. If your HTML page isn't in the same folder as the bundle, also set `publicPath` to the bundle folder's URL. Otherwise the buttons are blank.
-
-   ```js
-   publicPath: "/assets",
-   ```
-
-If you use TypeScript, add `declare module "*.svg";` to a `.d.ts` file so it accepts the import.
-
-This example doesn't include these changes, as it opens images. To try them here, first run `npm run build` from the repository root, which writes `dist/mejs-controls.svg`. `npm run build-es` doesn't.
-
 ## Files
 
 - [`src/index.ts`](src/index.ts): creates the viewer. Change the `manifest` URL here to open a different IIIF manifest.
@@ -117,5 +77,3 @@ UV's ES module build includes all its dependencies, so a browser can also load i
   init(document.getElementById("uv"), { manifest: "https://…/manifest" });
 </script>
 ```
-
-For audio and video, also copy `dist/mejs-controls.svg` into the same folder as your HTML page, or set `iconSprite` to its URL.

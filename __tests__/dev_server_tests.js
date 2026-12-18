@@ -81,7 +81,6 @@ describe("Dev server", () => {
       "/uv.css",
       "/uv-iiif-config.json",
       "/iiif-collection.json",
-      "/mejs-controls.svg",
     ]) {
       expect([path, (await get(path)).status]).toEqual([path, 200]);
     }

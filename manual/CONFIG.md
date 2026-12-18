@@ -1165,8 +1165,8 @@ Specifies the default width for the panel or content.
 ##### iconSprite
 
 **Type**: `string`  
-**Default**: `mejs-controls.svg`  
-Specifies the URL of the spritesheet used by MediaElement.
+**Default**: `""`  
+Specifies the URL of an SVG file to use instead of the audio and video player's built-in icons. It needs a `<symbol>` with the same ID as each icon in MediaElement's [`mejs-controls.svg`](https://github.com/mediaelement/mediaelement/blob/master/build/mejs-controls.svg).
 
 ##### titleEnabled
 

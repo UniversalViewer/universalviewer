@@ -1,2 +1,4 @@
 # Written by scripts/generate_pdfjs_assets.js.
 src/content-handlers/iiif/modules/uv-pdfcenterpanel-module/js/*.js
+# Written by scripts/generate_mediaelement_icons.js.
+src/content-handlers/iiif/modules/uv-mediaelementcenterpanel-module/js/mejs-icons.js
