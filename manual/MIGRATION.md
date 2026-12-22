@@ -120,6 +120,28 @@ Paths are relative to `src/content-handlers/iiif/`.
 | Fractions of a second were dropped from a clip's times (`#t=`), e.g. a clip from 1.5 seconds into its file started at 1 second | AV | The canvas target's and the media's `#t=` start and end were read with `parseInt`. | They're read with `parseFloat`. (`#xywh=` values are still whole numbers.) `canvas-instance.ts` |
 | On small screens, opening one side panel while the other was still opening left both open | All | Panels decided whether to close, and which way to toggle, from `isExpanded`, which only changes when the animation finishes, so an opening panel counted as closed. | Those checks use the `open` class, set as soon as `toggle()` starts. See [If you extend UV's panels](#if-you-extend-uvs-panels). `modules/uv-shared-module/BaseExpandPanel.ts`, `LeftPanel.ts`, `RightPanel.ts` |
 | Pressing two buttons in quick succession while the viewer was busy dropped the first press | All | UV's `$.fn.on` override delays a handler when the last argument is a number (`onPressed`, `checkboxButton` and `onEnter` pass `0`), and every binding shared one timer, so a second press anywhere cancelled the first. | Each binding has its own timer. A host page that uses UV's jQuery and passes a number as the last argument to `.on()` now gets a separate delay per binding. `JQueryPlugins.ts` |
+| A small video player fetched an HLS stream's largest version, not the one its size needs | Both | hls.js chooses a stream's version by measuring the video. The AV player hides its video until the media is ready, so hls.js had no size to go by and fetched the largest. The MediaElement player started loading before it was fitted to the center panel, so hls.js measured it at the page's width. | While the AV player's video is hidden, hls.js gets the size it will be shown at (as the video's `width` and `height` attributes) and buffers only 1 second ahead; once the video is shown, hls.js measures it and buffers as usual. The MediaElement player is fitted to the center panel before it starts loading. Audio is unaffected. In the AV player, if the layout changes before the video is shown (e.g. the left panel opens), hls.js may fetch one segment of a larger version first. `modules/uv-shared-module/StreamingLibraries.ts`, `canvas-instance.ts`, `MediaElementCenterPanel.ts` |
+
+
+
+## IIIF Cookbook Recipes with Regression Coverage
+
+| IIIF Cookbook Recipe | Link |
+|---|---|
+| Simplest Manifest | [0001](https://iiif.io/api/cookbook/recipe/0001-mvm-image/manifest.json) |
+| Simple Audio | [0002](https://iiif.io/api/cookbook/recipe/0002-mvm-audio/manifest.json) |
+| Simple Video | [0003](https://iiif.io/api/cookbook/recipe/0003-mvm-video/manifest.json) |
+| Book (paged behavior) | [0011](https://iiif.io/api/cookbook/recipe/0011-book-3-behavior/) |
+| Load Preview Image Before Main Content | [0013](https://iiif.io/api/cookbook/recipe/0013-placeholderCanvas/manifest.json) |
+| Audio with Image | [0014](https://iiif.io/api/cookbook/recipe/0014-accompanyingcanvas/manifest.json) |
+| Providing Access to Transcript Files of A/V Content (rendering) | [0017](https://iiif.io/api/cookbook/recipe/0017-transcription-av/manifest.json) |
+| Table of Contents for A/V Content | [0026](https://iiif.io/api/cookbook/recipe/0026-toc-opera/manifest.json) |
+| Multiple Volumes (nested ranges) | [0031](https://iiif.io/api/cookbook/recipe/0031-bound-multivolume/manifest.json) |
+| Table of Contents for Multiple A/V Files on a Single Canvas | [0064](https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json) |
+| Caption and Subtitle Files in Multiple Languages with Video Content | [0074](https://iiif.io/api/cookbook/recipe/0074-multiple-language-captions/manifest.json) |
+| Using Caption Files with Video Content | [0219](https://iiif.io/api/cookbook/recipe/0219-using-caption-file/manifest.json) |
+| Simple 3D | [0608](https://iiif.io/api/cookbook/recipe/0608-mvm-3d/manifest.json) |
+
 
 ---
 

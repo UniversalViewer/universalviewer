@@ -96,9 +96,52 @@ const attachSource = (media: HTMLMediaElement, source: string): Detach => {
   };
 };
 
+// How much media hls.js buffers ahead, in seconds, while its media element is
+// hidden: enough to start (for loadedmetadata), little enough that a variant
+// chosen by an estimated size costs at most about one segment.
+export const HIDDEN_BUFFER_SECONDS = 1;
+
+// The variant hls.js should cap a hidden media element to: by its width and
+// height attributes (the size it will be shown at, as the AV component
+// estimates it), the smallest variant at least as big, or the largest, as
+// hls.js chooses for an element it can measure. Undefined without a size.
+export const capForSize = (
+  levels: { width: number; height: number }[],
+  width: number,
+  height: number
+): number | undefined => {
+  const size = Math.max(width, height);
+  if (!size || levels.length < 2) {
+    return undefined;
+  }
+  const fits = levels.findIndex(
+    (level) => level.width >= size || level.height >= size
+  );
+  return fits >= 0 ? fits : levels.length - 1;
+};
+
+// Calls shown once a hidden media element is shown (has a size). Returns a
+// function that stops waiting.
+const whenShown = (media: HTMLMediaElement, shown: () => void) => {
+  const observer = new ResizeObserver((entries) => {
+    const { width, height } = entries[entries.length - 1].contentRect;
+    if (width > 0 && height > 0) {
+      observer.disconnect();
+      shown();
+    }
+  });
+  observer.observe(media);
+  return () => observer.disconnect();
+};
+
 // Plays an HLS stream in a media element: with the browser's own HLS player
 // ("native") or hls.js, as asked; by default the first way hlsWays gives.
-// hls.js only fetches renditions the player is big enough to show.
+// hls.js only fetches renditions the player is big enough to show, measuring
+// the element. It can't measure a hidden element (as the AV component's are
+// until their media is ready), and would fetch the largest. So while it's
+// hidden, hls.js is capped by the size it will be shown at (its width and
+// height attributes) and buffers only enough to start; once it's shown,
+// hls.js measures it, and buffers as usual.
 // withCredentials sends cookies with its requests (for adaptive auth).
 export const attachHls = async (
   media: HTMLMediaElement,
@@ -111,8 +154,18 @@ export const attachHls = async (
     return attachSource(media, source);
   }
   const Hls = await loadHls();
+  // Only a video is shown: browsers never show an audio element without
+  // controls (as the AV component's are), and it has no size to cap by.
+  const hidden =
+    media.nodeName === "VIDEO" && media.getBoundingClientRect().width === 0;
   const hls = new Hls({
     capLevelToPlayerSize: true,
+    ...(hidden
+      ? {
+          maxBufferLength: HIDDEN_BUFFER_SECONDS,
+          maxMaxBufferLength: HIDDEN_BUFFER_SECONDS,
+        }
+      : {}),
     ...(withCredentials
       ? {
           xhrSetup: (xhr: XMLHttpRequest) => {
@@ -131,7 +184,34 @@ export const attachHls = async (
   });
   hls.loadSource(source);
   hls.attachMedia(media);
-  return () => hls.destroy();
+  if (!hidden) {
+    return () => hls.destroy();
+  }
+  hls.on(Hls.Events.MANIFEST_PARSED, () => {
+    const cap = capForSize(
+      hls.levels,
+      Number(media.getAttribute("width")) || 0,
+      Number(media.getAttribute("height")) || 0
+    );
+    if (cap !== undefined) {
+      hls.autoLevelCapping = cap;
+    }
+  });
+  // After attachMedia, which starts hls.js's own watch on the element's size,
+  // so once it's shown hls.js caps to its real size before buffering more.
+  const stopWaiting = whenShown(media, () => {
+    // hls.js has capped to the element's real size by now, but would load one
+    // more segment of the variant it's on; this switches at once.
+    if (hls.autoLevelCapping >= 0 && hls.loadLevel > hls.autoLevelCapping) {
+      hls.nextAutoLevel = hls.autoLevelCapping;
+    }
+    hls.config.maxBufferLength = Hls.DefaultConfig.maxBufferLength;
+    hls.config.maxMaxBufferLength = Hls.DefaultConfig.maxMaxBufferLength;
+  });
+  return () => {
+    stopWaiting();
+    hls.destroy();
+  };
 };
 
 // dash.js 2.x's error event, which it fires for every error, fatal or not.

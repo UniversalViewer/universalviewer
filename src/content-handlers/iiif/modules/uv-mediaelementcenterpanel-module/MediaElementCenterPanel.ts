@@ -288,6 +288,9 @@ export class MediaElementCenterPanel extends CenterPanel<
       this.appendMediaSources(firstSources);
 
       this.$container.append(this.$media);
+      // Fitted to the center panel before the player starts loading, so hls.js
+      // chooses its first variant by the player's size, not the page's.
+      this.resize();
       if (attempts.length) {
         this._letPlay(
           this.$media[0] as HTMLMediaElement,
@@ -393,6 +396,8 @@ export class MediaElementCenterPanel extends CenterPanel<
       this.appendMediaSources(firstSources);
 
       this.$container.append(this.$media);
+      // Fitted before the player starts loading (see the video player above).
+      this.resize();
       if (attempts.length) {
         this._letPlay(
           this.$media[0] as HTMLMediaElement,

@@ -1463,6 +1463,17 @@ export class CanvasInstance extends BaseComponent {
     if (versions.length && versions[0].via === "dash") {
       $mediaElement.attr("data-dashjs-player", "");
     }
+    // The size it will be shown at, in pixels, as its width and height
+    // attributes (its style, set below, still sizes it). The player is hidden
+    // until its media is ready, so these are all hls.js can go by meanwhile
+    // (see attachHls).
+    const canvasSize = this._expectedCanvasContainerSize();
+    if (canvasSize) {
+      $mediaElement.attr({
+        width: Math.round((canvasSize.width * data.width) / 100),
+        height: Math.round((canvasSize.height * data.height) / 100),
+      });
+    }
     this._detachMedia.push(
       playVersionsInTurn(
         media,
@@ -2409,6 +2420,31 @@ export class CanvasInstance extends BaseComponent {
         this._isStalled = aBoolean;
       }
     }
+  }
+
+  // The canvas container's size, as _resize will make it once the player is
+  // shown, from the player's parent: its full width, and its height less the
+  // options' (or half its height, where the player is halved). The options are
+  // hidden with the player, so their height isn't counted: the estimate is
+  // at most a little tall. Undefined if the parent isn't laid out either. UV's
+  // layout can still change before the player is shown (e.g. as its left
+  // panel opens), so it's an estimate.
+  private _expectedCanvasContainerSize():
+    | { width: number; height: number }
+    | undefined {
+    if (!this.$playerElement) {
+      return undefined;
+    }
+    const $parent = this.$playerElement.parent();
+    const width = $parent.width();
+    const height = $parent.height();
+    if (!width || !height) {
+      return undefined;
+    }
+    const halved =
+      this._data.halveAtWidth !== undefined && width < this._data.halveAtWidth;
+    const options = this._$optionsContainer.height() || 0;
+    return { width, height: halved ? height / 2 : height - options };
   }
 
   resizeTimeout = -1;
