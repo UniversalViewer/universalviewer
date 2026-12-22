@@ -114,6 +114,7 @@ const variableContentReadsIn = (files: string[]): string[] =>
 // in that language, not because they're untranslated.
 const SAME_AS_ENGLISH: Record<string, string[]> = {
   "cy-GB": ["$logo"],
+  "de-DE": ["$download", "$logo", "$pause"],
   "fr-FR": [
     "$attribution",
     "$audioVolume",

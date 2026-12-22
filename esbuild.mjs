@@ -7,15 +7,6 @@ import LessPluginCleanCSS from "less-plugin-clean-css";
 
 const pkg = JSON.parse(fs.readFileSync("./package.json").toString());
 
-// These are NPM packages that don't work with external bundlers without configuration.
-// To avoid confusion, this will ensure they are included in the ESM bundle.
-const bundledPackages = [
-  "jquery",
-  "jsviews",
-  "xss",
-  "@iiif/vocabulary"
-];
-
 // This plugin will ensure that mediaelement css is loaded correctly. It's currently using a webpack specific
 // format.
 let resolveMediaElement = {
@@ -43,11 +34,14 @@ async function main() {
     format: "esm",
     globalName: "UV",
     minify: true,
-    external: [
-      ...Object.keys(pkg.dependencies).filter(
-        (t) => t.indexOf(bundledPackages) !== -1
-      ),
-    ],
+    // Every dependency is bundled (there's no "external"), so dist/esm also
+    // works in a browser without a bundler.
+    define: {
+      "process.env.PACKAGE_VERSION": JSON.stringify(pkg.version),
+      // Only pdf.js mentions this, and it isn't used in a browser. Left in, it
+      // makes esbuild warn implementations that bundle UV as a plain script.
+      "import.meta.url": "undefined",
+    },
     plugins: [
       resolveMediaElement,
       lessLoader({

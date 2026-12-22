@@ -158,15 +158,64 @@ const waitUntilStill = async (page, element) => {
   }
 };
 
+// Waits for pdf.js to draw something in each of the page's parts, which are
+// equal horizontal bands. pdf.js paints the page white first, and leaves an
+// image it can't decode white, so only pixels that aren't white count.
+const waitForPdf = (page, parts = 1) =>
+  page.waitForFunction(
+    (count) => {
+      const canvas = document.querySelector(".pdfContainer canvas");
+      if (!canvas || !canvas.width || !canvas.height) return false;
+      const height = Math.floor(canvas.height / count);
+      return Array.from({ length: count }, (_, part) =>
+        canvas
+          .getContext("2d")
+          .getImageData(0, part * height, canvas.width, height)
+      ).every(({ data }) => {
+        for (let i = 0; i < data.length; i += 4) {
+          const isWhite =
+            data[i] === 255 && data[i + 1] === 255 && data[i + 2] === 255;
+          if (data[i + 3] > 0 && !isWhite) return true;
+        }
+        return false;
+      });
+    },
+    {},
+    parts
+  );
+
+// Waits for the mediaelement player to draw these icons on its buttons, such
+// as "play". An icon whose shape can't be found still has its <svg>, but
+// nothing in it to measure.
+const waitForPlayerIcons = (page, icons) =>
+  page.waitForFunction(
+    (names) =>
+      names.every((name) => {
+        const use = document.querySelector(
+          `.mejs__controls .mejs__icon-${name} use`
+        );
+        return use && use.getBBox().width > 0;
+      }),
+    {},
+    icons
+  );
+
+// pdf-fixture-4-scan.pdf has one image in each third of its page: JPEG 2000,
+// CCITT fax and JBIG2.
+const waitForScannedPdf = (page) => waitForPdf(page, 3);
+
 module.exports = {
   afterDoubleClickDebounce,
   annotationTargets,
   applyConfig,
   waitForAnnotationOn,
-  waitForOneUp,
   closeAttribution,
   doubleClickViewer,
   expectPanelTitle,
   viewerUrl,
+  waitForOneUp,
+  waitForPdf,
+  waitForPlayerIcons,
+  waitForScannedPdf,
   waitUntilStill,
 };

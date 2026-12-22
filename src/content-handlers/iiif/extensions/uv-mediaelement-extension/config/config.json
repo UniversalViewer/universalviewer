@@ -171,7 +171,7 @@
         "defaultWidth": 560,
         "hideMediaError": false,
         "hideVolumeOnTouchDevices": false,
-        "iconSprite": "mejs-controls.svg",
+        "iconSprite": "",
         "titleEnabled": true,
         "subtitleEnabled": true,
         "mostSpecificRequiredStatement": true,
@@ -387,6 +387,10 @@
       {
         "name": "cy-GB",
         "label": "Cymraeg"
+      },
+      {
+        "name": "de-DE",
+        "label": "Deutsch (DE)"
       },
       {
         "name": "en-GB",

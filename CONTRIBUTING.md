@@ -59,11 +59,11 @@ For more in-depth information on the application structure please see the [manua
 Before commiting your changes make sure tests are passing:
 
 ```
-npm run build
+npm run build-all
 npm test
 ```
 
-> Note: the test suite runs its own server on port 4444 for browser-based testing; be sure that you have built the latest code (e.g. using `npm run build`) before running tests to ensure that you are testing the right changes.
+> Note: the test suite runs its own server on port 4444 for browser-based testing; be sure that you have built the latest code (using `npm run build-all`) before running tests to ensure that you are testing the right changes. To start from a clean build, delete both `dist` and `buildcache` first: if only `dist` is deleted, TypeScript treats its output as up to date and doesn't write it again.
 
 > Tests are written using [Jest](https://jestjs.io/)
 

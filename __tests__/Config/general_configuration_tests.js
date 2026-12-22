@@ -1,13 +1,16 @@
 let puppeteer;
+const fs = require("fs");
+const path = require("path");
 const { BASE_URL } = require("../../scripts/tests/testBaseUrl");
 const {
   afterDoubleClickDebounce,
   annotationTargets,
   applyConfig,
   waitForAnnotationOn,
-  waitForOneUp,
   doubleClickViewer,
   viewerUrl,
+  waitForOneUp,
+  waitForPlayerIcons,
 } = require("../../scripts/tests/testViewer");
 
 // Local paged book of static images, with ranges for the Index tab. Modelled
@@ -149,6 +152,62 @@ describe("Configuration options", () => {
       await afterDoubleClickDebounce(page);
 
       expect(await annotationTargets(page)).toEqual([]);
+    });
+  });
+
+  // UV draws the audio and video player's buttons with its own icons unless
+  // iconSprite names another file.
+  describe("iconSprite", () => {
+    const CUSTOM_ICONS = "custom-icons.svg";
+    // The test server serves dist/, so this is next to the examples page.
+    const customIconsFile = path.resolve(__dirname, "../../dist", CUSTOM_ICONS);
+
+    const iconFiles = () =>
+      page.$$eval(".mejs__controls use", (uses) => [
+        ...new Set(
+          uses.map((use) => use.getAttribute("xlink:href").split("#")[0])
+        ),
+      ]);
+
+    beforeAll(() => {
+      fs.copyFileSync(
+        require.resolve("mediaelement/build/mejs-controls.svg"),
+        customIconsFile
+      );
+    });
+
+    afterAll(() => {
+      fs.rmSync(customIconsFile, { force: true });
+    });
+
+    beforeEach(async () => {
+      page = await browser.newPage();
+    });
+
+    it.each([
+      ["video", `${BASE_URL}/test-fixtures/captioned-video-manifest.json`],
+      [
+        "audio",
+        "https://iiif.io/api/cookbook/recipe/0002-mvm-audio/manifest.json",
+      ],
+    ])("draws the icons from that file for %s", async (type, manifest) => {
+      await page.goto(viewerUrl(manifest));
+      await page.waitForSelector(`.mejs__container.mejs__${type}`);
+      await waitForPlayerIcons(page, ["play", "mute"]);
+      expect(await iconFiles()).toEqual([""]);
+
+      await applyCustomConfig({
+        modules: {
+          mediaElementCenterPanel: { options: { iconSprite: CUSTOM_ICONS } },
+        },
+      });
+
+      // Wait for the viewer to create the player again.
+      await page.waitForSelector(
+        `.mejs__${type} .mejs__controls use[*|href^="${CUSTOM_ICONS}#"]`
+      );
+      await waitForPlayerIcons(page, ["play", "mute"]);
+      expect(await iconFiles()).toEqual([CUSTOM_ICONS]);
     });
   });
 });

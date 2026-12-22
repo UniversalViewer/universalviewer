@@ -15,6 +15,7 @@ import {
 import "mediaelement/build/mediaelement-and-player";
 import "mediaelement/build/mediaelementplayer.min.css";
 import "./js/source-chooser-fixed.js";
+import mejsIcons from "./js/mejs-icons";
 import "mediaelement-plugins/dist/source-chooser/source-chooser.css";
 import { TFragment } from "../uv-shared-module/TFragment";
 import { Events } from "../../../../Events";
@@ -156,6 +157,12 @@ export class MediaElementCenterPanel extends CenterPanel<
 
     this.$container = $('<div class="container"></div>');
     this.$wrapper.append(this.$container);
+
+    // The player's buttons look up their icons by ID, in the iconSprite file
+    // or, if it isn't set, in the page.
+    if (!this.config.options.iconSprite) {
+      this.$wrapper.append($("<div hidden></div>").html(mejsIcons.content));
+    }
 
     this.title = this.extension.helper.getLabel();
   }
@@ -397,6 +404,7 @@ export class MediaElementCenterPanel extends CenterPanel<
       this.player = new MediaElementPlayer(this.$media[0], {
         ...this._controlOptions(attempts[0]),
         ...chooserOptions,
+        iconSprite: this.config.options.iconSprite,
         poster: poster,
         defaultAudioWidth: "auto",
         features: [

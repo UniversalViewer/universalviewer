@@ -29,9 +29,9 @@ These install-time warnings came from UV 4.4.x and are gone in 4.5:
 
 UV 4.5 also no longer installs `happy-dom`, which `@iiif/iiif-av-component` pulled in. It had critical advisories, including GHSA-96g7-g7g9-jxw8 and GHSA-37j7-fg3j-429f.
 
-## PDF viewer: pdf.js runs with eval disabled
+## PDF viewer: pdf.js runs with patched version
 
-UV's PDF viewer loads pdf.js 3.11.174 from cdnjs when `usePdfJs` is on, which is the default. That version is affected by CVE-2024-4367 (GHSA-wgrm-67xf-hhpq, high): with pdf.js's default settings, opening a malicious PDF can run attacker-controlled JavaScript in the page that hosts UV. UV 4.5 opens PDFs with `isEvalSupported: false`, the advisory's workaround, so you don't need to change anything. Upgrading pdf.js itself to a patched version (4.2.67 or later) is planned for v5.
+UV's PDF viewer loads pdf.js 6.5.438 when `usePdfJs` is on, which is the default. UV pre 4.5 version is affected by CVE-2024-4367 (GHSA-wgrm-67xf-hhpq, high): with pdf.js's default settings, opening a malicious PDF can run attacker-controlled JavaScript in the page that hosts UV. UV 4.5 opens PDFs with latest package that includes the advisory's workaround, so you don't need to change anything.
 
 ## Still needed in 4.5: `xmldom`
 

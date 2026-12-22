@@ -39,6 +39,15 @@ Then open http://localhost:3001.
 - `npm start` rebuilds when `src/` changes and reloads the page.
 - `npm run build` builds once. It also starts the server, so it keeps running until you stop it with Ctrl+C.
 
+## PDFs
+
+PDFs need no setup. UV includes [PDF.js](https://mozilla.github.io/pdf.js/) and everything it uses, and loads it when someone opens a PDF.
+
+If your site sends a `Content-Security-Policy` header:
+
+- `script-src` must allow `'unsafe-eval'`, or PDFs won't open. UV's thumbnail list needs it.
+- Allow `blob:` in `worker-src` if you can. UV then reads PDFs in the background. Without it, PDFs still open, but the page may be slow to respond while a large one loads.
+
 ## Files
 
 - [`src/index.ts`](src/index.ts): creates the viewer. Change the `manifest` URL here to open a different IIIF manifest.
@@ -54,3 +63,17 @@ npm install universalviewer
 ```
 
 The same two imports, `universalviewer` and `universalviewer/dist/esm/index.css`, then work in your own esbuild setup.
+
+## Using UV without a bundler
+
+UV's ES module build includes all its dependencies, so a browser can also load it directly. Serve the whole `dist/esm` folder, for example at `/uv/`:
+
+```html
+<link rel="stylesheet" href="/uv/index.css" />
+<div id="uv" style="height: 600px"></div>
+<script type="module">
+  import { init } from "/uv/index.js";
+
+  init(document.getElementById("uv"), { manifest: "https://…/manifest" });
+</script>
+```

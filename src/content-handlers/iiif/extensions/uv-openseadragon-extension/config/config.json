@@ -364,6 +364,7 @@
         "controlsFadeLength": 250,
         "defaultZoomLevel": 0,
         "doubleClickAnnotationEnabled": false,
+        "drawer": "canvas",
         "immediateRender": false,
         "maxZoomPixelRatio": 1.25,
         "mostSpecificRequiredStatement": true,
@@ -596,6 +597,10 @@
       {
         "name": "cy-GB",
         "label": "Cymraeg"
+      },
+      {
+        "name": "de-DE",
+        "label": "Deutsch (DE)"
       },
       {
         "name": "en-GB",
