@@ -100,13 +100,13 @@
 @btn-default-bg: @gray;
 @btn-default-border: @gray;
 
-@btn-primary-color: #fff;
-@btn-primary-bg: #095666; // 8.3 contrast with white text
+@btn-primary-color: #000;
+@btn-primary-bg: @brand-primary-light; // 8.3 contrast with white text
 @btn-primary-border: @btn-primary-bg;
 
 // Highlighted text in text boxes
-@selection-color: @btn-primary-color;
-@selection-bg: @btn-primary-bg;
+@selection-color: @btn-default-color;
+@selection-bg: darken(@brand-primary, 25%);
 
 @btn-secondary-color: #fff;
 @btn-secondary-bg: @brand-secondary;
