@@ -68,6 +68,7 @@
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.0",
     "async": "0.9.0",
+    "axe-core": "^4.14.1",
     "chai": "5.1.2",
     "clean-css": "^5.2.2",
     "copy-webpack-plugin": "^14.0.0",
