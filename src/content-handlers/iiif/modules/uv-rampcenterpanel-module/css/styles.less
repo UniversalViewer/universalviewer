@@ -35,3 +35,17 @@
 .ramp-player-scope .ramp--media_player > div:has(> .vjs-waveform-container) > .video-js {
   margin-top: auto;
 }
+
+.ramp-player-scope .ramp--media_player > div:has(> .video-js.vjs-audio-only-mode) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ramp-player-scope .video-js.vjs-audio-only-mode {
+  margin-top: auto;  
+}
+
+.ramp-player-scope .vjs-fullscreen-control {
+  display: none !important;
+}
