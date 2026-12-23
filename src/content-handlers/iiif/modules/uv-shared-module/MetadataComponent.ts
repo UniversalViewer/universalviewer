@@ -174,6 +174,37 @@ export class MetadataComponent extends BaseComponent {
     };
   }
 
+  // In Presentation 3 logos belong to providers, but the "logo" item that
+  // Manifold builds only includes the first of them.
+  private _showAllProviderLogos(helper: any): void {
+    const manifest = helper.manifest;
+
+    // a Presentation 2 logo belongs to the manifest itself
+    if (manifest.getProperty("logo")) {
+      return;
+    }
+
+    const logos: string[] = []
+      .concat(manifest.getProperty("provider") || [])
+      .flatMap((provider: any) => [].concat(provider?.logo || []))
+      .map((logo: any) =>
+        typeof logo === "string" ? logo : logo?.id || logo?.["@id"]
+      )
+      .filter(Boolean);
+
+    // Manifold adds its item last, after any metadata that is also labelled "logo"
+    const logoItem: IMetadataItem | undefined = this._getManifestGroup()
+      .items.filter((item) => item.isRootLevel && item.getLabel() === "logo")
+      .pop();
+
+    if (logoItem && logos.length > 1) {
+      logoItem.parse({
+        label: "logo",
+        value: logos.map((src) => `<img alt="logo" src="${src}"/>`),
+      });
+    }
+  }
+
   private _getManifestGroup(): MetadataGroup {
     return this._metadataGroups.filter((x) => x.resource.isManifest())[0];
   }
@@ -196,6 +227,7 @@ export class MetadataComponent extends BaseComponent {
     } as MetadataOptions;
 
     this._metadataGroups = this._data.helper.getMetadata(options);
+    this._showAllProviderLogos(this._data.helper);
 
     if (this._data.manifestDisplayOrder) {
       const manifestGroup: MetadataGroup = this._getManifestGroup();

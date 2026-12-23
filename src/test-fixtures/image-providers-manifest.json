@@ -1,0 +1,79 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/image-providers-manifest.json",
+  "type": "Manifest",
+  "label": {
+    "en": ["Two providers with logos (e2e test fixture)"]
+  },
+  "provider": [
+    {
+      "id": "https://example.org/first-provider",
+      "type": "Agent",
+      "label": {
+        "en": ["First provider"]
+      },
+      "logo": [
+        {
+          "id": "http://localhost:4444/test-fixtures/image-fixture-1-euclid-page-thumb.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "https://example.org/second-provider",
+      "type": "Agent",
+      "label": {
+        "en": ["Second provider"]
+      },
+      "logo": [
+        {
+          "id": "http://localhost:4444/test-fixtures/image-fixture-2-euclid-papyrus-thumb.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "http://localhost:4444/test-fixtures/image-providers-manifest.json/canvas/p1",
+      "type": "Canvas",
+      "label": {
+        "en": ["Euclid's Elements, Book II"]
+      },
+      "width": 1236,
+      "height": 1600,
+      "thumbnail": [
+        {
+          "id": "http://localhost:4444/test-fixtures/image-fixture-1-euclid-page-thumb.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 90,
+          "height": 117
+        }
+      ],
+      "items": [
+        {
+          "id": "http://localhost:4444/test-fixtures/image-providers-manifest.json/canvas/p1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://localhost:4444/test-fixtures/image-providers-manifest.json/canvas/p1/page/annotation",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "http://localhost:4444/test-fixtures/image-fixture-1-euclid-page.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 1236,
+                "height": 1600
+              },
+              "target": "http://localhost:4444/test-fixtures/image-providers-manifest.json/canvas/p1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
