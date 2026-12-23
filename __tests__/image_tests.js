@@ -514,5 +514,23 @@ describe("Universal Viewer", () => {
       await page.waitForSelector(moreInfoExpandBtn, { visible: true });
       await page.waitForSelector(moreInfoHeader, { hidden: true });
     });
+
+    it("shows the logo of every provider", async () => {
+      await openFreshViewer(
+        `${BASE_URL}/test-fixtures/image-providers-manifest.json`
+      );
+      await page.waitForSelector(moreInfoExpandBtn, { visible: true });
+      await page.click(moreInfoExpandBtn);
+      await page.waitForSelector('.rightPanel img[alt="logo"]');
+
+      const logos = await page.$$eval('.rightPanel img[alt="logo"]', (imgs) =>
+        imgs.map((img) => img.getAttribute("src"))
+      );
+
+      expect(logos).toEqual([
+        `${BASE_URL}/test-fixtures/image-fixture-1-euclid-page-thumb.jpg`,
+        `${BASE_URL}/test-fixtures/image-fixture-2-euclid-papyrus-thumb.jpg`,
+      ]);
+    });
   });
 });
