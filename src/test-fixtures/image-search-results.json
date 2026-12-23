@@ -1,0 +1,47 @@
+{
+  "@context": "http://iiif.io/api/search/1/context.json",
+  "@id": "http://localhost:4444/test-fixtures/image-search-results.json",
+  "@type": "sc:AnnotationList",
+  "resources": [
+    {
+      "@id": "http://localhost:4444/test-fixtures/image-search-results.json/annotation/1",
+      "@type": "oa:Annotation",
+      "motivation": "sc:painting",
+      "resource": {
+        "@type": "cnt:ContentAsText",
+        "chars": "A result with a rect"
+      },
+      "on": "http://localhost:4444/test-fixtures/image-search-manifest.json/canvas/p1#xywh=100,100,300,200"
+    },
+    {
+      "@id": "http://localhost:4444/test-fixtures/image-search-results.json/annotation/2",
+      "@type": "oa:Annotation",
+      "motivation": "sc:painting",
+      "resource": {
+        "@type": "cnt:ContentAsText",
+        "chars": "A result for the whole canvas"
+      },
+      "on": "http://localhost:4444/test-fixtures/image-search-manifest.json/canvas/p1"
+    },
+    {
+      "@id": "http://localhost:4444/test-fixtures/image-search-results.json/annotation/3",
+      "@type": "oa:Annotation",
+      "motivation": "sc:painting",
+      "resource": {
+        "@type": "cnt:ContentAsText",
+        "chars": "Another result for the whole canvas"
+      },
+      "on": "http://localhost:4444/test-fixtures/image-search-manifest.json/canvas/p2"
+    },
+    {
+      "@id": "http://localhost:4444/test-fixtures/image-search-results.json/annotation/4",
+      "@type": "oa:Annotation",
+      "motivation": "sc:painting",
+      "resource": {
+        "@type": "cnt:ContentAsText",
+        "chars": "A result with a time fragment"
+      },
+      "on": "http://localhost:4444/test-fixtures/image-search-manifest.json/canvas/p2#t=5"
+    }
+  ]
+}

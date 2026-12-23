@@ -25,6 +25,11 @@ const IMAGE_BOOK_MANIFEST = `${BASE_URL}/test-fixtures/image-paged-book-manifest
 // https://iiif.io/api/cookbook/recipe/0011-book-3-behavior/
 const IMAGE_INDIVIDUALS_MANIFEST = `${BASE_URL}/test-fixtures/image-individuals-manifest.json`;
 
+// Static images with a Content Search service. The service is a static file,
+// so every search has the same results: one with a rect, two for a whole
+// canvas and one with a time fragment.
+const IMAGE_SEARCH_MANIFEST = `${BASE_URL}/test-fixtures/image-search-manifest.json`;
+
 describe("Universal Viewer", () => {
   let browser;
   let page;
@@ -486,6 +491,44 @@ describe("Universal Viewer", () => {
 
       await page.waitForSelector(contentExpandBtn, { visible: true });
       await page.waitForSelector(".leftPanel .tabs", { hidden: true });
+    });
+  });
+
+  describe("search", () => {
+    beforeEach(async () => {
+      // The content panel tests save a collapsed panel, which has no thumbs.
+      await page.evaluate(() => localStorage.clear());
+      await openFreshViewer(IMAGE_SEARCH_MANIFEST);
+    });
+
+    it("shows results that have no rect to draw", async () => {
+      // Wide enough for the desktop footer, which has the search box.
+      await page.setViewport({ width: 1280, height: 800 });
+      await page.waitForSelector(".footerPanel .searchText", { visible: true });
+      await page.waitForSelector(".thumb", { visible: true });
+      await page.type(".footerPanel .searchText", "result");
+      await page.click(".footerPanel .searchButton");
+
+      // Both canvases have results, and only the first has a rect.
+      await page.waitForFunction(
+        () =>
+          document.querySelectorAll(".footerPanel .searchResultPlacemarker")
+            .length === 2
+      );
+      await page.waitForSelector(".annotationRect");
+      const rects = await page.$$(".annotationRect");
+      expect(rects).toHaveLength(1);
+
+      const thumbResults = await page.$$eval(".thumb .searchResults", (els) =>
+        els.map((el) => el.textContent)
+      );
+      expect(thumbResults).toEqual(["1", "1"]);
+
+      await page.click(".footerPanel .nextResult");
+      await waitForCanvasValue(page, 1);
+      await page.waitForFunction(
+        () => !document.querySelector(".annotationRect")
+      );
     });
   });
 
