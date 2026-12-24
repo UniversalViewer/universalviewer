@@ -25,6 +25,10 @@ const IMAGE_BOOK_MANIFEST = `${BASE_URL}/test-fixtures/image-paged-book-manifest
 // https://iiif.io/api/cookbook/recipe/0011-book-3-behavior/
 const IMAGE_INDIVIDUALS_MANIFEST = `${BASE_URL}/test-fixtures/image-individuals-manifest.json`;
 
+// A collection of the two manifests above, each with a navDate, so the Index
+// tab can group them by date. The paged book comes second.
+const IMAGE_COLLECTION = `${BASE_URL}/test-fixtures/image-collection.json`;
+
 describe("Universal Viewer", () => {
   let browser;
   let page;
@@ -476,6 +480,67 @@ describe("Universal Viewer", () => {
           el.classList.contains("on")
         )
       ).toBe(false);
+    });
+
+    it("reloads the open manifest when it is selected again by date", async () => {
+      const title = ".centerPanel h1.title";
+
+      // Selects a manifest in the date tree and returns the title of the
+      // manifest that opens.
+      const selectByDate = async (date) => {
+        await page.waitForSelector(contentIndexTab, { visible: true });
+        await page.click(contentIndexTab);
+        await page.waitForSelector(".leftPanel .treeView", { visible: true });
+        await page.evaluate(() => {
+          [...document.querySelectorAll(".leftPanel .treeView .btn")]
+            .find((btn) => btn.textContent.trim() === "date")
+            .click();
+        });
+
+        // Selecting a manifest rebuilds the viewer, so mark the current title
+        // to tell it from the new one.
+        await page.waitForSelector(title);
+        await page.$eval(title, (el) => el.setAttribute("data-old", ""));
+
+        // Expand the decades, years and months until the date shows.
+        await page.waitForFunction(
+          (text) => {
+            const tree = document.querySelector(".iiif-tree-component");
+            const link = [...tree.querySelectorAll("a")].find((a) =>
+              a.textContent.includes(text)
+            );
+            if (link) {
+              link.click();
+              return true;
+            }
+            tree
+              .querySelectorAll(".toggle:not(.expanded)")
+              .forEach((toggle) => toggle.click());
+            return false;
+          },
+          { polling: 100 },
+          date
+        );
+
+        const newTitle = await page.waitForFunction(
+          (sel) =>
+            document
+              .querySelector(`${sel}:not([data-old])`)
+              ?.textContent.trim(),
+          {},
+          title
+        );
+        return newTitle.jsonValue();
+      };
+
+      await openFreshViewer(IMAGE_COLLECTION);
+
+      expect(await selectByDate("Jun 15 1898")).toBe(
+        "Paged book of images (e2e test fixture)"
+      );
+      expect(await selectByDate("Jun 15 1898")).toBe(
+        "Paged book of images (e2e test fixture)"
+      );
     });
 
     it("can collapse content", async () => {

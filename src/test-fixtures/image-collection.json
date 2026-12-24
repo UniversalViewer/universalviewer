@@ -1,0 +1,31 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/image-collection.json",
+  "type": "Collection",
+  "label": {
+    "en": ["Dated image manifests (e2e test fixture)"]
+  },
+  "summary": {
+    "en": [
+      "The two static image manifests as a collection with navDate, so the Index tab can group them by date. The second one has ranges."
+    ]
+  },
+  "items": [
+    {
+      "id": "http://localhost:4444/test-fixtures/image-individuals-manifest.json",
+      "type": "Manifest",
+      "label": {
+        "en": ["Individual images (e2e test fixture)"]
+      },
+      "navDate": "1897-06-15T12:00:00Z"
+    },
+    {
+      "id": "http://localhost:4444/test-fixtures/image-paged-book-manifest.json",
+      "type": "Manifest",
+      "label": {
+        "en": ["Paged book of images (e2e test fixture)"]
+      },
+      "navDate": "1898-06-15T12:00:00Z"
+    }
+  ]
+}
