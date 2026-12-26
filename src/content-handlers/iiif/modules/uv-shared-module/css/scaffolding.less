@@ -48,19 +48,31 @@
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
-    color: inherit;
   }
 
+  input[type="text"],
   select,
   textarea {
     color: black;
     background-color: white;
+
+    &::selection {
+      color: @selection-color;
+      background-color: @selection-bg;
+    }
+  }
+
+  // Browsers otherwise draw these dark in dark mode
+  input[type="checkbox"],
+  input[type="radio"] {
+    color-scheme: light;
   }
 
   // Button normalization
 
   button {
     border: 0;
+    color: inherit;
     background-color: transparent;
   }
 
