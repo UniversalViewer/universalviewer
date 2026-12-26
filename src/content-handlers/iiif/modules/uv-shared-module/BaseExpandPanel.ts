@@ -115,6 +115,13 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
     this.$closedTitle.text(title);
   }
 
+  // Collapsing: decided by the open class, which changes at once, as
+  // isOpenFinished only changes once the animation's finished (so is out
+  // of date for a toggle made while the panel's still opening or closing).
+  hasPanelOpen(): boolean {
+    return this.$element.hasClass("open");
+  }
+
   toggle(autoToggled?: boolean): void {
     const settings = this.extension.getSettings();
     const isReducedAnimation = settings.reducedAnimation;
@@ -134,10 +141,7 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
 
     this.$element.toggleClass("open");
 
-    // Collapsing: decided by the open class, which changes at once, as
-    // isOpenFinished only changes once the animation's finished (so is out
-    // of date for a toggle made while the panel's still opening or closing).
-    if (!this.$element.hasClass("open")) {
+    if (!this.hasPanelOpen()) {
       this.$top.attr("aria-hidden", "true");
       this.$main.attr("aria-hidden", "true");
       this.$closed.attr("aria-hidden", "false");

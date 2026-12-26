@@ -39,8 +39,7 @@ export class LeftPanel<
     });
 
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_RIGHT_PANEL, () => {
-      // Open or opening (see BaseExpandPanel.toggle).
-      if (this.extension.isMetric("sm") && this.$element.hasClass("open")) {
+      if (this.extension.isMetric("sm") && this.hasPanelOpen()) {
         this.toggle(true);
       }
     });
@@ -70,8 +69,7 @@ export class LeftPanel<
   }
 
   toggle(autoToggled?: boolean): void {
-    // Open now (see BaseExpandPanel.toggle), so collapsing.
-    if (this.$element.hasClass("open")) {
+    if (this.hasPanelOpen()) {
       this.$element.parent().removeClass("leftPanelOpen");
     } else {
       this.$element.parent().addClass("leftPanelOpen");

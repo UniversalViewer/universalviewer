@@ -37,8 +37,7 @@ export class RightPanel<T extends ExpandPanel> extends BaseExpandPanel<T> {
     });
 
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_LEFT_PANEL, () => {
-      // Open or opening (see BaseExpandPanel.toggle).
-      if (this.extension.isMetric("sm") && this.$element.hasClass("open")) {
+      if (this.extension.isMetric("sm") && this.hasPanelOpen()) {
         this.toggle(true);
       }
     });
@@ -67,8 +66,7 @@ export class RightPanel<T extends ExpandPanel> extends BaseExpandPanel<T> {
   }
 
   toggle(autoToggled?: boolean): void {
-    // Open now (see BaseExpandPanel.toggle), so collapsing.
-    if (this.$element.hasClass("open")) {
+    if (this.hasPanelOpen()) {
       this.$element.parent().removeClass("rightPanelOpen");
     } else {
       this.$element.parent().addClass("rightPanelOpen");
