@@ -74,15 +74,12 @@ const CASES = [
       });
       expect(
         await page.$eval(".mejs__mediaelement video", (video) => video.src)
-      ).toBe(
-        "https://fixtures.iiif.io/video/indiana/lunchroom_manners/high/lunchroom_manners_1024kb.mp4"
-      );
-      await waitForPlayerIcons(page, [
-        "play",
-        "captions",
-        "mute",
-        "fullscreen",
-      ]);
+      ).toBe("http://localhost:4444/test-fixtures/blackbird-feeding.mp4");
+      await waitForPlayerIcons(page, ["play", "mute", "fullscreen"]);
+      // UV's own captions control, which isn't one of the player's icons.
+      await page.waitForSelector(".mejs__controls .captions-button", {
+        visible: true,
+      });
     },
   ],
   [
@@ -242,7 +239,16 @@ describe("ESM build in the browser", () => {
       if (response.status() >= 400)
         onFailure(response.url(), response.status());
     });
-    page.on("requestfailed", (request) => onFailure(request.url(), "failed"));
+    // The browser cancels a media request once it has buffered enough, which
+    // isn't a failure.
+    page.on("requestfailed", (request) => {
+      if (
+        request.resourceType() === "media" &&
+        request.failure()?.errorText === "net::ERR_ABORTED"
+      )
+        return;
+      onFailure(request.url(), "failed");
+    });
   });
 
   afterEach(async () => {

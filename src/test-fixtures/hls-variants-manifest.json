@@ -1,0 +1,54 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/hls-variants-manifest.json",
+  "type": "Manifest",
+  "label": {
+    "en": ["HLS with variants and audio renditions (e2e test fixture)"]
+  },
+  "summary": {
+    "en": [
+      "An HLS stream, served from the viewer's own site, whose primary playlist offers two variants, one for large players (1920x1080) and one for small (640x360), and two audio renditions, English (the default, carried in each variant) and German. Every playlist plays the same recording, tagged with its variant or rendition. Without ranges, the MediaElement extension plays it."
+    ]
+  },
+  "requiredStatement": {
+    "label": {
+      "en": ["Attribution"]
+    },
+    "value": {
+      "en": [
+        "Audio: \"Yellowstone sound library - Common Raven - 001\" by David Restivo, National Park Service, via Wikimedia Commons (public domain)."
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "http://localhost:4444/test-fixtures/hls-variants-manifest.json/canvas",
+      "type": "Canvas",
+      "height": 1080,
+      "width": 1920,
+      "duration": 12.65,
+      "items": [
+        {
+          "id": "http://localhost:4444/test-fixtures/hls-variants-manifest.json/canvas/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://localhost:4444/test-fixtures/hls-variants-manifest.json/canvas/page/annotation",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "http://localhost:4444/test-fixtures/hls-variants-manifest.json/canvas",
+              "body": {
+                "id": "http://localhost:4444/test-fixtures/hls-variants/primary.m3u8",
+                "type": "Video",
+                "format": "application/vnd.apple.mpegurl",
+                "height": 1080,
+                "width": 1920,
+                "duration": 12.65
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import {
   FooterPanelContent,
   FooterPanelOptions,
 } from "@/content-handlers/iiif/BaseConfig";
+import { CaptionStyle } from "../../../modules/uv-captions-module/CaptionStyle";
 
 type AVCenterPanelOptions = CenterPanelOptions & {
   /** Determines if the poster image is expanded */
@@ -28,16 +29,23 @@ type AVCenterPanelOptions = CenterPanelOptions & {
   enableFastForward: boolean;
   /** Determines if fast rewind is enabled */
   enableFastRewind: boolean;
+  /** Seconds fast forward and fast rewind jump: a whole number from 2 to 30 (default 20) */
+  skipSeconds?: number | string;
   /** Ratio of the poster image */
   posterImageRatio: number;
   /** Determines if limit is set to range */
   limitToRange: boolean;
   /** Determines if ranges auto advance */
   autoAdvanceRanges: boolean;
+  /** The colours offered for captions, in place of UV's own */
+  captionStyles?: CaptionStyle[];
 };
 
 type AVCenterPanelContent = CenterPanelContent & {
   delimiter: string;
+  mediaUnavailable: string;
+  /** Added to mediaUnavailable when a stream's server sends no CORS headers, in a browser without its own HLS player */
+  mediaBlockedByCors: string;
 };
 
 type AVCenterPanel = {
