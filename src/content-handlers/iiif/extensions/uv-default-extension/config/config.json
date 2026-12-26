@@ -139,6 +139,18 @@
         "closeRightPanel": "$closeRightPanel"
       }
     },
+    "loadErrors": {
+      "content": {
+        "collectionInvalid": "$collectionInvalid",
+        "manifestForbidden": "$manifestForbidden",
+        "manifestIndexNotFound": "$manifestIndexNotFound",
+        "manifestInvalid": "$manifestInvalid",
+        "manifestLoadError": "$manifestLoadError",
+        "manifestNetworkError": "$manifestNetworkError",
+        "manifestNotFound": "$manifestNotFound",
+        "manifestServerError": "$manifestServerError"
+      }
+    },
     "genericDialogue": {
       "options": {
         "topCloseButtonEnabled": false
