@@ -1,0 +1,24 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/image-collection.json",
+  "type": "Collection",
+  "label": {
+    "en": ["Image manifests (e2e test fixture)"]
+  },
+  "items": [
+    {
+      "id": "http://localhost:4444/test-fixtures/image-individuals-manifest.json",
+      "type": "Manifest",
+      "label": {
+        "en": ["Individual images (e2e test fixture)"]
+      }
+    },
+    {
+      "id": "http://localhost:4444/test-fixtures/image-paged-book-manifest.json",
+      "type": "Manifest",
+      "label": {
+        "en": ["Paged book (e2e test fixture)"]
+      }
+    }
+  ]
+}
