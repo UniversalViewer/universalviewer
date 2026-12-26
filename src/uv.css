@@ -10,3 +10,17 @@
 .uv > div.loaded {
   background-image: none;
 }
+
+/* Why the manifest couldn't be loaded (IIIFContentHandler._showLoadError). */
+.uv-load-error {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2em;
+  color: #fff;
+  font-family: sans-serif;
+  font-size: 1.2em;
+  text-align: center;
+}
