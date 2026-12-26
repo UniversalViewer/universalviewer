@@ -305,6 +305,7 @@ export class CanvasInstance extends BaseComponent {
     );
     this._$controlsContainer = $('<div class="controls-container"></div>');
     const content = this._data.content;
+    const skip = String(this._data.skipSeconds);
     this._$prevButton = controlButton(
       "btn",
       "av-icon av-icon-previous",
@@ -323,12 +324,12 @@ export class CanvasInstance extends BaseComponent {
     this._$fastForward = controlButton(
       "btn",
       "av-icon av-icon-fast-forward",
-      content.fastForward
+      content.fastForward.replace("{0}", skip)
     );
     this._$fastRewind = controlButton(
       "btn",
       "av-icon av-icon-fast-rewind",
-      content.fastRewind
+      content.fastRewind.replace("{0}", skip)
     );
 
     this._$timeDisplay = $(
@@ -364,9 +365,13 @@ export class CanvasInstance extends BaseComponent {
     // @todo make the buttons for FF and FR configurable.
     this._$controlsContainer.append(
       this._$prevButton,
-      (this._data.enableFastRewind ? this._$fastRewind : null) as JQuery,
+      (this._data.enableFastRewind && this._data.skipSeconds !== undefined
+        ? this._$fastRewind
+        : null) as JQuery,
       this._$playButton,
-      (this._data.enableFastForward ? this._$fastForward : null) as JQuery,
+      (this._data.enableFastForward && this._data.skipSeconds !== undefined
+        ? this._$fastForward
+        : null) as JQuery,
       this._$nextButton,
       this._$timeDisplay,
       $volume,
@@ -514,7 +519,10 @@ export class CanvasInstance extends BaseComponent {
       // buttons do.
       e.preventDefault();
       const { end } = this.getRangeTiming();
-      const goToTime = addTime(this.getClockTime(), 20 as TimelineTime);
+      const goToTime = addTime(
+        this.getClockTime(),
+        this._data.skipSeconds as TimelineTime
+      );
       if (goToTime < end) {
         return this._setCurrentTime(goToTime);
       }
@@ -524,7 +532,10 @@ export class CanvasInstance extends BaseComponent {
     this._$fastRewind.on("touchstart click", (e) => {
       e.preventDefault();
       const { start } = this.getRangeTiming();
-      const goToTime = minusTime(this.getClockTime(), 20 as TimelineTime);
+      const goToTime = minusTime(
+        this.getClockTime(),
+        this._data.skipSeconds as TimelineTime
+      );
       if (goToTime >= start) {
         return this._setCurrentTime(goToTime);
       }

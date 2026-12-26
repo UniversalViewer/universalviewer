@@ -958,6 +958,12 @@ Determines if fast forward is enabled.
 **Default**: `true`  
 Determines if fast rewind is enabled.
 
+##### skipSeconds
+
+**Type**: `number` or `string`  
+**Default**: `20`  
+The number of seconds the fast forward and fast rewind buttons jump, from `2` to `30`. Their names show it, in the user's language (the `{0}` in the `$fastForward` and `$fastRewind` locale strings). A string holding a number, such as `"15"`, is read as that number. A number is rounded to the nearest whole second (`7.5` jumps `8`), and one outside the range is moved to the nearest end of it (`1` jumps `2`, `45` jumps `30`). Anything else, such as `"abc"`, uses the default. The mediaelement player (manifests without ranges) has no fast forward or fast rewind buttons, so this applies only to the AV component (manifests with ranges).
+
 ##### limitToRange
 
 **Type**: `boolean`  

@@ -29,6 +29,8 @@ type AVCenterPanelOptions = CenterPanelOptions & {
   enableFastForward: boolean;
   /** Determines if fast rewind is enabled */
   enableFastRewind: boolean;
+  /** Seconds fast forward and fast rewind jump: a whole number from 2 to 30 (default 20) */
+  skipSeconds?: number | string;
   /** Ratio of the poster image */
   posterImageRatio: number;
   /** Determines if limit is set to range */

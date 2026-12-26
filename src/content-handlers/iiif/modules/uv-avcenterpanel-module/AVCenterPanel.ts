@@ -12,6 +12,7 @@ import {
 } from "manifesto.js";
 import { MetadataGroup, MetadataOptions } from "@iiif/manifold";
 import { AVComponent } from "../iiif-av-component-module/components/av-component";
+import { skipSeconds } from "../iiif-av-component-module/helpers/skip-seconds";
 import { getCanvasCaptions } from "../uv-captions-module/Captions";
 import { Bools } from "../../Utils";
 import { Events } from "../../../../Events";
@@ -341,6 +342,13 @@ export class AVCenterPanel extends CenterPanel<
           autoPlay: this.config.options.autoPlay,
           enableFastForward: this.config.options.enableFastForward,
           enableFastRewind: this.config.options.enableFastRewind,
+          // The host's skipSeconds, or the AV extension config's own when
+          // the host's isn't a number.
+          skipSeconds: skipSeconds(
+            this.config.options.skipSeconds,
+            (this.extension.defaultConfig as Config).modules.avCenterPanel
+              .options.skipSeconds as number
+          ),
           autoSelectRange: true,
           constrainNavigationToRange: this._limitToRange(),
           autoAdvanceRanges: this._autoAdvanceRanges(),

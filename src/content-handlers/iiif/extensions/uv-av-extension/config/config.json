@@ -290,6 +290,7 @@
         "hideMediaError": false,
         "enableFastForward": true,
         "enableFastRewind": true,
+        "skipSeconds": 20,
         "limitToRange": false,
         "autoAdvanceRanges": false
       },

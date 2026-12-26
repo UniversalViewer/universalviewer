@@ -31,4 +31,7 @@ export interface IAVComponentData {
   waveformColor?: string;
   enableFastForward?: boolean;
   enableFastRewind?: boolean;
+  // Seconds fast forward and fast rewind jump: a whole number from 2 to 30
+  // (see helpers/skip-seconds). Without it, those buttons aren't shown.
+  skipSeconds?: number;
 }

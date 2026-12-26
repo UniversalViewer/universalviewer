@@ -88,6 +88,9 @@ export class AVComponent extends BaseComponent {
       content: {} as IAVComponentContent,
       enableFastForward: true,
       enableFastRewind: true,
+      // The skipSeconds value comes from the config and is passed via set() in AVCenterPanel.
+      // Until set() there are no skip x amount fast forward or fast rewind buttons.
+      skipSeconds: undefined,
     };
   }
 

@@ -8,9 +8,9 @@ const testTiming = require("../../scripts/tests/testTiming");
 // reach on any device, and at least 44px square to tap; the timeline and
 // volume presented as sliders, named in the user's language, with their
 // values; and keyboard steps of 5 seconds and 10%. The AV component plays
-// manifests with ranges, and has previous, next and 20-second skip buttons;
-// the MediaElement extension plays manifests without, and has a full screen
-// button instead.
+// manifests with ranges, and has previous, next and skip buttons (20 seconds
+// by default; see Config/skip_seconds_tests.js); the MediaElement extension
+// plays manifests without, and has a full screen button instead.
 const fixture = (name) => `${BASE_URL}/test-fixtures/${name}`;
 
 // The devices each player's controls should fit.
@@ -34,7 +34,7 @@ const PLAYERS = [
     {
       manifest: fixture("ranges-captioned-video-manifest.json"),
       // The player in use: the AV component keeps one per canvas.
-      root: ".iiif-av-component .player:not([style*='none'])",
+      element: ".iiif-av-component .player:not([style*='none'])",
       // The bar's buttons, not the captions menu's close button (see
       // captions_tests.js).
       buttons: ".controls-container button:not(.captions-close)",
@@ -85,7 +85,7 @@ const PLAYERS = [
       // with a player of its own, shown in the index view.
       timeline: {
         manifest: fixture("ranges-multi-canvas-captioned-video-manifest.json"),
-        root: ".iiif-av-component .player.virtual:not([style*='none'])",
+        element: ".iiif-av-component .player.virtual:not([style*='none'])",
         view: ".leftPanel .index.tab",
       },
     },
@@ -94,7 +94,7 @@ const PLAYERS = [
     "the MediaElement player",
     {
       manifest: fixture("captioned-video-manifest.json"),
-      root: ".mejs__container",
+      element: ".mejs__container",
       buttons: ".mejs__controls button:not(.captions-close)",
       names: {
         en: ["Play", "Mute", "Captions: Off", "Full Screen"],
@@ -190,7 +190,7 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
     userAgent,
     touchPoints,
     manifest = player.manifest,
-    root = player.root,
+    element = player.element,
     view,
     tickingClock,
     captionsDelay,
@@ -224,13 +224,13 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
       await page.waitForSelector(view, { visible: true });
       await page.click(view);
     }
-    await page.waitForSelector(`${root} .captions-button`, {
+    await page.waitForSelector(`${element} .captions-button`, {
       visible: true,
     });
     // The player is laid out again as it loads, moving its controls, and a
     // click or tap aimed at where a control was can miss it.
-    await waitUntilStill(page, `${root} .captions-button`);
-    return page.$(root);
+    await waitUntilStill(page, `${element} .captions-button`);
+    return page.$(element);
   };
 
   // What screen readers announce an element as.
@@ -238,9 +238,9 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
     (await page.accessibility.snapshot({ root: element })).name;
 
   // Each button in the controls, by its accessible name and its tooltip.
-  const buttons = async (root) => {
+  const buttons = async (playerElement) => {
     const names = [];
-    for (const button of await root.$$(player.buttons)) {
+    for (const button of await playerElement.$$(player.buttons)) {
       names.push({
         name: await accessibleName(button),
         title: await button.evaluate((b) => b.title),
@@ -252,8 +252,8 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   // The current time shown, waiting up to 10s for the one expected: the
   // MediaElement player seeks just after a key press, and shows the new time
   // once the media has moved there, which can be slow while other tests run.
-  const expectTime = async (root, expected) => {
-    const time = () => root.$eval(player.time, (el) => el.textContent);
+  const expectTime = async (playerElement, expected) => {
+    const time = () => playerElement.$eval(player.time, (el) => el.textContent);
     for (let i = 0; i < 100 && (await time()) !== expected; i++) {
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
@@ -272,9 +272,9 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   }, 90000);
 
   it("never shows 'undefined'", async () => {
-    const root = await load();
-    const undefinedText = await root.evaluate((root) =>
-      [root, ...root.querySelectorAll("*")]
+    const playerElement = await load();
+    const undefinedText = await playerElement.evaluate((playerElement) =>
+      [playerElement, ...playerElement.querySelectorAll("*")]
         .flatMap((el) => [
           el.getAttribute("title"),
           el.getAttribute("aria-label"),
@@ -286,8 +286,8 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   }, 60000);
 
   it("names the play button for what it will do", async () => {
-    const root = await load();
-    const play = await root.$(player.play);
+    const playerElement = await load();
+    const play = await playerElement.$(player.play);
     await page.evaluate(
       (media) =>
         document
@@ -306,8 +306,8 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   }, 60000);
 
   it("names the mute button for what it will do", async () => {
-    const root = await load();
-    const mute = await root.$(player.mute);
+    const playerElement = await load();
+    const mute = await playerElement.$(player.mute);
 
     await mute.click();
     await page.waitForFunction((b) => b.title === "Unmute", {}, mute);
@@ -322,11 +322,11 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   // For each control: whether it can be seen and reached, i.e. it's laid
   // out, on screen, and the topmost element at its centre (so nothing covers
   // it and no container clips it).
-  const reachability = (root) =>
-    root.evaluate((root, controls) => {
+  const reachability = (playerElement) =>
+    playerElement.evaluate((playerElement, controls) => {
       const result = {};
       for (const [name, selector] of Object.entries(controls)) {
-        const el = root.querySelector(selector);
+        const el = playerElement.querySelector(selector);
         const box = el && el.getBoundingClientRect();
         if (!box || !box.width || !box.height) {
           result[name] = "not shown";
@@ -354,17 +354,17 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
     it("shows every control, uncovered and unclipped", async () => {
       // Including once the captions control appears late, adding a row of
       // controls where they wrap.
-      const root = await load({ viewport, captionsDelay: 3000 });
+      const playerElement = await load({ viewport, captionsDelay: 3000 });
       const ok = Object.fromEntries(
         Object.keys(player.controls).map((name) => [name, "ok"])
       );
-      expect(await reachability(root)).toEqual(ok);
+      expect(await reachability(playerElement)).toEqual(ok);
     }, 60000);
 
     if (viewport.hasTouch) {
       it("makes every button at least 44px square, to tap", async () => {
-        const root = await load({ viewport });
-        const small = await root.$$eval(player.buttons, (buttons) =>
+        const playerElement = await load({ viewport });
+        const small = await playerElement.$$eval(player.buttons, (buttons) =>
           buttons
             .map((b) => {
               const { width, height } = b.getBoundingClientRect();
@@ -379,25 +379,26 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
         it("skips 20 seconds for one tap", async () => {
           // With the page's clock ticking on as it's read, so a clock that
           // moved on while paused would show a second past.
-          const root = await load({ viewport, tickingClock: true });
-          const forward = await root.$(player.skipForward);
+          const playerElement = await load({ viewport, tickingClock: true });
+          const forward = await playerElement.$(player.skipForward);
           const box = await forward.boundingBox();
           await page.touchscreen.tap(
             box.x + box.width / 2,
             box.y + box.height / 2
           );
           await page.waitForFunction(
-            (root, time) => root.querySelector(time).textContent !== "00:00",
+            (playerElement, time) =>
+              playerElement.querySelector(time).textContent !== "00:00",
             {},
-            root,
+            playerElement,
             player.time
           );
           // Time for a click the tap might also be taken as.
           await new Promise((resolve) => setTimeout(resolve, 500));
           // 20 seconds on, not 40 (as when a tap was also taken as a click).
-          expect(await root.$eval(player.time, (el) => el.textContent)).toBe(
-            "00:20"
-          );
+          expect(
+            await playerElement.$eval(player.time, (el) => el.textContent)
+          ).toBe("00:20");
         }, 60000);
       }
     }
@@ -407,16 +408,16 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   if (player.devices) {
     describe.each(player.devices)("on %s", (_, device, expected) => {
       it("shows the volume controls that work on it", async () => {
-        const root = await load(device);
-        const { mute, volume } = await reachability(root);
+        const playerElement = await load(device);
+        const { mute, volume } = await reachability(playerElement);
         expect({ mute, volume }).toEqual(expected);
       }, 60000);
     });
   }
 
   // THE SLIDERS
-  const slider = async (root, which) => {
-    const handle = await root.$(player.sliders[which]);
+  const slider = async (playerElement, which) => {
+    const handle = await playerElement.$(player.sliders[which]);
     const node = await page.accessibility.snapshot({ root: handle });
     return {
       role: node.role,
@@ -426,14 +427,14 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   };
 
   it("presents the timeline and volume as sliders, with their values", async () => {
-    const root = await load();
+    const playerElement = await load();
 
-    expect(await slider(root, "timeline")).toEqual({
+    expect(await slider(playerElement, "timeline")).toEqual({
       role: "slider",
       name: "Playback position",
       valuetext: "00:00 of 09:32",
     });
-    expect(await slider(root, "volume")).toEqual({
+    expect(await slider(playerElement, "volume")).toEqual({
       role: "slider",
       name: "Volume",
       valuetext: "100%",
@@ -444,8 +445,8 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   // after each, and the slider's value. With the page's clock ticking on as
   // it's read (see load), the time shown is where the keys moved to, not a
   // second past: the player's clock doesn't move on while it's paused.
-  const expectKeySteps = async (root, valuetext) => {
-    const timeline = await root.$(player.sliders.timeline);
+  const expectKeySteps = async (playerElement, valuetext) => {
+    const timeline = await playerElement.$(player.sliders.timeline);
     // The keys seek within the media's duration, so do nothing until it's
     // known.
     await page.waitForFunction(
@@ -456,27 +457,32 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
 
     await timeline.focus();
     await page.keyboard.press("ArrowRight");
-    await expectTime(root, "00:05");
+    await expectTime(playerElement, "00:05");
     await page.keyboard.press("ArrowRight");
-    await expectTime(root, "00:10");
+    await expectTime(playerElement, "00:10");
 
     await page.keyboard.press("ArrowLeft");
-    await expectTime(root, "00:05");
-    expect((await slider(root, "timeline")).valuetext).toEqual(valuetext);
+    await expectTime(playerElement, "00:05");
+    expect((await slider(playerElement, "timeline")).valuetext).toEqual(
+      valuetext
+    );
 
     await page.keyboard.press("Home");
-    await expectTime(root, "00:00");
+    await expectTime(playerElement, "00:00");
   };
 
   it("moves through the media with the keyboard, 5 seconds at a time", async () => {
-    const root = await load({ tickingClock: true });
-    await expectKeySteps(root, "00:05 of 09:32");
+    const playerElement = await load({ tickingClock: true });
+    await expectKeySteps(playerElement, "00:05 of 09:32");
   }, 60000);
 
   if (player.timeline) {
     it("moves through a timeline with the keyboard, 5 seconds at a time", async () => {
-      const root = await load({ ...player.timeline, tickingClock: true });
-      await expectKeySteps(root, "00:05 of 28:37");
+      const playerElement = await load({
+        ...player.timeline,
+        tickingClock: true,
+      });
+      await expectKeySteps(playerElement, "00:05 of 28:37");
     }, 60000);
 
     // A pause within a second of the last is put off half a second; play
@@ -484,7 +490,7 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
     // page's clock held still, so the second pause is always within a
     // second of the first, however slowly they're made.
     it("keeps playing a timeline when play is pressed just after pause", async () => {
-      const root = await load(player.timeline);
+      const playerElement = await load(player.timeline);
       const playing = () =>
         page.evaluate(() =>
           [...document.querySelectorAll(".iiif-av-component video")].some(
@@ -493,15 +499,17 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
         );
       // Pressed by the pointer first, so the page may play media when it's
       // pressed from within the page after.
-      await (await root.$(`.controls-container ${player.play}`)).click();
+      await (
+        await playerElement.$(`.controls-container ${player.play}`)
+      ).click();
       await page.waitForFunction(() =>
         [...document.querySelectorAll(".iiif-av-component video")].some(
           (video) => !video.paused
         )
       );
       // The same button plays and pauses (its title says which it will do).
-      await root.evaluate(async (root) => {
-        const button = root.querySelector(
+      await playerElement.evaluate(async (playerElement) => {
+        const button = playerElement.querySelector(
           ".controls-container button:has(.av-icon-play)"
         );
         const playing = () =>
@@ -538,7 +546,7 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       expect(await playing()).toBe(true);
       expect(
-        await root.$eval(
+        await playerElement.$eval(
           ".controls-container button:has(.av-icon-play)",
           (button) => button.title
         )
@@ -547,14 +555,14 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   }
 
   it("changes the volume with the keyboard, 10% at a time", async () => {
-    const root = await load();
-    const volume = await root.$(player.sliders.volume);
+    const playerElement = await load();
+    const volume = await playerElement.$(player.sliders.volume);
 
     await volume.focus();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
 
-    expect((await slider(root, "volume")).valuetext).toBe("80%");
+    expect((await slider(playerElement, "volume")).valuetext).toBe("80%");
     expect(await page.$eval(player.media, (video) => video.volume)).toBeCloseTo(
       0.8,
       5
@@ -562,9 +570,11 @@ describe.each(PLAYERS)("Controls in %s", (_, player) => {
   }, 60000);
 
   it("names the sliders in the user's language", async () => {
-    const root = await load({ locales: "cy-GB" });
+    const playerElement = await load({ locales: "cy-GB" });
 
-    expect((await slider(root, "timeline")).name).toBe("Safle chwarae");
-    expect((await slider(root, "volume")).name).toBe("Lefel sain");
+    expect((await slider(playerElement, "timeline")).name).toBe(
+      "Safle chwarae"
+    );
+    expect((await slider(playerElement, "volume")).name).toBe("Lefel sain");
   }, 60000);
 });
