@@ -167,5 +167,13 @@
   "$remember": "Remember my settings",
   "$layers": "Layers",
   "$canvas": "Canvas {0}",
-  "$choice": "Choice {0}"
+  "$choice": "Choice {0}",
+  "$manifestLoadError": "This item couldn't be loaded.",
+  "$manifestNotFound": "This item couldn't be found. The link to it may be wrong or out of date.",
+  "$manifestForbidden": "You don't have permission to view this item.",
+  "$manifestServerError": "The server holding this item had a problem. Please try again later.",
+  "$manifestIndexNotFound": "The requested item isn't in this collection.",
+  "$manifestInvalid": "This item's information couldn't be read.",
+  "$collectionInvalid": "This collection is arranged in a way the viewer can't open.",
+  "$manifestNetworkError": "This item couldn't be reached. Check your connection, or the server may not allow it to be viewed on this site."
 }

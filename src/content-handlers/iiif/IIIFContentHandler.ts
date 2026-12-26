@@ -22,6 +22,7 @@ import { IContentHandler } from "@/IContentHandler";
 import { IUVOptions } from "@/UniversalViewer";
 import { IIIFData } from "./IIIFData";
 import { defaultLocale } from "../../Utils";
+import { getLoadErrorKey, LOAD_ERROR_FALLBACK_MESSAGES } from "./LoadErrors";
 import BaseContentHandler, { EventListener } from "../../BaseContentHandler";
 import { Events } from "../../Events";
 import { UVAdapter } from "@/UVAdapter";
@@ -407,9 +408,58 @@ export default class IIIFContentHandler
       that._createExtension(extension, data, helper);
     } catch (e) {
       this.hideSpinner();
-      alert("Unable to load manifest");
       console.error(e);
+      await this._showLoadError(e, data);
     }
+  }
+
+  // Shows why the manifest couldn't be loaded. No extension exists yet, so
+  // the translated message comes from the default extension's config.
+  private async _showLoadError(
+    err: unknown,
+    data: IUVData<any>
+  ): Promise<void> {
+    const key: string = getLoadErrorKey(err);
+    let message: string;
+
+    try {
+      message = await this._getLoadErrorMessage(key, data);
+    } catch (e) {
+      // The extension or locale file couldn't load either (for example the
+      // connection has dropped), so use the built-in English.
+      console.error(e);
+      message = LOAD_ERROR_FALLBACK_MESSAGES[key];
+    }
+
+    $(this.options.target).append(
+      $('<div class="uv-load-error" role="alert"></div>').text(message)
+    );
+
+    // Host pages get the details manifold gives (see its README).
+    const error = err as any;
+    this.fire(Events.ERROR, {
+      message,
+      url: error?.url,
+      status: error?.status,
+      index: error?.index,
+      error: err,
+    });
+  }
+
+  // The translated message for key, from the default extension's config with
+  // any host page overrides applied.
+  private async _getLoadErrorMessage(
+    key: string,
+    data: IUVData<any>
+  ): Promise<string> {
+    const locale: string = data.locales
+      ? data.locales[0].name
+      : defaultLocale.name;
+    const extension = await this._getExtensionByType(Extension.DEFAULT);
+    const config = await this.configure(
+      await extension.loadConfig(locale, Extension.DEFAULT.name)
+    );
+    return config.modules.loadErrors.content[key.slice(1)];
   }
 
   private _error(message: string): void {

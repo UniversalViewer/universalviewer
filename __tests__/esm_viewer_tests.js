@@ -225,8 +225,7 @@ describe("ESM build in the browser", () => {
     page.on("pageerror", (error) =>
       problems.push(`error: ${error?.message ?? error}`)
     );
-    // UV alerts "Unable to load manifest" if a viewer fails to load. An
-    // unanswered alert blocks the page.
+    // An unanswered alert blocks the page, so record and dismiss any.
     page.on("dialog", async (dialog) => {
       problems.push(`alert: ${dialog.message()}`);
       await dialog.dismiss();

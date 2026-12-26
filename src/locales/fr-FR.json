@@ -162,5 +162,13 @@
   "$rights": "Droits",
   "$layers": "Couches",
   "$canvas": "Canvas {0}",
-  "$choice": "Choix {0}"
+  "$choice": "Choix {0}",
+  "$manifestLoadError": "Ce contenu n'a pas pu être chargé.",
+  "$manifestNotFound": "Ce contenu est introuvable. Le lien est peut-être erroné ou obsolète.",
+  "$manifestForbidden": "Vous n'avez pas l'autorisation de consulter ce contenu.",
+  "$manifestServerError": "Le serveur qui héberge ce contenu a rencontré un problème. Veuillez réessayer plus tard.",
+  "$manifestIndexNotFound": "Le contenu demandé ne fait pas partie de cette collection.",
+  "$manifestInvalid": "Les informations de ce contenu n'ont pas pu être lues.",
+  "$collectionInvalid": "Cette collection est organisée d'une manière que la visionneuse ne peut pas ouvrir.",
+  "$manifestNetworkError": "Ce contenu est inaccessible. Vérifiez votre connexion ; il se peut aussi que le serveur n'autorise pas son affichage sur ce site."
 }

@@ -40,8 +40,7 @@ describe("Universal Viewer", () => {
       page.on("console", (message) => {
         if (message.type() === "error") errors.push(message.text());
       });
-      // An unanswered alert (e.g. "Unable to load manifest") blocks the page,
-      // so record and dismiss it.
+      // An unanswered alert blocks the page, so record and dismiss any.
       page.on("dialog", async (dialog) => {
         errors.push(dialog.message());
         await dialog.dismiss();

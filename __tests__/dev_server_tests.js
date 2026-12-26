@@ -114,8 +114,7 @@ describe("Dev server", () => {
         errors.push(`${response.status()} ${response.url()}`);
       }
     });
-    // An unanswered alert (e.g. "Unable to load manifest") blocks the page,
-    // so record and dismiss it.
+    // An unanswered alert blocks the page, so record and dismiss any.
     page.on("dialog", async (dialog) => {
       errors.push(dialog.message());
       await dialog.dismiss();

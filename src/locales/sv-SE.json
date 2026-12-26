@@ -167,5 +167,13 @@
   "$rights": "Rättigheter",
   "$layers": "Lager",
   "$canvas": "Canvas {0}",
-  "$choice": "Val {0}"
+  "$choice": "Val {0}",
+  "$manifestLoadError": "Det gick inte att läsa in det här objektet.",
+  "$manifestNotFound": "Det här objektet kunde inte hittas. Länken kan vara felaktig eller inaktuell.",
+  "$manifestForbidden": "Du har inte behörighet att se det här objektet.",
+  "$manifestServerError": "Det uppstod ett problem på servern där objektet finns. Försök igen senare.",
+  "$manifestIndexNotFound": "Det begärda objektet finns inte i den här samlingen.",
+  "$manifestInvalid": "Informationen om det här objektet kunde inte läsas.",
+  "$collectionInvalid": "Den här samlingen är uppbyggd på ett sätt som visningsprogrammet inte kan öppna.",
+  "$manifestNetworkError": "Det gick inte att nå det här objektet. Kontrollera din anslutning. Det kan också vara så att servern inte tillåter att det visas på den här webbplatsen."
 }

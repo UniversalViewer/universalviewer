@@ -47,7 +47,25 @@ type DefaultSettingsDialogue = ModuleConfig & {
   content: DefaultSettingsDialogueContent;
 };
 
+// Messages shown when the manifest itself can't be loaded, before any other
+// extension exists. Keys match LoadErrors.getLoadErrorKey without the "$".
+type LoadErrorsContent = {
+  collectionInvalid: string;
+  manifestForbidden: string;
+  manifestIndexNotFound: string;
+  manifestInvalid: string;
+  manifestLoadError: string;
+  manifestNetworkError: string;
+  manifestNotFound: string;
+  manifestServerError: string;
+};
+
+type LoadErrors = {
+  content: LoadErrorsContent;
+};
+
 type Modules = {
+  loadErrors: LoadErrors;
   fileLinkCenterPanel: FileLinkCenterPanel;
   downloadDialogue: DefaultDownloadDialogue;
   shareDialogue: DefaultShareDialogue;

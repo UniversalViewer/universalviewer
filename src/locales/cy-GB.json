@@ -165,5 +165,13 @@
   "$saturation": "Dirlawnder",
   "$layers": "Haenau",
   "$canvas": "Canfas {0}",
-  "$choice": "Dewis {0}"
+  "$choice": "Dewis {0}",
+  "$manifestLoadError": "Nid oedd modd llwytho'r eitem hon.",
+  "$manifestNotFound": "Nid oedd modd dod o hyd i'r eitem hon. Efallai fod y ddolen iddi'n anghywir neu wedi dyddio.",
+  "$manifestForbidden": "Nid oes gennych ganiatâd i weld yr eitem hon.",
+  "$manifestServerError": "Cafodd y gweinydd sy'n dal yr eitem hon broblem. Rhowch gynnig arall arni'n nes ymlaen.",
+  "$manifestIndexNotFound": "Nid yw'r eitem y gofynnwyd amdani yn y casgliad hwn.",
+  "$manifestInvalid": "Nid oedd modd darllen gwybodaeth yr eitem hon.",
+  "$collectionInvalid": "Mae'r casgliad hwn wedi'i drefnu mewn ffordd na all y gwyliwr ei agor.",
+  "$manifestNetworkError": "Nid oedd modd cyrraedd yr eitem hon. Gwiriwch eich cysylltiad, neu efallai nad yw'r gweinydd yn caniatáu ei gweld ar y wefan hon."
 }
