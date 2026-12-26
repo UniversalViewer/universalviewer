@@ -18,11 +18,13 @@ You are not expected to complete every item for every PR. If there are known lim
 
 ## Contributor checklist
 
+<details>
+
 ### Accessibility & internationalisation
 
 - [ ] **Accessibility:** Changes have been checked against [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/), with no known accessibility failures introduced.
 - [ ] **Keyboard accessibility:** All new or modified interactive elements can be [operated using a keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard-accessible.html), with appropriate focus management and visible focus indicators.
-- [ ] **Internationalisation:** Contextual language switching works correctly and all new or modified interface strings have translations available in English, Welsh, Polish, French and Swedish.
+- [ ] **Internationalisation:** Contextual language switching works correctly and all new or modified interface strings have translations available in English, Welsh, Polish, French, German, and Swedish.
 
 ### Compatibility & interoperability
 
@@ -44,6 +46,8 @@ You are not expected to complete every item for every PR. If there are known lim
 - [ ] **Configuration:** New or modified configuration options have been added to the appropriate configuration files and documented in '[manual/CONFIG.md](https://github.com/UniversalViewer/universalviewer/blob/dev/manual/CONFIG.md)`.
 - [ ] **Documentation:** The repository README and any other affected documentation have been reviewed and updated where necessary.
 - [ ] **User experience:** Changes have been reviewed for usability, consistency with existing interface patterns and clarity of user interactions.
+
+</details>
 
 ## Additional notes for reviewers:
 
