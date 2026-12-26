@@ -167,5 +167,13 @@
   "$remember": "Meine Einstellungen merken",
   "$layers": "Ebenen",
   "$canvas": "Canvas {0}",
-  "$choice": "Auswahl {0}"
+  "$choice": "Auswahl {0}",
+  "$manifestLoadError": "Dieses Objekt konnte nicht geladen werden.",
+  "$manifestNotFound": "Dieses Objekt wurde nicht gefunden. Der Link ist möglicherweise falsch oder veraltet.",
+  "$manifestForbidden": "Sie haben keine Berechtigung, dieses Objekt anzusehen.",
+  "$manifestServerError": "Auf dem Server, auf dem dieses Objekt liegt, ist ein Problem aufgetreten. Bitte versuchen Sie es später erneut.",
+  "$manifestIndexNotFound": "Das angeforderte Objekt ist nicht in dieser Sammlung enthalten.",
+  "$manifestInvalid": "Die Informationen zu diesem Objekt konnten nicht gelesen werden.",
+  "$collectionInvalid": "Diese Sammlung ist so aufgebaut, dass der Viewer sie nicht öffnen kann.",
+  "$manifestNetworkError": "Dieses Objekt ist nicht erreichbar. Bitte prüfen Sie Ihre Internetverbindung. Möglicherweise erlaubt der Server auch nicht, es auf dieser Website anzuzeigen."
 }

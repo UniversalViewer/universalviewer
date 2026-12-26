@@ -250,6 +250,58 @@ Defines how zoom behaves when zoomToSearchResultEnabled is also set to true. Whe
 
 ## Modules
 
+#### loadErrors
+
+Messages shown when the manifest can't be loaded. These are `content` values: override them with literal text, not `$` locale markers.
+
+##### manifestNotFound
+
+**Type**: `string`  
+**Default**: `This item couldn't be found. The link to it may be wrong or out of date.`  
+Shown when the manifest returns a 404.
+
+##### manifestForbidden
+
+**Type**: `string`  
+**Default**: `You don't have permission to view this item.`  
+Shown when the manifest returns a 401 or 403.
+
+##### manifestServerError
+
+**Type**: `string`  
+**Default**: `The server holding this item had a problem. Please try again later.`  
+Shown when the manifest returns any other HTTP error.
+
+##### manifestIndexNotFound
+
+**Type**: `string`  
+**Default**: `The requested item isn't in this collection.`  
+Shown when the requested manifest or collection index isn't in the collection.
+
+##### manifestInvalid
+
+**Type**: `string`  
+**Default**: `This item's information couldn't be read.`  
+Shown when the response isn't JSON, or isn't a IIIF manifest or collection.
+
+##### collectionInvalid
+
+**Type**: `string`  
+**Default**: `This collection is arranged in a way the viewer can't open.`  
+Shown when a collection contains itself, or collections are nested more than 10 deep.
+
+##### manifestNetworkError
+
+**Type**: `string`  
+**Default**: `This item couldn't be reached. Check your connection, or the server may not allow it to be viewed on this site.`  
+Shown when no response arrives (network failure or CORS).
+
+##### manifestLoadError
+
+**Type**: `string`  
+**Default**: `This item couldn't be loaded.`  
+Shown for any other load failure.
+
 #### leftPanel
 
 ##### expandFullEnabled

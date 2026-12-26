@@ -164,6 +164,15 @@ Finally, in `_createExtension()`:
 - the Manifesto `Helper` object is set as `helper` in the extension,
 - the extension's `create()` function is called
 
+## When the manifest can't be loaded
+
+If anything in `_reload()` fails, for example the manifest returns a 404, isn't valid JSON, a collection is nested more than 10 levels deep, or asks for a manifest index the collection doesn't have, `_showLoadError()` runs instead of `_createExtension()`:
+
+- `getLoadErrorKey()` in [LoadErrors.ts](https://github.com/UniversalViewer/universalviewer/blob/dev/src/content-handlers/iiif/LoadErrors.ts) picks the message's locale key from the error.
+- No extension exists yet, so the message comes from the default extension's config (`modules.loadErrors.content`), loaded and localised as described above, including any overrides passed through the "**configure**" event.
+- If the locales config can't be loaded either, for example because the connection has dropped, the built-in English messages in `LoadErrors.ts` are used instead.
+- The message is shown in an element with the class `uv-load-error`, and the [error event](EVENTS.md#error) is fired with the details.
+
 ## 4.1 YouTubeContentHandler
 
 TODO: Any differences between this and IIIFContentHandler apart from the obvious (manifest)

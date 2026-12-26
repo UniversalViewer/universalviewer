@@ -162,5 +162,13 @@
   "$rights": "Prawa",
   "$layers": "Warstwy",
   "$canvas": "Kanwa {0}",
-  "$choice": "Opcja {0}"
+  "$choice": "Opcja {0}",
+  "$manifestLoadError": "Nie udało się wczytać tego obiektu.",
+  "$manifestNotFound": "Nie znaleziono tego obiektu. Link do niego może być błędny lub nieaktualny.",
+  "$manifestForbidden": "Nie masz uprawnień do wyświetlenia tego obiektu.",
+  "$manifestServerError": "Na serwerze, na którym znajduje się ten obiekt, wystąpił problem. Spróbuj ponownie później.",
+  "$manifestIndexNotFound": "Żądanego obiektu nie ma w tej kolekcji.",
+  "$manifestInvalid": "Nie udało się odczytać informacji o tym obiekcie.",
+  "$collectionInvalid": "Ta kolekcja jest zbudowana w sposób, którego przeglądarka nie potrafi otworzyć.",
+  "$manifestNetworkError": "Nie udało się połączyć z tym obiektem. Sprawdź połączenie z internetem. Możliwe też, że serwer nie pozwala na wyświetlanie go w tej witrynie."
 }

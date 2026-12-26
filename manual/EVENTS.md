@@ -57,8 +57,13 @@ Add passed information developers need.
 
 <!-- omit in toc -->
 ### ERROR
-- Not fired anywhere in the current code.
-- Passes the event hander one parameter: (message)message: string explanation of error.
+- Fired by the IIIFContentHandler when the manifest can't be loaded, after it shows a translated message in place of the viewer (see [EXECUTION.md](EXECUTION.md#when-the-manifest-cant-be-loaded)). Passes the event handler one parameter, an object with:
+  - `message`: the message shown, in the current locale.
+  - `url`: the URL that failed. This may be a child manifest or sub-collection rather than the URL UV was given.
+  - `status`: the HTTP status (for example `404`). Only set for HTTP errors.
+  - `index`: the manifest or collection index that doesn't exist. Only set for index errors.
+  - `error`: the original error from Manifold or Manifesto.
+- Also fired by the IIIFContentHandler when the requested canvas isn't in the manifest. It then passes a string, for example `Canvas 5 not found.`
 
 <!-- omit in toc -->
 ### EXIT_FULLSCREEN
