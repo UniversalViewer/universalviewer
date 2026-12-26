@@ -505,7 +505,8 @@ export class ContentLeftPanel extends LeftPanel<ContentLeftPanelConfig> {
         if (thumb) {
           // clone the data so searchResults isn't persisted on the canvas.
           const data = Object.assign({}, thumb.data);
-          data.searchResults = searchResult.rects.length;
+          // a result for the whole canvas has no rects.
+          data.searchResults = Math.max(searchResult.rects.length, 1);
           thumb.data = data;
         }
       }
