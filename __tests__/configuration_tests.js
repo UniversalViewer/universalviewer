@@ -7,6 +7,7 @@ const {
   annotationTargets,
   waitForAnnotationOn,
   doubleClickViewer,
+  settledPanelWidths,
   viewerUrl,
   waitForOneUp,
   waitForPlayerIcons,
@@ -145,6 +146,41 @@ describe("Configuration options", () => {
       await afterDoubleClickDebounce(page);
 
       expect(await annotationTargets(page)).toEqual([]);
+    });
+  });
+
+  describe("side panel widths", () => {
+    const LEFT_WIDTHS = { panelCollapsedWidth: 60, panelExpandedWidth: 400 };
+    const RIGHT_WIDTHS = { panelCollapsedWidth: 50, panelExpandedWidth: 350 };
+
+    const applyPanelConfig = async (panelOpen) => {
+      await page.$eval(".mainPanel", (el) => {
+        el.dataset.stale = "";
+      });
+      await applyCustomConfig({
+        modules: {
+          contentLeftPanel: { options: { ...LEFT_WIDTHS, panelOpen } },
+          moreInfoRightPanel: { options: { ...RIGHT_WIDTHS, panelOpen } },
+        },
+      });
+    };
+
+    // The panels only sit beside the content from 768px up.
+    beforeEach(async () => {
+      await page.close();
+      page = await browser.newPage();
+      await page.setViewport({ width: 1280, height: 800 });
+      await page.goto(viewerUrl(IMAGE_BOOK_MANIFEST));
+      await page.waitForSelector("#thumb-0 img");
+    });
+
+    it.each([
+      ["expanded", true, { left: 400, right: 350 }],
+      ["collapsed", false, { left: 60, right: 50 }],
+    ])("uses the configured %s widths", async (state, panelOpen, expected) => {
+      await applyPanelConfig(panelOpen);
+
+      expect(await settledPanelWidths(page, panelOpen)).toEqual(expected);
     });
   });
 
