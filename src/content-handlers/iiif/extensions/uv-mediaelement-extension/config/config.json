@@ -47,7 +47,7 @@
         "expandFullEnabled": false,
         "panelAnimationDuration": 250,
         "panelCollapsedWidth": 30,
-        "panelExpandedWidth": 255,
+        "panelExpandedWidth": 271,
         "panelOpen": false
       },
       "content": {
@@ -244,7 +244,7 @@
         "manifestExclude": "",
         "panelAnimationDuration": 250,
         "panelCollapsedWidth": 30,
-        "panelExpandedWidth": 255,
+        "panelExpandedWidth": 271,
         "panelOpen": false,
         "rtlLanguageCodes": "ar, ara, dv, div, he, heb, ur, urd",
         "showAllLanguages": false,
@@ -283,7 +283,7 @@
         "expandFullEnabled": false,
         "panelAnimationDuration": 250,
         "panelCollapsedWidth": 30,
-        "panelExpandedWidth": 255,
+        "panelExpandedWidth": 271,
         "panelOpen": true
       },
       "content": {
