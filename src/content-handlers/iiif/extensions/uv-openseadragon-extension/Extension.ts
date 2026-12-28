@@ -818,12 +818,29 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
     //this.component.publish(BaseEvents.CANVAS_INDEX_CHANGE, [this.helper.canvasIndex]);
   }
 
+  // the target can be a whole canvas, without a fragment.
+  private getTargetCanvasId(target: string): string {
+    return target.match(/(.*)#/)?.[1] ?? target;
+  }
+
+  // only a target with an xywh fragment has a rect to draw. any other target
+  // (a whole canvas or a time fragment) is a result for the canvas itself.
+  private addAnnotationRect(
+    group: AnnotationGroup,
+    annotation: any,
+    target: string
+  ): void {
+    if (/xywh=\d*,\d*,\d*,\d*/.test(target)) {
+      group.addRect(annotation);
+    }
+  }
+
   groupWebAnnotationsByTarget(annotations: any): AnnotationGroup[] {
     const groupedAnnotations: AnnotationGroup[] = [];
 
     for (let i = 0; i < annotations.length; i++) {
       const annotation = annotations[i];
-      const canvasId: string = annotation.target.match(/(.*)#/)[1];
+      const canvasId: string = this.getTargetCanvasId(annotation.target);
       const canvasIndex: number | null =
         this.helper.getCanvasIndexById(canvasId);
       const annotationGroup: AnnotationGroup = new AnnotationGroup(canvasId);
@@ -835,9 +852,9 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
 
       // if there's already an annotation for that target, add a rect to it, otherwise create a new AnnotationGroup
       if (match) {
-        match.addRect(annotation);
+        this.addAnnotationRect(match, annotation, annotation.target);
       } else {
-        annotationGroup.addRect(annotation);
+        this.addAnnotationRect(annotationGroup, annotation, annotation.target);
         groupedAnnotations.push(annotationGroup);
       }
     }
@@ -850,7 +867,7 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
 
     for (let i = 0; i < annotations.resources.length; i++) {
       const resource: any = annotations.resources[i];
-      const canvasId: string = resource.on.match(/(.*)#/)[1];
+      const canvasId: string = this.getTargetCanvasId(resource.on);
       // console.log(canvasId)
       const canvasIndex: number | null =
         this.helper.getCanvasIndexById(canvasId);
@@ -863,9 +880,9 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
 
       // if there's already an annotation for that target, add a rect to it, otherwise create a new AnnotationGroup
       if (match) {
-        match.addRect(resource);
+        this.addAnnotationRect(match, resource, resource.on);
       } else {
-        annotationGroup.addRect(resource);
+        this.addAnnotationRect(annotationGroup, resource, resource.on);
         groupedAnnotations.push(annotationGroup);
       }
     }
