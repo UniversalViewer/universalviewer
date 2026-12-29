@@ -1061,6 +1061,12 @@ export class BaseExtension<T extends BaseConfig> implements IExtension {
 
   // todo: use redux in manifold to get reset state
   viewManifest(manifest: Manifest): void {
+    // The tree node of the open manifest holds its top range, which has no
+    // index or parent collection, so use the manifest itself.
+    if (manifest.index === undefined) {
+      manifest = this.helper.manifest!;
+    }
+
     const data: IUVData<T> = <IUVData<T>>{};
     data.iiifManifestId = this.helper.manifestUri;
     data.collectionIndex = <number>this.helper.getCollectionIndex(manifest);
