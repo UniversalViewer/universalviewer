@@ -275,7 +275,7 @@ Width of the collapsed panel.
 ##### panelExpandedWidth
 
 **Type**: `number`  
-**Default**: `255`  
+**Default**: `271`  
 _Repeated - edit in contentLeftPanel_.  
 Width of the expanded panel.
 
@@ -309,7 +309,7 @@ Width of the collapsed panel.
 ##### panelExpandedWidth
 
 **Type**: `number`  
-**Default**: `255`  
+**Default**: `271`  
 Width of the collapsed panel.
 
 ##### panelOpen
@@ -429,7 +429,7 @@ Width of the collapsed panel.
 ##### panelExpandedWidth
 
 **Type**: `number`  
-**Default**: `255`  
+**Default**: `271`  
 Width of the expanded panel.
 
 ##### panelOpen
@@ -695,7 +695,7 @@ Width of the collapsed panel in pixels.
 ##### panelExpandedWidth
 
 **Type**: `number`  
-**Default**: `255`  
+**Default**: `271`  
 Width of the expanded panel in pixels.
 
 ##### panelOpen

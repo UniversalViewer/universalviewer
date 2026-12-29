@@ -100,6 +100,20 @@ export class BaseExpandPanel<T extends ExpandPanel> extends BaseView<T> {
     super.init();
   }
 
+  // The main panel's CSS grid sizes the side panels, so pass it the configured
+  // widths.
+  setGridWidths(side: "left" | "right"): void {
+    const { style } = this.$element.parent()[0];
+    style.setProperty(
+      `--uv-grid-${side}-width-closed`,
+      `${this.options.panelCollapsedWidth}px`
+    );
+    style.setProperty(
+      `--uv-grid-${side}-width-open`,
+      `${this.options.panelExpandedWidth}px`
+    );
+  }
+
   setTitle(title: string): void {
     this.$title.text(title);
     this.$closedTitle.text(title);

@@ -24,9 +24,9 @@
 :root {
   --uv-grid-left-width-open: 271px;
   --uv-grid-right-width-open: 271px;
-  --uv-grid-left-width: 30px;
+  --uv-grid-left-width-closed: 30px;
   --uv-grid-main-width: minmax(0, 1fr);
-  --uv-grid-right-width: 30px;
+  --uv-grid-right-width-closed: 30px;
 }
 
 .hidden {
@@ -112,6 +112,9 @@
   }
 
   .mainPanel {
+    --uv-grid-left-width: var(--uv-grid-left-width-closed);
+    --uv-grid-right-width: var(--uv-grid-right-width-closed);
+
     margin: 0;
     padding: 0;
     overflow: hidden;

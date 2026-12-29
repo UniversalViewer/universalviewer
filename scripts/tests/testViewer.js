@@ -71,6 +71,29 @@ const waitForOneUp = (page) =>
     oneUpButton
   );
 
+// The widths of the side panels once the viewer has opened them, or created
+// them closed. The viewer marked data-stale is about to be replaced.
+const settledPanelWidths = async (page, open) => {
+  const main = await page.waitForFunction(
+    (isOpen) => {
+      const mainPanel = document.querySelector(".mainPanel:not([data-stale])");
+      const settled = [".leftPanel", ".rightPanel"].every((name) =>
+        mainPanel?.querySelector(
+          isOpen ? `${name}.open-finished` : `${name}:not(.open) .expandButton`
+        )
+      );
+      return settled && !mainPanel.getAnimations().length && mainPanel;
+    },
+    {},
+    open
+  );
+  return main.evaluate((mainPanel) => {
+    const width = (name) =>
+      mainPanel.querySelector(name).getBoundingClientRect().width;
+    return { left: width(".leftPanel"), right: width(".rightPanel") };
+  });
+};
+
 // Waits for pdf.js to draw something in each of the page's parts, which are
 // equal horizontal bands. pdf.js paints the page white first, and leaves an
 // image it can't decode white, so only pixels that aren't white count.
@@ -123,6 +146,7 @@ module.exports = {
   waitForAnnotationOn,
   doubleClickViewer,
   expectPanelTitle,
+  settledPanelWidths,
   viewerUrl,
   waitForOneUp,
   waitForPdf,

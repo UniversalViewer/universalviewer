@@ -10,6 +10,8 @@ export class RightPanel<T extends ExpandPanel> extends BaseExpandPanel<T> {
 
   create(): void {
     super.create();
+
+    this.setGridWidths("right");
   }
 
   init(): void {

@@ -13,6 +13,8 @@ export class LeftPanel<
   create(): void {
     super.create();
 
+    this.setGridWidths("left");
+
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_EXPAND_LEFT_PANEL, () => {
       if (this.isFullyExpanded) {
         this.collapseFull();
