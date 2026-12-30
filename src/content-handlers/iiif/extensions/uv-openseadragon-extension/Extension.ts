@@ -375,7 +375,10 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
 
         this.fire(OpenSeadragonExtensionEvents.CURRENT_VIEW_URI, {
           cropUri: this.getCroppedImageUri(canvas, this.getViewer()),
-          fullUri: this.getConfinedImageUri(canvas, canvas.getWidth()),
+          fullUri: this.getConfinedImageUri(
+            canvas,
+            this.getImageDimensions(canvas).width
+          ),
         });
       }
     );
@@ -1089,6 +1092,18 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
     this.fire(OpenSeadragonExtensionEvents.PRINT);
   }
 
+  // The image's own size in pixels. The canvas can have a different size, but
+  // the viewport and Image API requests both use the image's pixels.
+  private getImageDimensions(canvas: Canvas): Size {
+    const resource = canvas.externalResource;
+
+    if (resource?.width && resource?.height) {
+      return new Size(resource.width, resource.height);
+    }
+
+    return new Size(canvas.getWidth(), canvas.getHeight());
+  }
+
   getCroppedImageDimensions(
     canvas: Canvas,
     viewer: any
@@ -1096,20 +1111,8 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
     if (!viewer) return null;
     if (!viewer.viewport) return null;
 
-    let resourceWidth: number;
-    let resourceHeight: number;
-
-    if (canvas.getWidth()) {
-      resourceWidth = canvas.getWidth();
-    } else {
-      resourceWidth = canvas.externalResource.width;
-    }
-
-    if (canvas.getHeight()) {
-      resourceHeight = canvas.getHeight();
-    } else {
-      resourceHeight = canvas.externalResource.height;
-    }
+    const { width: resourceWidth, height: resourceHeight } =
+      this.getImageDimensions(canvas);
 
     if (!resourceWidth || !resourceHeight) {
       return null;
@@ -1277,16 +1280,8 @@ export default class OpenSeadragonExtension extends BaseExtension<Config> {
   }
 
   getConfinedImageDimensions(canvas: Canvas, longestSide: number): Size {
-    let resourceWidth: number = canvas.getWidth();
-    let resourceHeight: number = canvas.getHeight();
-
-    if (!resourceWidth) {
-      resourceWidth = canvas.externalResource.width;
-    }
-
-    if (!resourceHeight) {
-      resourceHeight = canvas.externalResource.height;
-    }
+    const { width: resourceWidth, height: resourceHeight } =
+      this.getImageDimensions(canvas);
 
     const dimensions: Size = new Size(0, 0);
     if (resourceWidth > resourceHeight) {

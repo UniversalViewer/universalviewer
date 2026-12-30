@@ -25,6 +25,14 @@ const IMAGE_BOOK_MANIFEST = `${BASE_URL}/test-fixtures/image-paged-book-manifest
 // https://iiif.io/api/cookbook/recipe/0011-book-3-behavior/
 const IMAGE_INDIVIDUALS_MANIFEST = `${BASE_URL}/test-fixtures/image-individuals-manifest.json`;
 
+// One 1236x1600 image with an image service, on a canvas smaller than the image
+// and on a canvas larger than it. Modelled on these IIIF Cookbook recipes:
+// - 0004 Image and Canvas with Differing Dimensions
+//   https://iiif.io/api/cookbook/recipe/0004-canvas-size/
+// - 0005 Support Deep Viewing with Basic Use of a IIIF Image Service
+//   https://iiif.io/api/cookbook/recipe/0005-image-service/
+const IMAGE_CANVAS_SIZE_MANIFEST = `${BASE_URL}/test-fixtures/image-canvas-size-manifest.json`;
+
 describe("Universal Viewer", () => {
   let browser;
   let page;
@@ -447,6 +455,75 @@ describe("Universal Viewer", () => {
       });
       expect(isOverlayVisible).toBe(false);
     });
+  });
+
+  describe("download", () => {
+    const IMAGE = { width: 1236, height: 1600 };
+
+    // The part of the image that the viewport shows, from the URL's xywh.
+    const visibleRegion = () => {
+      const [x, y, w, h] = getXywhValue(page.url()).split(",").map(Number);
+      const left = Math.max(x, 0);
+      const top = Math.max(y, 0);
+      const right = Math.min(x + w, IMAGE.width);
+      const bottom = Math.min(y + h, IMAGE.height);
+      return [left, top, right - left, bottom - top].join(",");
+    };
+
+    // Opens the canvas at xywh, and the download dialogue. Returns a function
+    // that clicks an option and gives the end of the image URL it opens.
+    const openDownloads = async (canvasIndex, xywh) => {
+      if (page) await page.close();
+      page = await browser.newPage();
+      await page.setViewport({ width: 1280, height: 800 });
+      await page.goto(
+        `${viewerUrl(IMAGE_CANVAS_SIZE_MANIFEST)}&cv=${canvasIndex}&xywh=${xywh}`,
+        { waitUntil: "domcontentloaded" }
+      );
+      await waitForXywhChange(page, xywh);
+      await page.evaluate(() => {
+        window.open = (url) => {
+          window.openedUrl = url;
+        };
+      });
+      await page.waitForSelector("button.download", { visible: true });
+      await page.click("button.download");
+      await page.waitForSelector(".overlay.download .options button");
+
+      return (label) =>
+        page.evaluate((text) => {
+          [...document.querySelectorAll(".overlay.download .options button")]
+            .find((el) => el.textContent.startsWith(text))
+            .click();
+          return window.openedUrl.split("/image-service/")[1];
+        }, label);
+    };
+
+    it.each([
+      ["smaller", 0],
+      ["larger", 1],
+    ])(
+      "requests the right part of an image on a %s canvas",
+      async (_size, canvasIndex) => {
+        // the whole image, with space around it
+        let download = await openDownloads(canvasIndex, "-700,-100,2600,1800");
+        expect(visibleRegion()).toBe("0,0,1236,1600");
+        expect(await download("Current view")).toBe(
+          "0,0,1236,1600/1236,1600/0/default.jpg"
+        );
+        expect(await download("Whole image 772")).toBe(
+          "full/772,1000/0/default.jpg"
+        );
+
+        // the bottom right corner
+        download = await openDownloads(canvasIndex, "900,1200,500,500");
+        const region = visibleRegion();
+        const size = region.split(",").slice(2).join(",");
+        expect(await download("Current view")).toBe(
+          `${region}/${size}/0/default.jpg`
+        );
+      }
+    );
   });
 
   describe("content panel", () => {
