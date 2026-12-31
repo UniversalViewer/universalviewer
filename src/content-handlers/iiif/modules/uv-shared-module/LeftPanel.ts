@@ -39,7 +39,7 @@ export class LeftPanel<
     });
 
     this.extensionHost.subscribe(IIIFEvents.TOGGLE_RIGHT_PANEL, () => {
-      if (this.extension.isMetric("sm") && this.isExpanded) {
+      if (this.extension.isMetric("sm") && this.hasPanelOpen()) {
         this.toggle(true);
       }
     });
@@ -51,27 +51,15 @@ export class LeftPanel<
     });
   }
 
-  getTargetWidth(): number {
-    if (this.isFullyExpanded || !this.isExpanded) {
-      return this.options.panelExpandedWidth;
-    } else {
-      return this.options.panelCollapsedWidth;
-    }
-  }
-
-  getFullTargetWidth(): number {
-    return this.$element.parent().width();
-  }
-
   toggleFinish(): void {
     super.toggleFinish();
 
-    if (this.isExpanded) {
+    if (this.isOpenFinished) {
       this.extensionHost.publish(IIIFEvents.OPEN_LEFT_PANEL);
     } else {
       this.extensionHost.publish(IIIFEvents.CLOSE_LEFT_PANEL);
     }
-    this.extension.updateSettings({ leftPanelOpen: this.isExpanded });
+    this.extension.updateSettings({ leftPanelOpen: this.isOpenFinished });
 
     this.$element.toggleClass("open-finished");
   }
@@ -81,7 +69,7 @@ export class LeftPanel<
   }
 
   toggle(autoToggled?: boolean): void {
-    if (this.isExpanded) {
+    if (this.hasPanelOpen()) {
       this.$element.parent().removeClass("leftPanelOpen");
     } else {
       this.$element.parent().addClass("leftPanelOpen");
