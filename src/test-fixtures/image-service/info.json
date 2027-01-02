@@ -1,0 +1,15 @@
+{
+  "@context": "http://iiif.io/api/image/3/context.json",
+  "id": "http://localhost:4444/test-fixtures/image-service",
+  "type": "ImageService3",
+  "protocol": "http://iiif.io/api/image",
+  "profile": "level2",
+  "width": 1236,
+  "height": 1600,
+  "tiles": [
+    {
+      "width": 512,
+      "scaleFactors": [1, 2, 4]
+    }
+  ]
+}
